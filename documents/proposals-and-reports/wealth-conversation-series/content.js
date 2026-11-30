@@ -175,7 +175,7 @@ module.exports = {
           desc: 'Understand why simply saving money may not be enough. Explore inflation, compounding and the power of time to see how money can lose purchasing power — and how it can grow over time.' },
         { icon: 'i-compass', title: 'How should I think about my money?',
           desc: 'Learn how to set clear financial goals and use a simple framework based on goals, time horizon and risk to think through investment decisions.' },
-        { icon: 'i-buckets', title: 'How do I make sense of my money?',
+        { icon: 'i-buckets', title: 'How should I organise my money?',
           desc: 'Discover the Protect, Stabilise & Grow framework to understand the different jobs your money needs to do, how investments fit into the bigger picture and how to look at your portfolio more strategically.' },
         { icon: 'le-chat', title: 'How do I join the conversation?',
           desc: 'Build the confidence to ask questions, understand financial terminology and participate meaningfully in decisions that affect your wealth.' },
