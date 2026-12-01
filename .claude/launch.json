@@ -45,15 +45,6 @@
         "cd '/Users/lollyg/Documents/investing for Mummies/ifm_website_oct26' && npx --yes serve -l 8760 --no-clipboard ."
       ],
       "port": 8760
-    },
-    {
-      "name": "edit-recipe",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "cd /Users/lollyg/Developer/edit-recipe-web && node dev.mjs 3077"
-      ],
-      "port": 3077
     }
   ]
 }
