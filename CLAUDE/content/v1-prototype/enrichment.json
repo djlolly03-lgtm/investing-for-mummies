@@ -1537,5 +1537,20 @@
   "kit": "portrait",
   "kit_rank": 3,
   "_kit_why": "Hiral is the subject: to camera, face clear, no copy baked in. Video frame from a raw talking-head shoot, not a still, so rank 3 (not shown by default); identity judged by eye against the same-week finished reels that name her (IFM-1193, IFM-1200). Added by daily-content-processor 20 Nov 2026."
+ },
+ "IFM-1207": {
+  "kit": "portrait",
+  "kit_rank": 3,
+  "_kit_why": "Hiral is the subject: seated to camera at the desk, face clear, no copy baked in. Raw video frame, so rank 3 (hidden by default); identity judged by eye against IFM-1201 (same desk, same office, same week-style shoot). Added by daily-content-processor 1 Dec 2026."
+ },
+ "IFM-1219": {
+  "kit": "candid",
+  "kit_rank": 3,
+  "_kit_why": "Hiral laughing, hand on head, by the cake on the batch's last day — unposed, warm. Video frame and identity judged by eye (no name in any file), so rank 3. Added by daily-content-processor 1 Dec 2026."
+ },
+ "IFM-1220": {
+  "kit": "candid",
+  "kit_rank": 3,
+  "_kit_why": "Hiral cutting the cake, smiling, participants clapping round her — she is the focus of the frame. Video frame, identity judged by eye from face + red striped dress (no name in any file), so rank 3, not higher. Participants are adults, no certificates visible. Added by daily-content-processor 1 Dec 2026."
  }
 }

@@ -1,8 +1,38 @@
 {
- "generated_by": "daily-content-processor 2026-11-27",
- "note": "27 Nov run: 15 roots, 232 folders, 2,793 media files, 0 listing errors — identical file set to the 24 Nov scan (0 new, 0 gone). Nothing staged, no deploy. Archive mirror of all 7 third-party trees re-run: 0 files needed copying. Items below are carried from 20 Nov, unchanged.",
- "count": 33,
+ "generated_by": "daily-content-processor 2026-12-01",
+ "note": "1 Dec run: 15 roots, 237 folders, 2,824 media files, 0 listing errors — 31 new files since 27 Nov, 0 gone. All 31 catalogued as 17 new rows (IFM-1207..1223) plus one update (IFM-653 got Aakara's new reel cover). Nothing new is left uncatalogued. Items 1–5 below are new today; the rest are carried.",
+ "count": 38,
  "items": [
+  {
+   "source": "Preview clips owed — 15 new Video rows from 1 Dec (IFM-1207..1223, all but the two photos) are invisible in the Library",
+   "title": "1 Dec staged 17 rows from the 27 Nov last-day shoot and the Delimitation-bill takes. Only the two photo rows (IFM-1211 room wide with the cake, IFM-1217 graduation line-up) show in the Library; the other 15 are Video and show in the hub only, until each has a preview clip that media-map.js says plays. Small masters first: the 27 Nov class/certificate clips are 13–70 MB each (IFM-1208..1216, 1218..1220). IFM-1220 (Hiral cutting the cake) is the one worth having first. IFM-1223 is a 4.1 GB feedback recording — cut from the first minutes only. Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "Who is the trainer in the black polka-dot top? (IFM-1208, 1214, 1215, 1216)",
+   "title": "On the November batch's last day (27 Nov) a woman in a black polka-dot top leads at the whiteboard, laughs over the IFM workbook and holds a certificate. She is not Hiral (Hiral is in a red striped wrap dress that day). Rows describe her as 'the trainer in polka dots' and name nobody. If she is a co-trainer or guest, give her name and it goes into enrichment.json; if she is a participant presenting, say so and the shot changes from Classroom moment to Students.",
+   "folder_url": "https://drive.google.com/drive/folders/1PcA7ocdgsRzXC_T3eVkW2tLs9bEmebL2",
+   "status": "needs_review"
+  },
+  {
+   "source": "'Nov feedback 2026' is Hiral reading feedback aloud, not participant testimonials (IFM-1221..1223)",
+   "title": "Same pattern as IFM-739/740 in October: three clips (45 MB, 93 MB, 4.1 GB) of Hiral in the red striped dress reading from a sheet at the head of the table on 27 Nov. Catalogued one row per file under the testimonial rule, shot 'Testimonial — video', but not transcribed — nobody knows whose feedback is being read. Listen once; if they are written participant feedback read out, retitle in enrichment.json. Also: an empty sibling folder 'IFM Nov feedback' (17TmNTCU2B2sgWsjkinl6wNBWEiO0pKsi) appeared at the same time with 0 files — probably a mis-click, safe to ignore or delete by hand.",
+   "folder_url": "https://drive.google.com/drive/folders/1TLwgynnGbYMXuG4-NfANVUNrmTFAyxYj",
+   "status": "needs_review"
+  },
+  {
+   "source": "Hiral Media Kit — three new rank-3 entries to glance at (1 Dec)",
+   "title": "IFM-1207 (Delimitation-bill takes, seated at the desk in a white top — portrait), IFM-1219 (laughing by the cake, 27 Nov — candid), IFM-1220 (cutting the cake with the class — candid). All rank 3 (hidden by default): video frames, identity judged by eye. Nothing new reached rank 1 or 2, and no Drive Media Kit copies were made (none is a Hero portrait/teaching still).",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "Monthly (1 Dec): two Reject rows are older than 30 days — ready to move to _Trash",
+   "title": "IFM-459 (IMG_2847.MOV, byte-identical duplicate upload, rejected 18 Sep) and IFM-748 (IMG_8610.MOV, byte-identical duplicate in IFM Oct 2026, rejected 28 Oct). Nothing was moved or deleted — that is a human decision. No row is marked 'Do not use' in this set.",
+   "folder_url": "https://drive.google.com/drive/folders/1tYW_y3F5Sl6AQJbKXD6JWTJn_023Ud7-",
+   "status": "needs_review"
+  },
   {
    "source": "73 media files still have no row of their own or a folder row covering them (20 Nov scan)",
    "title": "20 Nov scan: 2,782 media files, 0 listing errors. 48 files were uncatalogued in Content Library (a 49th, IMG_3704 in IFM Oct 2026, is under that folder's existing row) and today's run staged all 48 as 14 rows (IFM-1193..1206): the baby-demat and Nvidia reels with their raw takes, batch-promo takes and four session-promo variants, Children's Day and Foreign inflows takes, and three 17 Nov class recordings. The 17 Nov run had staged nothing, so Nvidia, Children's day, Foreign inflows and the class shoot sat invisible for 3–8 days. What is left: Content Library/Aakara — June 2026 subfolders 73 (copies of Aakara's own June tree, already catalogued once from there — see the 'June mirror' item; not real gaps). The 10 Nov leftovers (Aakara October/Reels, Pictures, Certificates, Jio raw, Clear tax, IFM feedback videos, Sakshi uploads, Nirmala, Hiral Goel) are now covered by rows or folder rows.",
