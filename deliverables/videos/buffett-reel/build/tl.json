@@ -1,0 +1,541 @@
+{
+ "fps": 30,
+ "segs": [
+  {
+   "k": "s1",
+   "f0": 0,
+   "n": 387,
+   "a": 28.95
+  },
+  {
+   "k": "s2",
+   "f0": 387,
+   "n": 387,
+   "a": 13.35
+  },
+  {
+   "k": "s3",
+   "f0": 774,
+   "n": 427,
+   "a": 4.65
+  },
+  {
+   "k": "s4",
+   "f0": 1201,
+   "n": 249,
+   "a": 1.78
+  },
+  {
+   "k": "s5",
+   "f0": 1450,
+   "n": 276,
+   "a": 12.27
+  },
+  {
+   "k": "s6",
+   "f0": 1726,
+   "n": 232,
+   "a": 2.1
+  }
+ ],
+ "shots": [
+  {
+   "id": "hook",
+   "layout": "hook",
+   "seg": "s1",
+   "f0": 0,
+   "f1": 71,
+   "cues": {}
+  },
+  {
+   "id": "feed",
+   "layout": "split",
+   "seg": "s1",
+   "f0": 71,
+   "f1": 208,
+   "cues": {
+    "p1": 6,
+    "p2": 29,
+    "p3": 55,
+    "hi": 82
+   }
+  },
+  {
+   "id": "onenumber",
+   "layout": "punch",
+   "seg": "s1",
+   "f0": 208,
+   "f1": 387,
+   "cues": {
+    "l2": 78
+   }
+  },
+  {
+   "id": "timeline",
+   "layout": "split",
+   "seg": "s2",
+   "f0": 387,
+   "f1": 721,
+   "cues": {
+    "age11": 35,
+    "c99": 91,
+    "c50": 169,
+    "c95": 237,
+    "c65": 301
+   }
+  },
+  {
+   "id": "sink",
+   "layout": "punch",
+   "seg": "s2",
+   "f0": 721,
+   "f1": 774,
+   "cues": {}
+  },
+  {
+   "id": "secret",
+   "layout": "split",
+   "seg": "s3",
+   "f0": 774,
+   "f1": 944,
+   "cues": {
+    "x": 41,
+    "ok": 117
+   }
+  },
+  {
+   "id": "pot",
+   "layout": "split",
+   "seg": "s3",
+   "f0": 944,
+   "f1": 1201,
+   "cues": {
+    "nothing": 86,
+    "until": 155,
+    "bubbles": 182,
+    "over": 208
+   }
+  },
+  {
+   "id": "familiar",
+   "layout": "split",
+   "seg": "s4",
+   "f0": 1201,
+   "f1": 1407,
+   "cues": {
+    "c1": 26,
+    "c2": 51,
+    "c3": 106
+   }
+  },
+  {
+   "id": "notbehind",
+   "layout": "punch",
+   "seg": "s4",
+   "f0": 1407,
+   "f1": 1450,
+   "cues": {
+    "l2": 16
+   }
+  },
+  {
+   "id": "lesson",
+   "layout": "punch",
+   "seg": "s5",
+   "f0": 1450,
+   "f1": 1538,
+   "cues": {
+    "l2": 35
+   }
+  },
+  {
+   "id": "decades",
+   "layout": "split",
+   "seg": "s5",
+   "f0": 1538,
+   "f1": 1726,
+   "cues": {
+    "best": 28,
+    "ahead": 73,
+    "pot": 139,
+    "today": 173
+   }
+  },
+  {
+   "id": "send",
+   "layout": "punch",
+   "seg": "s6",
+   "f0": 1726,
+   "f1": 1799,
+   "cues": {
+    "l2": 39
+   }
+  },
+  {
+   "id": "signoff",
+   "layout": "punch2",
+   "seg": "s6",
+   "f0": 1799,
+   "f1": 1958,
+   "cues": {
+    "name0": 5,
+    "name1": 83
+   }
+  }
+ ],
+ "caps": [
+  {
+   "f0": 0,
+   "f1": 35,
+   "html": "Warren Buffett just",
+   "text": "Warren Buffett just"
+  },
+  {
+   "f0": 35,
+   "f1": 71,
+   "html": "passed away at <b>96</b>",
+   "text": "passed away at 96"
+  },
+  {
+   "f0": 71,
+   "f1": 108,
+   "html": "and while everyone",
+   "text": "and while everyone"
+  },
+  {
+   "f0": 108,
+   "f1": 125,
+   "html": "on your feed",
+   "text": "on your feed"
+  },
+  {
+   "f0": 125,
+   "f1": 146,
+   "html": "is talking about",
+   "text": "is talking about"
+  },
+  {
+   "f0": 146,
+   "f1": 212,
+   "html": "his <b>$160</b> <b>billion,</b>",
+   "text": "his $160 billion,"
+  },
+  {
+   "f0": 212,
+   "f1": 230,
+   "html": "there is one",
+   "text": "there is one"
+  },
+  {
+   "f0": 230,
+   "f1": 270,
+   "html": "<b>number</b> from his life",
+   "text": "number from his life"
+  },
+  {
+   "f0": 270,
+   "f1": 306,
+   "html": "that every <b>woman</b>",
+   "text": "that every woman"
+  },
+  {
+   "f0": 306,
+   "f1": 333,
+   "html": "in her <b>30s</b>",
+   "text": "in her 30s"
+  },
+  {
+   "f0": 333,
+   "f1": 359,
+   "html": "and <b>40s</b> needs",
+   "text": "and 40s needs"
+  },
+  {
+   "f0": 359,
+   "f1": 387,
+   "html": "to hear <b>today.</b>",
+   "text": "to hear today."
+  },
+  {
+   "f0": 387,
+   "f1": 421,
+   "html": "He started <b>investing</b>",
+   "text": "He started investing"
+  },
+  {
+   "f0": 421,
+   "f1": 460,
+   "html": "at age <b>11.</b>",
+   "text": "at age 11."
+  },
+  {
+   "f0": 460,
+   "f1": 517,
+   "html": "Yet over <b>99%</b>",
+   "text": "Yet over 99%"
+  },
+  {
+   "f0": 517,
+   "f1": 535,
+   "html": "of his wealth",
+   "text": "of his wealth"
+  },
+  {
+   "f0": 535,
+   "f1": 575,
+   "html": "came after his <b>50th</b>",
+   "text": "came after his 50th"
+  },
+  {
+   "f0": 575,
+   "f1": 604,
+   "html": "birthday.",
+   "text": "birthday."
+  },
+  {
+   "f0": 604,
+   "f1": 661,
+   "html": "And over <b>95%</b>",
+   "text": "And over 95%"
+  },
+  {
+   "f0": 661,
+   "f1": 723,
+   "html": "came after he turned <b>65.</b>",
+   "text": "came after he turned 65."
+  },
+  {
+   "f0": 723,
+   "f1": 774,
+   "html": "Let that <b>sink</b> in.",
+   "text": "Let that sink in."
+  },
+  {
+   "f0": 774,
+   "f1": 797,
+   "html": "He didn't find",
+   "text": "He didn't find"
+  },
+  {
+   "f0": 797,
+   "f1": 823,
+   "html": "a <b>secret</b> <b>stock</b>",
+   "text": "a secret stock"
+  },
+  {
+   "f0": 823,
+   "f1": 869,
+   "html": "at age 60,",
+   "text": "at age 60,"
+  },
+  {
+   "f0": 869,
+   "f1": 890,
+   "html": "he just let",
+   "text": "he just let"
+  },
+  {
+   "f0": 890,
+   "f1": 947,
+   "html": "<b>compounding</b> do the work.",
+   "text": "compounding do the work."
+  },
+  {
+   "f0": 947,
+   "f1": 974,
+   "html": "<b>Compounding</b> is like",
+   "text": "Compounding is like"
+  },
+  {
+   "f0": 974,
+   "f1": 1009,
+   "html": "<b>boiling</b> <b>water,</b>",
+   "text": "boiling water,"
+  },
+  {
+   "f0": 1009,
+   "f1": 1029,
+   "html": "it looks like",
+   "text": "it looks like"
+  },
+  {
+   "f0": 1029,
+   "f1": 1051,
+   "html": "<b>nothing</b> is happening",
+   "text": "nothing is happening"
+  },
+  {
+   "f0": 1051,
+   "f1": 1080,
+   "html": "for a really",
+   "text": "for a really"
+  },
+  {
+   "f0": 1080,
+   "f1": 1117,
+   "html": "long time until",
+   "text": "long time until"
+  },
+  {
+   "f0": 1117,
+   "f1": 1142,
+   "html": "the <b>bubbles</b> start",
+   "text": "the bubbles start"
+  },
+  {
+   "f0": 1142,
+   "f1": 1165,
+   "html": "to take over",
+   "text": "to take over"
+  },
+  {
+   "f0": 1165,
+   "f1": 1201,
+   "html": "the entire <b>pot.</b>",
+   "text": "the entire pot."
+  },
+  {
+   "f0": 1201,
+   "f1": 1219,
+   "html": "So if you",
+   "text": "So if you"
+  },
+  {
+   "f0": 1219,
+   "f1": 1251,
+   "html": "took a <b>career</b> <b>break,</b>",
+   "text": "took a career break,"
+  },
+  {
+   "f0": 1251,
+   "f1": 1286,
+   "html": "focused on <b>family</b>",
+   "text": "focused on family"
+  },
+  {
+   "f0": 1286,
+   "f1": 1312,
+   "html": "or are just",
+   "text": "or are just"
+  },
+  {
+   "f0": 1312,
+   "f1": 1333,
+   "html": "starting to learn",
+   "text": "starting to learn"
+  },
+  {
+   "f0": 1333,
+   "f1": 1376,
+   "html": "about <b>investing</b> in your",
+   "text": "about investing in your"
+  },
+  {
+   "f0": 1376,
+   "f1": 1413,
+   "html": "<b>30s</b> and <b>40s,</b>",
+   "text": "30s and 40s,"
+  },
+  {
+   "f0": 1413,
+   "f1": 1450,
+   "html": "you are <b>not</b> <b>behind.</b>",
+   "text": "you are not behind."
+  },
+  {
+   "f0": 1450,
+   "f1": 1484,
+   "html": "His biggest <b>lesson</b>",
+   "text": "His biggest lesson"
+  },
+  {
+   "f0": 1484,
+   "f1": 1511,
+   "html": "isn't about dying",
+   "text": "isn't about dying"
+  },
+  {
+   "f0": 1511,
+   "f1": 1534,
+   "html": "a <b>billionaire.</b>",
+   "text": "a billionaire."
+  },
+  {
+   "f0": 1534,
+   "f1": 1574,
+   "html": "It's that your <b>best</b>",
+   "text": "It's that your best"
+  },
+  {
+   "f0": 1574,
+   "f1": 1601,
+   "html": "<b>compounding</b> <b>decades</b>",
+   "text": "compounding decades"
+  },
+  {
+   "f0": 1601,
+   "f1": 1628,
+   "html": "are still <b>ahead</b>",
+   "text": "are still ahead"
+  },
+  {
+   "f0": 1628,
+   "f1": 1649,
+   "html": "of you,",
+   "text": "of you,"
+  },
+  {
+   "f0": 1649,
+   "f1": 1676,
+   "html": "as long as you",
+   "text": "as long as you"
+  },
+  {
+   "f0": 1676,
+   "f1": 1691,
+   "html": "put the <b>pot</b>",
+   "text": "put the pot"
+  },
+  {
+   "f0": 1691,
+   "f1": 1726,
+   "html": "on the <b>stove</b> <b>today.</b>",
+   "text": "on the stove today."
+  },
+  {
+   "f0": 1726,
+   "f1": 1749,
+   "html": "Send this to a",
+   "text": "Send this to a"
+  },
+  {
+   "f0": 1749,
+   "f1": 1771,
+   "html": "<b>woman</b> who thinks",
+   "text": "woman who thinks"
+  },
+  {
+   "f0": 1771,
+   "f1": 1796,
+   "html": "she's too <b>late.</b>",
+   "text": "she's too late."
+  },
+  {
+   "f0": 1883,
+   "f1": 1925,
+   "html": "Follow me as I",
+   "text": "Follow me as I"
+  },
+  {
+   "f0": 1925,
+   "f1": 1958,
+   "html": "<b>simplify</b> <b>finance.</b>",
+   "text": "simplify finance."
+  }
+ ],
+ "end": {
+  "f0": 1958,
+  "f1": 2036
+ },
+ "total": 2036
+}

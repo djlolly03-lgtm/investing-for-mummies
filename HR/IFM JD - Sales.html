@@ -1,0 +1,182 @@
+<meta charset="utf-8">
+<title>IFM — Enrolment &amp; Growth Executive</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a3a5c; --navy-lt:#264d78; --teal:#2a9d8f; --teal-deep:#1f7a70;
+  --muted:#5a7d8a; --cream:#f7faf9; --mint:#bde9e4; --mint-lt:#e0f3f0;
+  --gold:#c9a84c; --gold-lt:#f5f0e0; --line:#dfe9e7;
+  --r-sec:16px; --r-card:14px; --r-pill:10px;
+}
+@page{ size:A4; margin:0; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;color:var(--navy);
+  font-family:"Nunito","Avenir Next",system-ui,sans-serif;
+  font-size:9.6pt;line-height:1.52;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+p{margin:0 0 2.8mm}
+strong,b{font-weight:700}
+em{font-style:italic}
+
+.sheet{width:210mm;height:297mm;padding:12mm 17mm 6mm;position:relative;overflow:hidden;
+  display:flex;flex-direction:column}
+.sheet+.sheet{break-before:page;page-break-before:always}
+.sheet.cream{background:var(--cream)}
+.sheet.lead{padding-top:0}
+.sheet>.body{flex:1 1 auto;min-height:0}
+
+h2{font-family:Lora,Georgia,serif;font-size:18.5pt;font-weight:700;color:var(--navy);
+  margin:0 0 1.5mm;letter-spacing:-.01em;line-height:1.18}
+h3{font-family:Lora,Georgia,serif;font-size:11.8pt;font-weight:600;color:var(--teal-deep);
+  margin:4.2mm 0 1.8mm}
+.eyebrow{font-size:7.6pt;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--teal);font-weight:700;margin:0 0 2.5mm}
+.rule{width:26mm;height:1.1mm;background:var(--gold);border-radius:1mm;margin:2.6mm 0 4.5mm}
+
+/* ══ HERO ══ */
+.hero{margin:0 -17mm 5.5mm;padding:9mm 17mm 7.5mm;color:#fff;position:relative;overflow:hidden;
+  background:
+    radial-gradient(115% 80% at 82% 4%, rgba(189,233,228,.30) 0%, rgba(189,233,228,0) 55%),
+    linear-gradient(135deg, var(--teal) 0%, var(--navy-lt) 50%, var(--navy) 100%)}
+.hero::after{content:"";position:absolute;right:-44mm;bottom:-46mm;width:134mm;height:134mm;
+  background:url('assets/ifm-logo-round.png') center/contain no-repeat;opacity:.06}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;
+  position:relative;z-index:2}
+.hero-logo{background:#fff;border-radius:var(--r-card);padding:3mm 4.5mm;
+  box-shadow:0 2mm 7mm rgba(0,0,0,.18)}
+.hero-logo img{height:11mm;width:auto;display:block}
+.hero-meta{text-align:right;font-size:8.2pt;line-height:1.75;color:#cfe6e3}
+.hero-meta b{color:#fff;font-weight:700}
+.hero .eyebrow{color:#8fd8cd;margin:5.5mm 0 0;position:relative;z-index:2}
+.hero h1{font-family:Lora,Georgia,serif;font-size:24pt;line-height:1.08;font-weight:700;
+  margin:3mm 0 0;letter-spacing:-.015em;position:relative;z-index:2}
+.hero .goldrule{width:28mm;height:1.2mm;background:var(--gold);border-radius:1mm;
+  margin:3.6mm 0 0;position:relative;z-index:2}
+.hero .lede{font-size:9.8pt;line-height:1.48;color:#dbe7ee;max-width:124mm;font-weight:300;
+  margin:3.4mm 0 0;position:relative;z-index:2}
+
+/* ══ THE HOOK ══ */
+.hook{background:var(--mint-lt);border-left:1.4mm solid var(--teal);
+  border-radius:0 var(--r-card) var(--r-card) 0;padding:4mm 5.4mm;margin:0 0 3.5mm}
+.hook .big{font-family:Lora,Georgia,serif;font-size:12.6pt;line-height:1.34;color:var(--navy);
+  font-weight:700;margin-bottom:3.2mm}
+.hook p:last-child{margin-bottom:0}
+
+/* ══ NUMBER BAND ══ */
+.band{background:var(--navy);color:#fff;border-radius:var(--r-sec);padding:4.8mm 6mm;
+  display:flex;align-items:center;gap:7mm;margin:0 0 5mm}
+.band .n{font-family:Lora,Georgia,serif;font-size:25pt;font-weight:700;line-height:1;
+  color:var(--mint);white-space:nowrap}
+.band .t b{display:block;font-size:11pt;margin-bottom:1.2mm}
+.band .t p{margin:0;font-size:9.2pt;line-height:1.5;color:#bcd4dc}
+
+/* ══ CARDS ══ */
+.own{display:grid;grid-template-columns:1fr 1fr;gap:2.8mm;margin:0 0 1mm}
+.o{background:#fff;border:.25mm solid var(--line);border-radius:var(--r-card);padding:3.2mm 4.2mm}
+.sheet.cream .o{background:#fff}
+.o b{display:block;font-size:9.8pt;color:var(--navy);margin-bottom:1mm}
+.o p{margin:0;font-size:8.9pt;line-height:1.5;color:#4a6572}
+
+.note{background:var(--gold-lt);border-left:1.4mm solid var(--gold);
+  border-radius:0 var(--r-card) var(--r-card) 0;padding:3.4mm 5mm;margin:0 0 4mm}
+.note .k{font-size:7.6pt;letter-spacing:.26em;text-transform:uppercase;color:#8a6d1f;
+  font-weight:700;display:block;margin-bottom:2mm}
+.note p:last-child{margin-bottom:0}
+
+/* ══ RHYTHM LIST ══ */
+.rhythm{list-style:none;margin:0 0 4mm;padding:0}
+.rhythm li{position:relative;padding:0 0 0 6.4mm;margin-bottom:1.8mm;font-size:8.9pt;line-height:1.44}
+.rhythm li::before{content:"";position:absolute;left:0;top:1.6mm;width:3.6mm;height:3.6mm;
+  border-radius:50%;background:var(--teal)}
+.rhythm li b{color:var(--navy)}
+
+/* ══ TRAITS ══ */
+.traits{display:grid;grid-template-columns:1fr;gap:1.8mm;margin:0 0 4mm}
+.tr{display:flex;gap:3mm;align-items:flex-start;background:#fff;border:.25mm solid var(--line);
+  border-radius:var(--r-card);padding:2.4mm 3.6mm}
+.tr .tick{color:var(--teal);font-weight:800;font-size:11pt;line-height:1.2}
+.tr span.tx{font-size:8.9pt;line-height:1.45;color:#4a6572}
+.tr span.tx b{color:var(--navy)}
+
+/* ══ GIVE ══ */
+.give{display:grid;grid-template-columns:1fr 1fr;gap:3.2mm;margin:0 0 5mm}
+.g{background:var(--mint-lt);border-radius:var(--r-card);padding:3.2mm 4.2mm}
+.sheet.cream .g{background:#fff;border:.25mm solid var(--line)}
+.g b{display:block;font-size:9.6pt;color:var(--navy);margin-bottom:.8mm}
+.g p{margin:0;font-size:8.9pt;line-height:1.5;color:#4a6572}
+
+/* ══ APPLY ══ */
+.apply{background:#fff;border:.5mm solid var(--teal);border-radius:var(--r-sec);
+  padding:4mm 5.2mm;box-shadow:0 2mm 8mm rgba(42,157,143,.10)}
+.apply .hdr{font-family:Lora,Georgia,serif;font-size:12.6pt;font-weight:700;
+  color:var(--teal-deep);margin:0 0 2.4mm}
+.apply .q{background:var(--navy);color:#fff;border-radius:var(--r-pill);padding:3mm 4.2mm;
+  font-size:9.6pt;font-weight:600;margin:2.4mm 0 2.4mm;line-height:1.42}
+.apply .q b{color:var(--mint)}
+.apply .mail{font-size:11pt;font-weight:800;color:var(--teal-deep)}
+
+.foot{border-top:.25mm solid var(--line);padding-top:2.2mm;display:flex;
+  justify-content:space-between;align-items:center;font-size:8pt;color:var(--muted)}
+.foot img{height:7mm;width:auto;opacity:.8}
+</style>
+
+<!-- ══════════ ONE PAGE ══════════ -->
+<div class="sheet lead">
+  <div class="body">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-logo"><img src="assets/ifm-logo-wide.png" alt="Investing for Mummies"></div>
+        <div class="hero-meta">
+          <b>Nariman Point, Mumbai</b><br>
+          Full time · In office<br>
+          <b>₹25,000 – ₹40,000</b> / month
+        </div>
+      </div>
+      <p class="eyebrow">We're hiring</p>
+      <h1>Enrolment &amp;<br>Growth Executive</h1>
+      <div class="goldrule"></div>
+      <p class="lede">We teach women money — the ones who were never taught it. Your job is to find
+      them, win them over on the phone, and fill the room.</p>
+    </div>
+
+    <div class="hook">
+      <p class="big">Every month, a lot of women look at us and don't come. Nobody here knows why.</p>
+      <p>Instagram tells us who's looking. Our founder knows everyone in the room. <strong>You would
+      be the only person here who speaks to the ones who stayed away</strong> — which makes every
+      conversation you have the only real market research we get.</p>
+    </div>
+
+    <h3>The job</h3>
+    <ul class="rhythm">
+      <li><b>The phone, most of the day.</b> Women you've never met, about money, earning their trust inside two minutes.</li>
+      <li><b>Every lead, and the CRM they live in</b> — Instagram, WhatsApp, the website, referrals. One route in, and it's you.</li>
+      <li><b>Finding new rooms.</b> Clubs, associations, clinics, salons, coworking spaces — inbound alone will not fill our batches.</li>
+      <li><b>Bringing back the "why not".</b> Price, location, timing, format — nobody here can answer that today.</li>
+    </ul>
+
+    <h3>You'll do well here if you</h3>
+    <div class="traits">
+      <div class="tr"><span class="tick">✓</span><span class="tx"><b>Sound confident, warm and professional on a call.</b> Not scripted, not pushy. This is the whole job, and the first thing we'll assess.</span></div>
+      <div class="tr"><span class="tick">✓</span><span class="tx"><b>Treat a "no" as the start of a conversation</b>, not the end of one</span></div>
+      <div class="tr"><span class="tick">✓</span><span class="tx"><b>Will walk into a room cold</b>, work software out for yourself, and do the thing on the day you said you'd do it</span></div>
+    </div>
+
+    <p style="font-size:9.2pt;color:var(--muted);margin:0 0 4mm">
+      <strong style="color:var(--navy)">You don't need a finance background</strong> — we teach that.
+      <strong style="color:var(--navy)">And a career break is no barrier</strong> — if you're coming
+      back to work and you want this, apply.</p>
+
+    <div class="apply">
+      <p class="hdr">To apply</p>
+      <p>Send your CV and <strong>one paragraph</strong> — no cover letter needed.</p>
+      <div class="q">Tell us about a time someone said no to you.
+        <b>What did you do next?</b></div>
+      <p style="margin-bottom:0"><strong>Then we'll ring you.</strong> Ten minutes, no preparation
+      needed — this job is mostly phone work, so a call tells us more than a CV ever will.<br>
+        <span class="mail">hiral@investingformummies.com</span></p>
+    </div>
+  </div>
+  <div class="foot"><span>Enrolment &amp; Growth Executive · Investing for Mummies · Nariman Point, Mumbai</span>
+    <img src="assets/ifm-logo-wide.png" alt=""></div>
+</div>

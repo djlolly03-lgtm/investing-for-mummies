@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="tl.js"></script>
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:L;src:url(Lora.ttf);font-weight:400 700}
+:root{--navy:#1c3a63;--navy2:#142b4b;--cream:#eae8dc;--gold:#f6c63c;--ink:#111418;--line:#c9a84c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:M,sans-serif}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.panel{position:absolute;left:0;top:0;width:1080px;height:750px}
+.panel.cream{background:var(--cream)}
+.panel.navy{background:radial-gradient(120% 90% at 50% 20%,#24487a 0%,var(--navy) 55%,var(--navy2) 100%)}
+.rule{position:absolute;left:0;top:748px;width:1080px;height:5px;background:var(--line)}
+.pill{position:absolute;left:50%;top:300px;transform-origin:50% 50%;background:var(--ink);color:#fff;font-weight:900;font-size:40px;letter-spacing:.5px;
+  padding:13px 28px 12px;border-radius:13px;white-space:nowrap;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.14)}
+.pill b{color:var(--gold);font-weight:900}
+.cap{position:absolute;left:50%;top:1330px;white-space:nowrap;font-weight:800;font-size:58px;color:#fff;letter-spacing:-.3px;
+  padding:8px 24px 10px;border-radius:18px;text-shadow:0 3px 10px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.9)}
+.cap.box{background:rgba(18,22,30,.62)}
+.cap.soft{background:rgba(18,22,30,.42)}
+.cap b{color:var(--gold);font-weight:800}
+.hl{position:absolute;left:0;width:1080px;text-align:center;text-transform:uppercase;font-weight:900;text-shadow:0 4px 16px rgba(0,0,0,.7),0 0 4px rgba(0,0,0,.8)}
+.src{position:absolute;left:0;width:1080px;top:716px;text-align:center;font-size:17px;font-weight:600;letter-spacing:.2px}
+.cream .src{color:#7b7a70}.navy .src{color:#9fb3cf}
+.card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 22px rgba(20,30,50,.22)}
+svg{position:absolute;overflow:visible}
+</style></head><body><div id="st"></div>
+<script>
+const TL=window.TL, st=document.getElementById('st');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);                 // ease out
+const eb=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // back out (pop)
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const pr=(f,f0,d)=>cl((f-f0)/d);                   // progress from frame f0 over d frames
+const pop=(f,f0,d=7)=>f<f0?0:eb(pr(f,f0,d));
+function pill(html,f,top=300,size=40){const s=pop(f,0,7);return `<div class="pill" style="top:${top}px;font-size:${size}px;transform:translateX(-50%) scale(${s});opacity:${cl(f/3)}">${html}</div>`}
+function panelT(inner){return `<div class="panel navy" style="background:none">${inner}</div><div class="rule"></div>`}
+function panel(kind,inner){return `<div class="panel ${kind}">${inner}</div><div class="rule"></div>`}
+
+/* ---------------- scenes: (f = frames since the shot began, c = cue frames) ---------------- */
+const S={};
+
+S.hook_under=(f,c)=>{   // navy field + news card: sits BEHIND her cut-out
+  const y=eo(pr(f,0,9)); const drift=f*0.5;
+  return `<div class="card" style="left:60px;top:${430+ (1-y)*90 - drift*0.25}px;width:960px;height:1080px;opacity:${y};border-radius:20px;padding:30px 40px">
+    <div style="display:flex;align-items:center;gap:16px;border-bottom:2px solid #e3e3e3;padding-bottom:16px">
+      <span style="background:#c8102e;color:#fff;font-weight:800;font-size:22px;padding:6px 14px;border-radius:5px;letter-spacing:1px">BREAKING</span>
+      <span style="color:#8a8a8a;font-weight:700;font-size:22px;letter-spacing:.5px">1 DEC 2026 · MARKETS</span></div>
+    <div style="font-family:L;font-weight:700;font-size:68px;line-height:1.1;color:#16191f;margin-top:18px;text-align:center;white-space:nowrap">Warren Buffett dies at 96</div>
+    <div style="font-family:L;font-size:26px;line-height:1.4;color:#666;margin-top:16px">The ‘Oracle of Omaha’ passed away peacefully, Berkshire Hathaway said. He led the company for six decades and pledged most of his fortune to charity.</div>
+  </div>`};
+S.hook=(f,c)=>{
+  const s=pop(f,2,8);
+  return `<div class="pill" style="top:262px;transform:translateX(-50%) scale(${s});opacity:${cl((f-2)/3)};padding:16px 30px 14px;text-align:center;line-height:1.08">
+    <div style="font-size:55px;color:var(--gold)">The 1 number that matters</div>
+    <div style="font-size:33px;margin-top:5px">from Warren Buffett’s life <span style="display:inline-block;transform:translateY(${Math.sin(f/4)*3}px)">▼</span></div></div>`};
+
+S.feed=(f,c)=>{
+  const post=(i,x,rot,cue,who)=>{const p=pop(f,cue,8), hi=f>=c.hi+i*3; const k=hi?eb(pr(f,c.hi+i*3,7)):0;
+    return `<div class="card" style="left:${x}px;top:${395+(1-cl(p))*60}px;width:300px;height:292px;opacity:${cl(p*1.5)};transform:rotate(${rot}deg) scale(${.9+.1*cl(p)});padding:20px 22px">
+      <div style="display:flex;align-items:center;gap:12px"><div style="width:46px;height:46px;border-radius:50%;background:${['#d7dfe9','#e9dccf','#d6e6dc'][i]}"></div>
+        <div><div style="width:120px;height:11px;border-radius:6px;background:#cfd3d8"></div><div style="width:76px;height:9px;border-radius:5px;background:#e3e5e8;margin-top:7px"></div></div></div>
+      <div style="font-weight:700;font-size:21px;color:#6b7078;margin-top:18px;line-height:1.25">${who}</div>
+      <div style="margin-top:10px;display:inline-block;font-weight:900;font-size:43px;line-height:1.02;color:var(--navy);background:${hi?`rgba(246,198,60,${.95*cl(k)})`:'transparent'};padding:6px 10px;border-radius:9px;margin-left:-10px;transform:scale(${1+.08*Math.sin(cl(k)*Math.PI)})">$160<br>BILLION</div>
+      <div style="display:flex;gap:16px;margin-top:14px;color:#a9adb3;font-size:18px;font-weight:700"><span>♥ ${['12K','8.4K','31K'][i]}</span><span>↻ ${['2.1K','940','6K'][i]}</span></div></div>`};
+  return panel('cream',pill('What your <b>feed</b> is saying',f)+
+    post(0,45,-3,c.p1,'His net worth:')+post(1,390,1.5,c.p2,'He leaves behind')+post(2,735,-1.5,c.p3,'The Oracle’s fortune:')+
+    `<div class="src">Net worth estimate: Bloomberg Billionaires Index, Dec 2026</div>`)};
+
+S.onenumber=(f,c)=>{const a=eo(pr(f,1,8)), b=pop(f,c.l2,8);
+  return `<div class="hl" style="top:${300-(1-a)*30}px;font-size:46px;color:#fff;opacity:${a};letter-spacing:1px">One number from his life</div>
+  <div class="hl" style="top:362px;font-size:55px;color:var(--gold);transform:scale(${b||0.001});opacity:${cl(b)}">every woman needs to hear</div>`};
+
+S.timeline=(f,c)=>{   // wide Flow clip of coin stacks fills the panel; the numbers sit in its dark upper left
+  const n99=Math.round(99*eo(pr(f,c.c99,22))), n95=Math.round(95*eo(pr(f,c.c95,16)));
+  const intro=cl(pr(f,5,5))*(1-cl(pr(f,c.c99-4,5)));
+  return panelT(pill('When his <b>wealth</b> was built',f,196)+
+   `<div class="abs" style="left:64px;top:300px;opacity:${intro};transform:scale(${.8+.2*cl(pop(f,5,8))});transform-origin:0 50%;text-shadow:0 3px 10px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.9)"><div style="font-weight:900;font-size:150px;line-height:1;color:#fff">11</div>
+       <div style="color:#fff;font-weight:800;font-size:28px;line-height:1.15;text-transform:uppercase;margin-top:6px">years old when he<br>bought his <b style="color:var(--gold)">first stock</b></div></div>
+    <div class="abs" style="left:64px;top:292px;opacity:${cl(pr(f,c.c99,5))};transform:scale(${.85+.15*cl(pop(f,c.c99,8))});transform-origin:0 50%;text-shadow:0 3px 10px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.9)"><div style="font-weight:900;font-size:138px;line-height:1;color:var(--gold)">${n99}%</div>
+       <div style="color:#fff;font-weight:800;font-size:27px;line-height:1.15;text-transform:uppercase;margin-top:2px">of his wealth<br>came <b style="color:var(--gold)">after 50</b></div></div>
+    <div class="abs" style="left:470px;top:318px;opacity:${cl(pr(f,c.c95,5))};transform:scale(${.85+.15*cl(pop(f,c.c95,8))});transform-origin:0 50%;text-shadow:0 3px 10px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.9)"><span style="font-weight:900;font-size:84px;line-height:1;color:#ffe89a">${n95}%+</span>
+       <div style="color:#fff;font-weight:800;font-size:25px;line-height:1.15;text-transform:uppercase;margin-top:6px">came after <b style="color:var(--gold)">65</b></div></div>
+    <div class="src" style="text-align:left;left:64px;width:700px;top:712px;color:#9fb0c8">As widely cited from Morgan Housel, The Psychology of Money</div>`)};
+
+S.sink=(f,c)=>{const a=pop(f,1,8), b=pop(f,7,8);
+  return `<div class="hl" style="top:296px;font-size:54px;color:#fff;transform:scale(${a||.001})">99% of his wealth</div>
+  <div class="hl" style="top:366px;font-size:92px;color:var(--gold);transform:scale(${b||.001})">came after 50</div>`};
+
+S.secret=(f,c)=>{
+  const a=pop(f,4,8), b=pop(f,9,8), x=f>=c.x?eb(pr(f,c.x,7)):0, ok=f>=c.ok?eb(pr(f,c.ok,8)):0;
+  const dim=f>=c.ok?1-.55*cl(pr(f,c.ok,8)):1;
+  return panel('cream',pill('What changed at <b>60</b>?',f)+
+   `<div class="card" style="left:70px;top:400px;width:450px;height:290px;transform:scale(${a||.001}) rotate(-2deg);opacity:${dim};padding:26px 30px">
+      <div style="font-size:21px;font-weight:800;color:#8b8f96;letter-spacing:1px">THE MYTH</div>
+      <div style="font-weight:900;font-size:50px;line-height:1.05;color:var(--navy);margin-top:10px">A SECRET<br>STOCK</div>
+      <svg width="150" height="60" style="left:30px;top:206px"><polyline points="0,40 30,44 60,30 90,36 120,14 150,20" fill="none" stroke="#b9bec6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="abs" style="right:-18px;top:${88}px;transform:rotate(-12deg) scale(${x?(2.2-1.2*cl(x)):0.001});opacity:${cl(x*2)};border:6px solid #c8102e;color:#c8102e;font-weight:900;font-size:50px;padding:2px 20px;border-radius:10px;background:rgba(255,255,255,.9);letter-spacing:2px">NOPE</div></div>
+    <div class="card" style="left:560px;top:400px;width:450px;height:290px;transform:scale(${(b||.001)*(1+.05*Math.sin(cl(ok)*Math.PI))}) rotate(1.5deg);padding:26px 30px;${ok?`box-shadow:0 0 0 ${6*cl(ok)}px var(--gold),0 10px 26px rgba(20,30,50,.25)`:''}">
+      <div style="font-size:21px;font-weight:800;color:#8b8f96;letter-spacing:1px">THE TRUTH</div>
+      <div style="font-weight:900;font-size:46px;line-height:1.05;color:var(--navy);margin-top:10px">COMPOUNDING</div>
+      <div style="font-weight:800;font-size:27px;color:#3e7d5a;margin-top:8px;opacity:${cl(ok)}">+ time did the work ✓</div>
+      <svg width="390" height="96" style="left:30px;top:180px"><path d="M0,90 C150,88 250,80 390,${90-84*cl(pr(f,c.ok,22))}" fill="none" stroke="#d9a520" stroke-width="7" stroke-linecap="round"/></svg></div>`)};
+
+S.pot=(f,c)=>{        // wide Flow clip of the pot fills the panel; one line above it changes when the bubbles come
+  const a=eo(pr(f,8,9)), sw=cl(pr(f,c.bubbles,6)), b=pop(f,c.bubbles,8);
+  return panelT(pill('Compounding = <b>boiling water</b>',f,196,37)+
+   `<div class="abs" style="left:0;top:272px;width:1080px;text-align:center;color:#fff;font-weight:800;font-size:33px;opacity:${a*(1-sw)};text-transform:uppercase;text-shadow:0 3px 10px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.9)">Looks like nothing is happening…</div>
+    <div class="abs" style="left:0;top:270px;width:1080px;text-align:center;color:var(--gold);font-weight:900;font-size:37px;transform:scale(${b||.001});text-transform:uppercase;text-shadow:0 3px 10px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.9)">…then it takes over the pot</div>`)};
+
+S.familiar=(f,c)=>{
+  const chip=(x,cue,ic,l1,l2,rot)=>{const p=pop(f,cue,8);return `<div class="card" style="left:${x}px;top:404px;width:308px;height:268px;transform:scale(${p||.001}) rotate(${rot}deg);padding:22px 18px;text-align:center">
+     <div style="width:92px;height:92px;border-radius:50%;background:#fbf0cf;margin:0 auto;font-size:50px;line-height:92px">${ic}</div>
+     <div style="font-weight:900;font-size:33px;color:var(--navy);margin-top:16px;line-height:1.05">${l1}</div>
+     <div style="font-weight:700;font-size:21px;color:#7b7f86;margin-top:8px">${l2}</div></div>`};
+  return panel('cream',pill('Sound <b>familiar</b>?',f)+chip(40,c.c1,'💼','CAREER BREAK','paused the pay cheque',-2)+chip(386,c.c2,'🏡','FAMILY FIRST','everyone else’s needs',1.5)+chip(732,c.c3,'📖','JUST STARTING','learning at 35 or 45',-1.5))};
+
+S.notbehind=(f,c)=>{const a=eo(pr(f,1,7)), b=pop(f,c.l2-2,8);
+  return `<div class="hl" style="top:292px;font-size:58px;color:#fff;opacity:${a}">You are</div>
+  <div class="hl" style="top:360px;font-size:112px;color:var(--gold);transform:scale(${b||.001})">not behind</div>`};
+
+S.lesson=(f,c)=>{const a=pop(f,1,8), b=pop(f,c.l2,8);
+  return `<div class="hl" style="top:300px;font-size:54px;color:#fff;transform:scale(${a||.001})">His biggest lesson</div>
+  <div class="hl" style="top:372px;font-size:62px;color:var(--gold);transform:scale(${b||.001})">isn’t about the billions</div>`};
+
+S.decades=(f,c)=>{    // wide Flow clip: the sapling stays small for a long time, then the tree fills the panel
+  const here=pop(f,6,8), later=pop(f,c.ahead,9), today=pop(f,c.pot,8);
+  return panelT(pill('Your best decades are <b>ahead</b>',f,196,38)+
+   `<div class="abs" style="left:0;top:272px;width:1080px;text-align:center;color:#ffe89a;font-weight:900;font-size:35px;transform:scale(${later||.001});text-transform:uppercase;text-shadow:0 3px 10px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.9)">most of the growth comes later ↗</div>
+    <div class="abs" style="left:40px;top:486px;transform:scale(${here||.001});transform-origin:0 50%;background:var(--gold);color:#16191f;font-weight:900;font-size:25px;padding:8px 14px;border-radius:9px;box-shadow:0 4px 12px rgba(0,0,0,.5)">YOU ARE HERE</div>
+    <div class="abs" style="left:42px;top:540px;color:#fff;font-weight:700;font-size:22px;opacity:${cl(here)};text-shadow:0 3px 10px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.9)">your 30s and 40s ▾</div>
+    <div class="abs" style="left:740px;top:660px;transform:scale(${today||.001});transform-origin:100% 50%;background:#fff;color:var(--navy);font-weight:900;font-size:27px;padding:8px 18px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.5)">START TODAY</div>`)};
+
+S.send=(f,c)=>{const s=pop(f,1,8);
+  return `<div class="pill" style="top:268px;transform:translateX(-50%) scale(${s});padding:18px 30px 16px;text-align:center;line-height:1.1">
+    <div style="font-size:37px">Send this to a woman who thinks</div>
+    <div style="font-size:56px;color:var(--gold);margin-top:4px">she started too late</div>
+    <div style="font-size:23px;margin-top:10px;letter-spacing:2px;color:#d9dde3">SHARE <svg width="30" height="26" viewBox="0 0 30 26" style="position:static;vertical-align:-4px;margin:0 6px;transform:translate(${Math.sin(f/4)*3}px,${-Math.sin(f/4)*3}px)"><path d="M2,12 L28,2 L18,24 L14,15 Z" fill="#f6c63c"/></svg> ▼</div></div>`};
+
+S.signoff=(f,c)=>{const a=pop(f,2,8), b=eo(pr(f,5,9));
+  const nb=f>=c.name0&&f<c.name1; const ni=eo(pr(f,c.name0,8)), no=1-eo(pr(f,c.name1-8,8));
+  return `<div class="card" style="left:70px;top:288px;width:128px;height:128px;border-radius:26px;transform:scale(${a||.001}) rotate(-4deg);padding:9px"><img src="logo.png" style="width:110px;height:110px;object-fit:contain"></div>
+   <div class="abs" style="right:${60-(1-b)*40}px;top:326px;opacity:${b};background:var(--navy);color:#fff;font-weight:800;font-size:27px;padding:10px 20px;border-radius:9px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 5px 14px rgba(0,0,0,.3)">Investing, made simple</div>
+   ${nb?`<div class="abs" style="left:190px;top:${1322+(1-ni)*40}px;width:700px;height:146px;opacity:${ni*no};background:linear-gradient(180deg,#234a7c,#1c3a63);border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.4);border-top:5px solid var(--line);text-align:center;padding-top:16px">
+      <div style="font-family:L;font-weight:600;font-size:60px;color:#fff;line-height:1.1">Hiral Goel</div>
+      <div style="font-weight:600;font-size:26px;color:#dbe5f2;margin-top:4px">Founder, Investing for Mummies</div></div>`:''}`};
+
+S.end=(f)=>{const a=eb(pr(f,2,12)), b=eo(pr(f,12,9)), c2=eo(pr(f,18,9));
+  return `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(90% 60% at 50% 42%,#ffffff 0%,#eefaf7 55%,#d8f0eb 100%)"></div>
+   <img class="abs" src="logo.png" style="left:270px;top:560px;width:540px;transform:scale(${a||.001})">
+   <div class="abs" style="left:0;top:1150px;width:1080px;text-align:center;opacity:${b};transform:translateY(${(1-b)*24}px)"><span style="background:var(--navy);color:#fff;font-weight:800;font-size:38px;padding:13px 32px;border-radius:40px">@investingformummies</span></div>
+   <div class="abs" style="left:0;top:1252px;width:1080px;text-align:center;opacity:${c2};transform:translateY(${(1-c2)*24}px)"><span style="background:var(--gold);color:#16191f;font-weight:800;font-size:30px;padding:10px 26px;border-radius:40px">Join our next batch</span></div>`};
+
+/* ---------------- frame assembly ---------------- */
+function caption(F,layout){
+  const c=TL.caps.find(c=>F>=c.f0&&F<c.f1); if(!c) return '';
+  const k=pr(F,c.f0,3), s=.9+.1*eo(k);
+  return `<div class="cap ${layout=='split'?'box':'soft'}" style="transform:translateX(-50%) scale(${s});opacity:${.4+.6*k}">${c.html}</div>`}
+window.SEEK=(F,layer)=>{
+  let h='';
+  if(F>=TL.end.f0){ if(layer!='under') h=S.end(F-TL.end.f0); st.innerHTML=h; return 'end'; }
+  const sh=TL.shots.find(s=>F>=s.f0&&F<s.f1); const f=F-sh.f0;
+  if(layer=='under'){ if(sh.id=='hook') h=S.hook_under(f,sh.cues); st.innerHTML=h; return sh.id; }
+  if(sh.layout!='split') h+=`<div class="abs" style="left:0;top:0;width:1080px;height:560px;background:linear-gradient(180deg,rgba(8,12,20,.55),rgba(8,12,20,0))"></div>`;
+  h+=S[sh.id](f,sh.cues)+caption(F,sh.layout);
+  st.innerHTML=h; return sh.id;};
+document.fonts.load('900 40px M');document.fonts.load('600 40px L');document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>
