@@ -1021,6 +1021,7 @@ body.gs{background:#050c15}
 body.typing .sl-steps,body.typing .sl-foot{display:none}
 body.typing .sl-wrap{gap:8px;padding-top:8px}
 body.typing .sl-body{gap:8px}
+body.fitting .stage *{animation:none!important;transition:none!important}
 </style>
 <!-- PostHog (games site, same project as www) -->
 <script>
@@ -1029,7 +1030,7 @@ posthog.init('phc_mDvDhsmf3Dh7utFvHUtEPhZX3J5anRGCME3FWuxCAVnk',{api_host:'https
 </script>
 </head>
 <body>
-<video id="bgv" class="bgv" src="wealth-hack-loop.mp4" poster="wealth-hack-stage.jpg" autoplay muted loop playsinline></video>
+<video id="bgv" class="bgv" muted loop playsinline preload="none"></video>
 <div id="bgShade" class="bgshade"></div>
 <div id="host" class="hide"></div>
 <div id="player" class="hide"></div>
@@ -1049,7 +1050,7 @@ const SHARE_URL='https://games.investingformummies.com/the-wealth-hack';
 const SUPABASE_URL='https://gkfldkytzfngwnkrwrga.supabase.co';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrZmxka3l0emZuZ3dua3J3cmdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5MzI4NDksImV4cCI6MjA5NDUwODg0OX0.wwyFY0bhbGhCKCpAjgZ0oCS8gda21FHcvDdvlg9xCmU';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const LOGO='IFM round logo for watermark.png';
+const LOGO='/assets/ifm-logo-256.webp';   // 256px, ~15 KB (the original PNG is 1 MB)
 const AV_EMOJI=['🦊','🐯','🦄','🐼','🦁','🐨','🐸','🦋','🐝','🦉','🐙','🦖','🌸','🍀','⭐','🚀','💎','🎯','🍰','🦚'];
 const AV_COLOR=['#d6452e','#2f66bd','#157f78','#a87a10','#7d3a9c','#c2487f','#16806c','#c7692a','#4f6f7c','#5b4fd0'];
 const REVEAL_DELAY=5200;            // phones wait this long after a reveal starts, so the projector's drum roll is not spoiled
@@ -1067,6 +1068,8 @@ function indianFormat(digits){ digits=String(digits).replace(/\D/g,''); if(!digi
   return (rest?rest.replace(/\B(?=(\d{2})+(?!\d))/g,',')+',':'')+last3; }
 const rupees=n=>'₹'+indianFormat(Math.round(n));          // the exact figure: ₹43,471
 const parseNum=v=>parseInt(String(v).replace(/\D/g,''),10)||0;
+// A name is what a student typed: strip control, zero-width and direction-override characters and broken emoji halves, then keep 16 whole characters.
+const cleanName=s=>Array.from(String(s==null?'':s)).filter(c=>!(c.length===1&&c>='\ud800'&&c<='\udfff')&&!/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/.test(c)).slice(0,16).join('').trim();
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 /* ── the maths: end-of-month SIP, monthly compounding (same as The Wealth Hack) ── */
@@ -1252,6 +1255,7 @@ async function initHost(){
   try{ if(window.self!==window.top) document.body.classList.add('framed'); }catch(e){ document.body.classList.add('framed'); }
   document.getElementById('host').classList.remove('hide');
   document.body.classList.add('host-bg');
+  { const v=document.getElementById('bgv'); if(v){ v.poster='wealth-hack-stage.jpg'; v.src='wealth-hack-loop.mp4'; v.muted=true; const pr=v.play&&v.play(); if(pr&&pr.catch) pr.catch(()=>{}); } }   // phones never download the backdrop video
   fitHost(); let _rz=null; addEventListener('resize',()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ fitHost(); if(state) renderHost(); },150); });
   if(!ROOM){ ROOM='L'+(1000+Math.floor(Math.random()*9000));   // L-prefix: never collides with E#### (Wealth Hack), MF####, SG#### or KBC's numeric PINs
     const p=new URLSearchParams(location.search);p.set('role','host');p.set('room',ROOM);history.replaceState(null,'','?'+p.toString()); }
@@ -1261,7 +1265,7 @@ async function initHost(){
     const {data}=await db.from('games').select('state,updated_at').eq('room_code',ROOM).maybeSingle();
     const s=data&&data.state;
     const recent=data&&data.updated_at&&(Date.now()-new Date(data.updated_at).getTime()<45*60*1000);
-    if(s&&recent&&s.settings&&s.phase!=='lobby'&&s.phase!=='end'&&Object.keys(s.players||{}).length>0){ state=s; state.hostId=MY_ID; state.results=state.results||{}; resumed=true; }
+    if(s&&recent&&s.settings&&Object.keys(s.players||{}).length>0){ state=s; state.hostId=MY_ID; state.results=state.results||{}; resumed=true; }
   }catch(e){}
   if(!resumed){ state=freshState(); await saveNow(); }
   if(DEMO) seedDemo();
@@ -1281,12 +1285,14 @@ async function initHost(){
     if(!document.getElementById('qrFull').classList.contains('hide')){ closeQRFull(); return; }
     if(e.code==='KeyM'){ toggleMute(); return; }
     if(e.code==='KeyR'){ reveal25(); return; }
+    if(e.repeat&&(e.code==='Space'||e.key==='ArrowRight'||e.key==='Enter'||e.key==='ArrowLeft'||e.key==='Backspace')){ e.preventDefault(); return; }
     if(e.code==='Space'||e.key==='ArrowRight'||e.key==='Enter'){ e.preventDefault(); hostAdvance(); }
     else if(e.key==='ArrowLeft'||e.key==='Backspace'){ e.preventDefault(); hostBack(); }
   },true);
   document.addEventListener('click',e=>{ ac(); const b=e.target.closest&&e.target.closest('button'); if(b) setTimeout(()=>b.blur(),0); },true);
   setInterval(()=>{ if(state&&state.phase!=='lobby'&&Date.now()-_lastActivity>IDLE_MS){ bump(); state=freshState(); saveNow(); renderHost(); } },30000);
   renderHost();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>setTimeout(refit,60));
 }
 function playerUrl(){return location.origin+location.pathname+'?role=player&room='+ROOM;}
 function makeQR(el,size){
@@ -1312,7 +1318,9 @@ function enterPhase(ph){
   if(ph==='r2_ask') state.show25=false;
 }
 function endGroups(){ const m=new Map(); ranked().filter(t=>t.pts>0&&t.pos<=3).forEach(t=>{ if(!m.has(t.pos)) m.set(t.pos,[]); m.get(t.pos).push(t); }); return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([pos,rows])=>({pos,rows})); }
+let _navAt=0; const navOK=()=>{ const n=Date.now(); if(n-_navAt<900) return false; _navAt=n; return true; };   // a double-click, a bouncing clicker or a held key must never skip a phase
 function hostAdvance(){
+  if(!navOK()) return;
   if(state.phase==='end'){ const n=endGroups().length, st=state.endStep||0; if(n&&st<n){ bump(); state.endStep=st+1; save(); renderHost(); } return; }
   const i=PHASES.indexOf(state.phase); if(i<0||i>=PHASES.length-1) return;
   if(state.phase==='lobby'&&!Object.keys(state.players).length) return;
@@ -1320,6 +1328,7 @@ function hostAdvance(){
   enterPhase(PHASES[i+1]); save(); renderHost();
 }
 function hostBack(){
+  if(!navOK()) return;
   if(state.phase==='end'&&(state.endStep||0)>0){ bump(); state.endStep--; save(); renderHost(); return; }
   const i=PHASES.indexOf(state.phase); if(i<=0) return; bump();
   const rk=roundOf(state.phase); if(rk&&/_reveal$/.test(state.phase)) delete state.results[rk];   // answers re-open, and are scored again on the next close
@@ -1328,15 +1337,16 @@ function hostBack(){
 function reveal25(){
   if(state.phase!=='r2_reveal'||state.show25) return; bump(); state.show25=true; save();
   const row=document.getElementById('row25'), b=document.getElementById('btn25'), n=document.getElementById('note25');
-  if(row) row.classList.add('show'); if(n) n.classList.add('show'); if(b) b.remove(); sfx.reveal(); setTimeout(()=>sfx.ding(),350);
+  if(row) row.classList.add('show'); if(n) n.classList.add('show'); if(b) b.remove(); setTimeout(fitStage,800); sfx.reveal(); setTimeout(()=>sfx.ding(),350);
 }
 function hostHandleAction(a){
-  if(!a||!a.type||!state) return; bump();
+  if(!a||!a.type||!state) return; if(typeof a.id!=='string'||!/^[A-Za-z0-9_-]{6,64}$/.test(a.id)) return; bump();
   if(a.type==='join'){
-    let name=String(a.name||'').slice(0,16).trim(); if(!name) return;
-    if(a.claim&&state.players[a.claim]&&a.id!==a.claim){ state.aliases=state.aliases||{}; state.aliases[a.id]=a.claim; save(); return; }   // "yes, that's me": this phone IS that player
+    let name=cleanName(a.name); if(!name) return;
+    if(a.claim&&state.phase!=='lobby'&&state.players[a.claim]&&a.id!==a.claim){ state.aliases=state.aliases||{}; state.aliases[a.id]=a.claim; save(); return; }   // "yes, that's me": this phone IS that player
     if(state.aliases&&state.aliases[a.id]){ save(); return; }
     if(!state.players[a.id]){
+      if(Object.keys(state.players).length>=150) return;
       const taken=Object.values(state.players).map(p=>p.name.toLowerCase()); let nm=name, k=2; while(taken.includes(nm.toLowerCase())) nm=name.slice(0,13)+' '+(k++); name=nm;
       const n=Object.keys(state.players).length;
       state.players[a.id]={id:a.id,name,av:AV_EMOJI[n%AV_EMOJI.length],color:AV_COLOR[n%AV_COLOR.length],guess:{}};
@@ -1380,7 +1390,24 @@ function renderHost(){
   else if(/_reveal$/.test(ph)){ h.innerHTML=tplReveal(rk); playReveal(rk); }
   else if(ph==='r3_ladder'){ h.innerHTML=tplLadder(); if(_played!==ph+':'+state.nonce){ _played=ph+':'+state.nonce; [0,1,2,3,4].forEach(i=>later(()=>i?sfx.rise(i):sfx.reveal(),i*1100+350)); later(()=>sfx.win(),5*1100+500); } }
   else if(ph==='end'){ h.innerHTML=tplEnd(); playEnd(); }
-  if(lobby) makeQR(document.getElementById('lobbyQr'),Math.round(rootPx*(document.body.classList.contains('hc')?12.25:14)));
+  const qrPx=r=>Math.round(r*(document.body.classList.contains('hc')?12.25:14));
+  if(lobby) makeQR(document.getElementById('lobbyQr'),qrPx(rootPx));
+  for(let k=0;k<2;k++){ const fp=fitStage(); if(!lobby||fp>=rootPx-0.4) break; makeQR(document.getElementById('lobbyQr'),qrPx(fp)); }
+  setTimeout(refit,700); setTimeout(refit,2600);   // web fonts and images can change the line breaks after the first paint
+}
+function refit(){ if(!isHost||!state||!document.querySelector('#host .stage')) return; const before=parseFloat(document.documentElement.style.fontSize)||16, fp=fitStage();
+  if(state.phase==='lobby'&&fp<before-0.4){ const q=document.getElementById('lobbyQr'); if(q) makeQR(q,Math.round(fp*(document.body.classList.contains('hc')?12.25:14))); } }
+// Whatever the screen, nothing may sit under the Next button or off the bottom: shrink the whole stage a little until it fits.
+function fitStage(){
+  const root=document.documentElement; let px=parseFloat(root.style.fontSize)||16;
+  const st=document.querySelector('#host .stage'); if(!st) return px;
+  const nx=document.getElementById('hostNext'), nr=(nx&&getComputedStyle(nx).display!=='none')?nx.getBoundingClientRect():null;
+  const limit=nr&&nr.height>0?nr.top-24:innerHeight-10;   // the Next button has a glow, so keep a clear gap above it
+  const bottom=()=>{ let m=0; [...st.children].forEach(c=>{ const r=c.getBoundingClientRect(); if(r.height>0&&r.bottom>m) m=r.bottom; }); return m; };
+  document.body.classList.add('fitting');   // measure the finished layout, not the first frame of an entrance animation
+  for(let i=0;i<16&&bottom()>limit&&px>10.5;i++){ px=Math.max(10.5,px-(bottom()>limit+150?1:0.5)); root.style.fontSize=px+'px'; }
+  document.body.classList.remove('fitting');
+  return px;
 }
 function playEnd(){
   const g=endGroups(), n=g.length, st=state.endStep||0, key='end:'+state.nonce+':'+st; if(_played===key) return; _played=key;
@@ -1556,7 +1583,7 @@ async function initPlayer(){
   loadG(); renderPlayer();
   // safety net for dropped realtime events: runs for EVERYONE, joined or not, so a phone stuck on "Joining…" still finds the room
   const poll=async()=>{ try{ const {data}=await db.from('games').select('state').eq('room_code',ROOM).maybeSingle();
-      if(data&&data.state&&data.state.updatedAt!==(state&&state.updatedAt)){ state=data.state; _lastStateAt=Date.now(); renderPlayer(); }
+      if(data&&data.state){ _lastStateAt=Date.now(); if(data.state.updatedAt!==(state&&state.updatedAt)){ state=data.state; renderPlayer(); } }
     }catch(e){} };
   setInterval(poll,2500);
   let hiddenAt=0;
@@ -1565,26 +1592,26 @@ async function initPlayer(){
     poll();
     if(!hiddenAt||Date.now()-hiddenAt<8000) return;
     const seen=_lastStateAt;
-    setTimeout(()=>{ if(_lastStateAt===seen&&me()){ const o=document.createElement('div'); o.className='rejoin'; o.innerHTML='<div><h2>Tap to rejoin</h2><p>Your phone lost the game for a moment.</p></div>'; o.onclick=()=>location.reload(); document.body.appendChild(o); } },4000);
+    setTimeout(()=>{ if(_lastStateAt===seen&&me()&&!document.querySelector('.rejoin')){ const o=document.createElement('div'); o.className='rejoin'; o.innerHTML='<div><h2>Tap to rejoin</h2><p>Your phone lost the game for a moment.</p></div>'; o.onclick=()=>location.reload(); document.body.appendChild(o); } },4000);
   });
 }
 const myId=()=>{ const al=state&&state.aliases; return (state&&state.players&&state.players[MY_ID])?MY_ID:((al&&al[MY_ID])||MY_ID); };
 function me(){ return state&&state.players?state.players[myId()]:null; }
 function joinCheck(){ const n=(document.getElementById('nameInput')||{}).value||''; const b=document.getElementById('joinBtn'); if(b) b.disabled=!n.trim(); }
-let _claim=null, _joinT=null;
+let _claim=null, _joinT=null, _knockGid=null;
 // Join keeps knocking until the host's state shows this phone, so one dropped message never means "refresh and try again".
 function sendJoin(extra){
-  joinSent=true; const msg=Object.assign({type:'join',id:MY_ID,name:myName},extra||{}); sendAction(msg);
+  _knockGid=state&&state.gid; joinSent=true; const msg=Object.assign({type:'join',id:MY_ID,name:myName},extra||{}); sendAction(msg);
   clearInterval(_joinT); let n=0;
   _joinT=setInterval(()=>{ if(me()){ clearInterval(_joinT); return; } if(++n>16){ clearInterval(_joinT); joinSent=false; _joinFail=true; renderPlayer(); return; } sendAction(msg); },2500);
   renderPlayer();
 }
 let _joinFail=false;
 function doJoin(){
-  const n=(document.getElementById('nameInput').value||'').trim(); if(!n){ document.getElementById('nameInput').focus(); return; }
+  const n=cleanName(document.getElementById('nameInput').value||''); if(!n){ document.getElementById('nameInput').focus(); return; }
   myName=n; try{ localStorage.setItem('ls_name',n); }catch(e){} _joinFail=false;
   const dup=Object.values((state&&state.players)||{}).find(q=>q.name.toLowerCase()===n.toLowerCase());
-  if(dup&&!(state.players&&state.players[MY_ID])){ _claim={id:dup.id,name:dup.name}; renderPlayer(); return; }   // same name already in: is that you coming back?
+  if(dup&&state&&state.phase!=='lobby'&&!(state.players&&state.players[MY_ID])){ _claim={id:dup.id,name:dup.name}; renderPlayer(); return; }   // same name already in: is that you coming back?
   sendJoin();
 }
 function doClaim(yes){ const c=_claim; _claim=null; sendJoin(yes?{claim:c.id}:{}); }
@@ -1658,7 +1685,8 @@ function renderPlayer(){
   if(!p){
     if(_claim) return paint('claim',shell(`<div class="gs-card center"><div class="gs-hello">🤔</div><h2>Is that you, ${esc(_claim.name)}?</h2><p>Someone called ${esc(_claim.name)} is already in the game. If you were logged out, tap yes and you carry on with your points.</p>
       <button class="gs-lock" style="margin-top:10px" onclick="doClaim(true)">YES, THAT'S ME</button><button class="gs-ghost" style="margin-top:8px" onclick="doClaim(false)">No, I'm a different ${esc(_claim.name)}</button></div>`));
-    if(joinSent) return paint('joining',shell(`<div class="gs-card center"><div class="gs-bounce">🚪</div><h2>Joining…</h2><p>${esc(myName)}. Hang on, no need to refresh.</p></div>`));
+    if(joinSent){ if(state.gid&&_knockGid!==state.gid&&myName){ sendJoin(); return; }   // the host started a fresh room: knock again instead of waiting forever
+      return paint('joining',shell(`<div class="gs-card center"><div class="gs-bounce">🚪</div><h2>Joining…</h2><p>${esc(myName)}. Hang on, no need to refresh.</p></div>`)); }
     joinSent=false;
     return paint('join'+(_joinFail?'f':''),shell(`<div class="gs-card"><div class="gs-hello">👋</div><h2>What should we call you?</h2><p>${_joinFail?'We could not reach the room. Check your signal and tap join again.':'Just your first name. Everyone gets the same question.'}</p>
       <input id="nameInput" class="gs-name-in" maxlength="16" placeholder="First name" value="${esc(myName)}" autocomplete="off" oninput="joinCheck()" onkeydown="if(event.key==='Enter')doJoin()">
