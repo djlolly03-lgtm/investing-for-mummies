@@ -16,6 +16,10 @@ GIDS = {'feedback':332313533,'iya':1183926362,'ift':1184692538,
 RECS = ['Highly recommend!','Likely','Maybe','Not likely']
 TEST_EMAILS = {'test@example.com','asba@moogaworld.com'}
 TEST_NAMES = {'asba aga','test audit user'}   # staff test submissions that arrive with other emails (found 6 Nov 2026)
+# 3 Dec 2026: the new corporate workshop form was tested 27-30 Nov by staff ("Jsisis Jsisj", "bgdbd good"),
+# and a staff member filled the course form with "Na" in every answer. None are real attendees.
+WS_TEST_NAMES = {'asba','n','narendra gurav'}
+STAFF_DOMAIN = '@investingformummies.com'
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE,'data')
 
@@ -74,7 +78,7 @@ def workshops():
             sug=' / '.join(x for x in (blankish(col(r,'Improvement Ideas')),blankish(col(r,'Suggestions'))) if x)
             o.update(improve=sug,attend=am,future=ft,games=' — favourite: '.join(x for x in (col(r,'Game Enjoyment'),col(r,'Favorite Game')) if x),shifted='')
         out.append(o)
-    out=[o for o in out if o['name'].strip().lower() not in TEST_NAMES and not o['name'].lower().startswith('test')]
+    out=[o for o in out if o['name'].strip().lower() not in (TEST_NAMES|WS_TEST_NAMES) and not o['name'].lower().startswith('test')]
     for o in out: o['useful']=clean_text(o['useful'])
     return out
 
@@ -107,7 +111,7 @@ def main():
         g=lambda k: col(r,k)
         course,q1,q2,q3,q4,fut,wa_or_journey,testi=g('Course'),g('Q1'),g('Q2'),g('Q3'),g('Q4'),g('Future Interests'),g('Investment Journey'),g('Testimonial')
         dash_literal[q2]+=1   # what the dashboard counts, uncorrected
-        if email in TEST_EMAILS or q1.strip().lower()=='test' or name.lower().startswith(('test ','deploy test')):
+        if email in TEST_EMAILS or email.endswith(STAFF_DOMAIN) or q1.strip().lower()=='test' or name.lower().startswith(('test ','deploy test')):
             tests.append(name); continue
         o={'programme':'IFM','name':name,'email':email,'batch':batch_of.get(email) or name_batch.get(' '.join(name.lower().split()),'—'),
            'submitted':(g('Submitted At') or g('Timestamp'))[:19]}
