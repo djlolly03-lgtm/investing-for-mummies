@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- The Wealth Conversation by Hiral Goel · ONE-PAGER (3 Dec 2026). Asba's one-page copy, redesigned in the
+     same house style as the five module PDFs (phone width, Lora + Nunito, navy/teal/gold, icon cards, gold rules).
+     One continuous page: render with  node render-long.js one-pager-phone.html "<name>.pdf"  -->
+<html lang="en"><head><meta charset="utf-8">
+<title>The Wealth Conversation by Hiral Goel</title>
+<style>
+  :root{--navy:#1a3a5c;--navy-lt:#264d78;--teal:#2a9d8f;--muted:#5a7d8a;--cream:#f7faf9;
+        --mint:#bde9e4;--mint-lt:#e0f3f0;--gold:#c9a84c;--gold-dk:#9a7a2a;--gold-lt:#f5f0e0;--ice:#d3e2ec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:135mm;background:#fff}
+  body{font-family:Nunito,Arial,sans-serif;color:var(--navy);font-size:13pt;line-height:1.42;
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h1,h2,h3{font-family:Lora,Georgia,serif}
+  .band{padding:10mm 9mm 11mm}
+  .eyebrow{font-size:10pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+  h2{font-size:23pt;line-height:1.15;margin-top:2mm;text-wrap:balance}
+  h2 em{color:var(--teal)}
+  .rule{height:.8mm;width:16mm;background:var(--gold);border-radius:1mm;margin:3mm 0 5mm}
+  p + p{margin-top:3mm}
+
+  /* hero */
+  .hero{background:var(--navy);color:#fff}
+  .hero .logo{height:14mm}
+  .hero .eyebrow{color:var(--mint);margin-top:9mm}
+  .hero h1{font-size:34pt;line-height:1.05;margin-top:2.5mm}
+  .hero h1 span{display:block;color:var(--gold)}
+  .hero .by{font-family:Lora,serif;font-style:italic;font-size:16pt;color:var(--mint);margin-top:2mm}
+  .hero .tag{font-family:Lora,serif;font-size:15pt;line-height:1.32;margin-top:5mm}
+  .photos{position:relative;margin-top:7mm;height:78mm}
+  .photos .main{width:100%;height:70mm;object-fit:cover;border-radius:5mm;display:block}
+  .photos .inset{position:absolute;right:4mm;bottom:0;width:36mm;height:44mm;object-fit:cover;object-position:40% 40%;border-radius:4mm;border:1.4mm solid #fff;box-shadow:0 1mm 3mm rgba(0,0,0,.3)}
+  .hero .bio{display:flex;gap:3.4mm;align-items:center;margin-top:6mm;font-size:12pt;color:var(--ice);line-height:1.38}
+  .hero .bio img{width:15mm;height:15mm;border-radius:50%;object-fit:cover;object-position:30% 18%;border:.7mm solid var(--gold);flex:none}
+  .hero .bio b{color:#fff}
+
+  /* why */
+  .lead{font-family:Lora,serif;font-weight:600;font-size:17pt;line-height:1.3}
+  .who-card{background:var(--navy);color:#fff;border-radius:5mm;padding:4.6mm 5mm;margin-top:6mm}
+  .who-card ul{list-style:none}
+  .who-card li{padding-left:6mm;position:relative}
+  .who-card li + li{margin-top:3.2mm}
+  .who-card li:before{content:"";position:absolute;left:0;top:2.4mm;width:2.8mm;height:2.8mm;border-radius:50%;background:var(--gold)}
+  .who-card b{color:var(--gold)}
+
+  /* series */
+  .series{background:var(--cream)}
+  .choose{background:var(--gold);color:var(--navy);border-radius:4mm;padding:3.6mm 4.4mm;font-weight:800;font-size:12.5pt;line-height:1.38}
+  .choose small{display:block;font-size:9pt;letter-spacing:.16em;margin-bottom:.8mm}
+  .mod{background:#fff;border-radius:5mm;padding:4.4mm 4.6mm;margin-top:4mm}
+  .mod .top{display:grid;grid-template-columns:13mm 1fr auto;gap:3.2mm;align-items:center}
+  .mod .bub{width:13mm;height:13mm;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+  .mod .bub img{width:8mm;height:8mm}
+  .mod .n{font-size:9.5pt;font-weight:800;letter-spacing:.16em;color:var(--teal)}
+  .mod h3{font-size:15.5pt;line-height:1.18}
+  .mod .hrs{background:var(--mint-lt);border-radius:10mm;padding:1mm 3mm;font-weight:800;font-size:10.5pt;white-space:nowrap;align-self:start;margin-top:1mm}
+  .mod p{font-size:12pt;line-height:1.42;margin-top:2.6mm;color:#2b4a68}
+  .games{display:grid;grid-template-columns:12mm 1fr;gap:3.4mm;align-items:start;background:var(--mint-lt);border-radius:4mm;padding:4mm 4.4mm;margin-top:6mm;font-size:12pt;line-height:1.42}
+  .games .ic{width:12mm;height:12mm;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+  .games .ic img{width:7.4mm;height:7.4mm}
+  .games b{font-weight:800}
+
+  /* outcomes */
+  .ticks{list-style:none;margin-top:1mm}
+  .ticks li{display:grid;grid-template-columns:7mm 1fr;gap:3mm;align-items:center;background:var(--mint-lt);border-radius:3mm;padding:2.8mm 3.6mm;font-weight:700;font-size:12.5pt;line-height:1.3}
+  .ticks li + li{margin-top:2.2mm}
+  .ticks img{width:7mm;height:7mm}
+
+  /* close */
+  .close{background:var(--navy);color:#fff;position:relative}
+  .close .badge{position:absolute;right:9mm;top:10mm;width:22mm}
+  .close .eyebrow{color:var(--mint)}
+  .close .name{font-family:Lora,serif;font-weight:700;font-size:20pt;margin-top:3mm}
+  .close .role{font-size:11.5pt;color:var(--mint);font-weight:700}
+  .contact{list-style:none;margin-top:7mm}
+  .contact li{font-weight:700;font-size:13pt}
+  .contact li + li{margin-top:1.8mm}
+  .contact small{display:inline-block;width:20mm;font-size:9pt;font-weight:800;letter-spacing:.14em;color:var(--mint)}
+  .foot{margin-top:10mm;padding-top:4mm;border-top:.3mm solid rgba(189,233,228,.3);font-size:8.5pt;font-weight:800;letter-spacing:.12em;color:var(--ice)}
+</style></head>
+<body>
+
+<section class="band hero">
+  <img class="logo" src="../assets/logo-lockup-dark.png" alt="Investing for Mummies">
+  <div class="eyebrow">A five-part workshop series</div>
+  <h1>The Wealth <span>Conversation</span></h1>
+  <div class="by">by Hiral Goel</div>
+  <div class="tag">From knowing you have money to understanding what it can do.</div>
+  <div class="photos">
+    <img class="main" src="op-room.jpg" alt="A full corporate room at a Wealth Conversation workshop">
+    <img class="inset" src="op-hiral.jpg" alt="Hiral Goel teaching at the screen">
+  </div>
+  <div class="bio"><img src="mb-hiral-fs.jpg" alt="Hiral Goel"><div><b>Hiral Goel</b> is a financial educator and the founder of Investing for Mummies and The Wealth Conversation.</div></div>
+</section>
+
+<section class="band">
+  <div class="eyebrow">Why it matters</div>
+  <h2>Financial confidence for <em>your people</em></h2><div class="rule"></div>
+  <p class="lead">Money decisions often feel harder than they need to be. This series makes them simple.</p>
+  <p style="margin-top:4mm">Practical, interactive workshops that take your employees through the building blocks of personal wealth: how to think about money, where it can be invested, and how to evaluate the products and decisions that shape a portfolio.</p>
+  <p>The aim is not to turn anyone into a financial expert, but to give them the knowledge, frameworks and confidence to understand their financial world and take part in it.</p>
+  <div class="who-card"><ul>
+    <li><b>Those new to investing.</b> Every concept is built up from the foundations.</li>
+    <li><b>Active investors.</b> A progressive, structured framework for the decisions they already make.</li>
+  </ul></div>
+</section>
+
+<section class="band series">
+  <div class="eyebrow">The workshop series</div>
+  <h2>Five workshops, <em>18 hours in total</em></h2><div class="rule"></div>
+  <div class="choose"><small>CHOOSE WHAT FITS YOUR TEAM</small>Opt for the full series, or for any one module or modules that are relevant to your group.</div>
+
+  <article class="mod"><div class="top"><span class="bub"><img src="../icons/png/m1-blueprint-teal.png" alt=""></span><div><div class="n">MODULE 01</div><h3>The Money Blueprint</h3></div><span class="hrs">3 hours</span></div>
+    <p>A structured framework to gain deeper insight into their investments, which they can implement to make better financial decisions. Covers saving versus investing, inflation and compounding, and planning financial goals around their future cost and timing.</p></article>
+  <article class="mod"><div class="top"><span class="bub"><img src="../icons/png/m2-shield-teal.png" alt=""></span><div><div class="n">MODULE 02</div><h3>Insurance Decoded</h3></div><span class="hrs">3 hours</span></div>
+    <p>Introduces the complicated world of insurance, breaks down the jargon and shows how to think through term and health insurance in detail. Covers what to look for in a term policy, and health insurance features and exclusions.</p></article>
+  <article class="mod"><div class="top"><span class="bub"><img src="../icons/png/m3-blocks-teal.png" alt=""></span><div><div class="n">MODULE 03</div><h3>Asset Classes: The Building Blocks</h3></div><span class="hrs">4 hours</span></div>
+    <p>Introduces the different asset classes (cash, fixed income, gold and real estate), the features of each, the questions to think through before adding them to your portfolio, and the role each can play.</p></article>
+  <article class="mod"><div class="top"><span class="bub"><img src="../icons/png/m4-candles-teal.png" alt=""></span><div><div class="n">MODULE 04</div><h3>The Stock Market Demystified</h3></div><span class="hrs">4 hours</span></div>
+    <p>Takes you behind the scenes of the stock market: how it operates, from IPOs and exchanges to buying, selling and corporate actions, and why companies undertake them.</p></article>
+  <article class="mod"><div class="top"><span class="bub"><img src="../icons/png/m5-map-teal.png" alt=""></span><div><div class="n">MODULE 05</div><h3>The Mutual Fund Map</h3></div><span class="hrs">4 hours</span></div>
+    <p>How to navigate the vast world of mutual funds and understand what really matters when choosing one. You will know what questions to think through before you invest in one.</p></article>
+
+  <div class="games"><span class="ic"><img src="../icons/png/le-games-teal.png" alt=""></span><div><b>Every workshop combines practical learning with games, simulations, real-life scenarios and discussions,</b> and comes with take-home handouts and reference guides. These activities help participants apply what they learn, challenge assumptions and reinforce key concepts in a memorable way.</div></div>
+</section>
+
+<section class="band">
+  <div class="eyebrow">What participants walk away with</div>
+  <h2>Clarity they can <em>act&nbsp;on</em> from&nbsp;day&nbsp;one</h2><div class="rule"></div>
+  <p style="margin-bottom:4mm">A mental map of their financial world, and how goals, risk, asset allocation, investment choices and portfolio fit together. They will be able to:</p>
+  <ul class="ticks">
+    <li><img src="../icons/png/ui-check-light.png" alt="">Set clear, measurable financial goals</li>
+    <li><img src="../icons/png/ui-check-light.png" alt="">Organise money into Protect, Stabilise &amp; Grow</li>
+    <li><img src="../icons/png/ui-check-light.png" alt="">Take a long-term approach to wealth</li>
+    <li><img src="../icons/png/ui-check-light.png" alt="">Think strategically about investing, using a framework to evaluate decisions</li>
+    <li><img src="../icons/png/ui-check-light.png" alt="">Understand their own portfolio, and risk as an integral part of building one</li>
+    <li><img src="../icons/png/ui-check-light.png" alt="">Ask the right questions before making financial decisions</li>
+  </ul>
+</section>
+
+<section class="band close">
+  <img class="badge" src="../assets/logo-badge.png" alt="Investing for Mummies">
+  <div class="eyebrow">Get in touch</div>
+  <div class="name">Hiral Goel</div>
+  <div class="role">Founder, Investing for Mummies</div>
+  <ul class="contact">
+    <li><small>EMAIL</small>hiral@investingformummies.com</li>
+    <li><small>PHONE</small>+91 88987 03415</li>
+    <li><small>WEB</small>investingformummies.com</li>
+  </ul>
+  <div class="foot">THE WEALTH CONVERSATION BY HIRAL GOEL · INVESTING FOR MUMMIES</div>
+</section>
+</body></html>
