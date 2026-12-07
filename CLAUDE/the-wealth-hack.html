@@ -1629,14 +1629,15 @@ function syncGuess(rk){
   clearInterval(_syncT); let n=0;
   _syncT=setInterval(()=>{ const m=me(), v=myLocal[rk]; if(!v||!state||state.phase!==rk+'_ask'||(m&&m.guess&&m.guess[rk]===v)||++n>24){ clearInterval(_syncT); return; } sendAction({type:'guess',id:MY_ID,round:rk,value:v}); },1800);
 }
-function pLock(rk){ if(!(_pendingVal>0)) return; myLocal[rk]=_pendingVal; myLockedNonce[rk]=state.nonce; persistG(); sendAction({type:'guess',id:MY_ID,round:rk,value:_pendingVal}); syncGuess(rk); document.body.classList.remove('typing'); renderPlayer(); }
+function pLock(rk){ if(!(_pendingVal>0)) return; _lockAt=Date.now(); myLocal[rk]=_pendingVal; myLockedNonce[rk]=state.nonce; persistG(); sendAction({type:'guess',id:MY_ID,round:rk,value:_pendingVal}); syncGuess(rk); document.body.classList.remove('typing'); renderPlayer(); }
 function pChange(rk){
+  if(Date.now()-_lockAt<1000) return;   // the click that follows a lock-in lands on this button (it sits where LOCK IT IN was) and would undo the lock
   myLockedNonce[rk]=-1; persistG(); clearInterval(_syncT); sendAction({type:'unlock',id:MY_ID,round:rk});
   let n=0; const u=setInterval(()=>{ const m=me(); if(!m||!m.guess||!m.guess[rk]||++n>6||myLockedNonce[rk]!==-1||state.phase!==rk+'_ask'){ clearInterval(u); return; } sendAction({type:'unlock',id:MY_ID,round:rk}); },1500);
   renderPlayer();
 }
 // one tap is enough: act on touch-down (a tap that first closes the keypad used to move the button and miss), and ignore the click that follows
-let _lastTap=0;
+let _lastTap=0, _lockAt=0;
 function tapOnce(e,fn){ if(e&&e.preventDefault) e.preventDefault(); const n=Date.now(); if(n-_lastTap<600) return; _lastTap=n; fn(); }
 function ifmShare(msg){ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank'); }
 const WA_ICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
@@ -1766,8 +1767,8 @@ let SOLO={i:-1,g:{},roll:null};
 function initSolo(){ document.getElementById('player').classList.remove('hide'); document.body.classList.add('player-bg','gs'); state=freshState(); SOLO={i:-1,g:{},roll:null}; renderSolo(); }
 function soloGo(){ SOLO.i=0; renderSolo(); }
 function soloAgain(){ SOLO={i:0,g:{},roll:null}; renderSolo(); }
-function soloNext(){ SOLO.i++; renderSolo(); }
-function soloLock(rk){ if(!(_pendingVal>0)) return; SOLO.g[rk]=_pendingVal; SOLO.roll=rk; _pendingVal=0; document.body.classList.remove('typing'); renderSolo(); }
+function soloNext(){ if(Date.now()-_lockAt<1000) return; SOLO.i++; renderSolo(); }   // same trailing-click guard as pChange
+function soloLock(rk){ if(!(_pendingVal>0)) return; _lockAt=Date.now(); SOLO.g[rk]=_pendingVal; SOLO.roll=rk; _pendingVal=0; document.body.classList.remove('typing'); renderSolo(); }
 function soloRow(rk){ const g=SOLO.g[rk]; if(!g) return null; const real=Math.round(realOf(rk,state.settings)); return {guess:g,real,gap:Math.abs(g-real)}; }
 function soloShareText(){
   const s=state.settings, a=realOf('r1',s), b=realOf('r3',s), d=b-a, L=['🎲 *'+GAME_NAME+'*','_guess the number_',''];
