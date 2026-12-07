@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Money Blueprint — Investing for Mummies</title>
+<meta name="description" content="See what your goal will really cost after inflation, and what you would need to save to get there."/>
+<link rel="canonical" href="https://games.investingformummies.com/money-blueprint.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Investing for Mummies"/>
+<meta property="og:title" content="Money Blueprint — what will your dream really cost?"/>
+<meta property="og:description" content="See what your goal will really cost after inflation, and what you would need to save to get there."/>
+<meta property="og:url" content="https://games.investingformummies.com/money-blueprint.html"/>
+<meta property="og:image" content="https://games.investingformummies.com/assets/og-games.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<!-- No analytics on purpose: the inputs are a family's money plans and never leave the device. -->
+<style>
+/* Tokens match the Oct 2026 games home (index.html): cream page, navy ink, teal + gold, Lora display / Nunito body.
+   Layout: short hero → ONE goal card at a time (inputs | live result), tabs only once there are 2+ goals → total → visual explainer. */
+:root{
+  --teal:#2a9d8f; --teal-dk:#1f7d72;
+  --navy:#1a3a5c; --navy-dk:#0f2740;
+  --gold:#c9a84c; --gold-dk:#a8862e; --gold-lt:#f6e7bf;
+  --coral:#e07a3f;
+  --cream:#f7faf9; --mint:#bde9e4; --mint-lt:#e6f4f1;
+  --muted:#5a7d8a; --line:#dfe9e6;
+  --serif:'Lora',Georgia,serif; --sans:'Nunito',system-ui,sans-serif;
+  --shadow:0 8px 24px rgba(26,58,92,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--cream);color:var(--navy);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;line-height:1.1}
+h1 em,h2 em{font-style:italic;color:var(--teal)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dk)}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--gold);border-radius:2px}
+.eyebrow.on-dark{color:var(--mint)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;background:rgba(247,250,249,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:17px;color:var(--navy);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:contain}
+.brand small{display:block;font-family:var(--sans);font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dk)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:100px;font-weight:800;font-size:14.5px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pill.ghost{background:transparent;color:var(--navy);border:2px solid var(--mint)}
+.pill.ghost:hover{background:var(--mint-lt)}
+.pill.teal{background:#1f7a70;color:#fff}
+.pill.teal:hover{background:#175e56}
+.pill.dash{border:2px dashed var(--teal);background:transparent;color:var(--teal-dk)}
+.pill.dash:hover{background:var(--mint-lt);border-style:solid}
+
+/* HERO */
+.hero{padding:26px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,50px);margin:12px 0 12px}
+.hero p{font-size:17px;color:var(--muted);max-width:46ch}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.trust span{font-size:12.5px;font-weight:800;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:100px;padding:6px 12px}
+.art{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,var(--navy),var(--navy-dk));box-shadow:var(--shadow);aspect-ratio:16/11}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.art video.ready{opacity:1}
+@media(max-width:760px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero .art{display:none}
+  .hero{padding-top:20px}
+  .hero p{font-size:16px}
+}
+/* hero illustration motion */
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.rise rect{transform-box:fill-box;transform-origin:bottom;animation:rise 1.1s cubic-bezier(.2,.9,.3,1.2) both}
+.twinkle{animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2}}
+
+/* TABS (only when 2+ goals) */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;margin-top:18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs:empty{display:none}
+.tab{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 12px;border-radius:100px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(26,58,92,.05)}
+.tab .e{font-size:19px}
+.tab small{font-weight:800;color:var(--gold-dk)}
+.tab[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab[aria-selected=true] small{color:var(--gold)}
+
+/* GOAL CARD */
+.planner{margin-top:18px}
+.goal{background:#fff;border-radius:28px;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:18px;animation:pop .4s ease-out}
+.goal[hidden]{display:none}
+@keyframes pop{from{transform:translateY(12px);opacity:.3}to{transform:none;opacity:1}}
+.goal-body{display:grid;grid-template-columns:1fr}
+@media(min-width:900px){
+  .goal-body{grid-template-columns:1.02fr .98fr;align-items:start}
+  .goal-body .reveal{position:sticky;top:76px;margin:16px 16px 16px 0;border-radius:24px}
+  .goal-body .inputs{grid-template-columns:1fr}
+}
+.goal-top{display:flex;align-items:center;gap:14px;padding:20px 20px 4px}
+.goal-emoji{width:54px;height:54px;border-radius:18px;background:var(--mint-lt);display:grid;place-items:center;font-size:30px;flex-shrink:0;transition:transform .3s}
+.goal-emoji.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25) rotate(-8deg)}}
+.who{flex:1;min-width:0}
+.who label{display:block;font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dk);margin-bottom:4px}
+.picker{position:relative}
+.picker select{-webkit-appearance:none;appearance:none;width:100%;height:50px;border:2px solid var(--line);border-radius:16px;background:var(--cream);padding:0 44px 0 14px;font-family:var(--serif);font-weight:600;font-size:19px;color:var(--navy);cursor:pointer;outline:none}
+.picker select:focus{border-color:var(--teal);background:#fff}
+.picker::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#b9665a;font-size:18px;font-weight:900;cursor:pointer;flex-shrink:0;align-self:flex-end;margin-bottom:4px}
+.x:hover{background:#fbeceb}
+
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;padding:16px 20px 22px;align-content:start}
+@media(max-width:640px){.inputs{grid-template-columns:1fr}}
+.q{display:flex;flex-direction:column;gap:8px;min-width:0}
+.q.wide{grid-column:1/-1}
+.q-label{font-weight:900;font-size:14.5px;color:var(--navy)}
+.q-label .opt{font-weight:700;color:var(--muted)}
+.namebox{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--muted)}
+.namebox input{flex:1;min-width:0;height:38px;border:0;border-bottom:2px dashed var(--mint);background:transparent;font-weight:800;font-size:15px;color:var(--navy);outline:none}
+.namebox input:focus{border-bottom-color:var(--teal)}
+.money{position:relative}
+.money .rs{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--muted);font-size:18px}
+.money input{width:100%;height:58px;padding:0 112px 0 38px;border:2px solid var(--line);border-radius:16px;background:var(--cream);font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;outline:none;transition:border-color .2s,background .2s}
+.money input:focus{border-color:var(--teal);background:#fff}
+.money .words{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:900;color:var(--teal-dk);background:var(--mint-lt);padding:4px 9px;border-radius:100px;pointer-events:none}
+.money.sm input{height:48px;font-size:17px}
+.filled{font-size:12.5px;font-weight:800;color:var(--gold-dk)}
+.filled:empty{display:none}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{border:1.5px solid var(--line);background:#fff;border-radius:100px;padding:5px 11px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer}
+.quick button:hover{border-color:var(--teal);color:var(--teal-dk)}
+
+.slide-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.val{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--teal-dk);white-space:nowrap}
+.val small{font-family:var(--sans);font-size:13px;font-weight:800;color:var(--muted)}
+.yearbox{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.yearbox input{width:70px;height:34px;border:1.5px solid var(--line);border-radius:10px;text-align:center;font-weight:900;font-size:15px;color:var(--navy);background:var(--cream);outline:none}
+.yearbox input:focus{border-color:var(--teal);background:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--teal) var(--p),var(--mint-lt) var(--p))}
+input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--teal) var(--p),var(--mint-lt) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#fff;border:4px solid var(--teal);box-shadow:0 2px 8px rgba(26,58,92,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--teal);box-shadow:0 2px 8px rgba(26,58,92,.25)}
+input[type=range].gold-r::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--gold) var(--p),var(--gold-lt) var(--p))}
+input[type=range].gold-r::-moz-range-track{background:linear-gradient(90deg,var(--gold) var(--p),var(--gold-lt) var(--p))}
+input[type=range].gold-r::-webkit-slider-thumb{border-color:var(--gold)}
+input[type=range].gold-r::-moz-range-thumb{border-color:var(--gold)}
+.ends{font-size:11.5px;font-weight:800;color:#9bb2b9}
+.note{font-size:13.5px;color:var(--muted);line-height:1.5}
+.note b{color:var(--navy)}
+
+.switch{display:flex;flex-direction:row;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--gold-lt);cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .sw{width:50px;height:30px;border-radius:30px;background:#d8c99e;position:relative;flex-shrink:0;transition:background .2s}
+.switch .sw::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.3,1.5,.6,1)}
+.switch input:checked + .sw{background:var(--teal)}
+.switch input:checked + .sw::after{transform:translateX(20px)}
+.switch input:focus-visible + .sw{outline:3px solid var(--navy);outline-offset:2px}
+.switch .t{font-weight:900;font-size:15px}
+.switch .t small{display:block;font-weight:700;font-size:12.5px;color:#7a6a3c}
+.savings{display:none;gap:14px}
+.savings.open{display:flex;flex-direction:column;animation:pop .35s ease-out}
+.pct{position:relative;max-width:200px}
+.pct input{width:100%;height:52px;padding:0 44px 0 16px;border:2px solid var(--line);border-radius:16px;background:var(--cream);font-size:20px;font-weight:800;outline:none}
+.pct input:focus{border-color:var(--teal);background:#fff}
+.pct span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:900;color:var(--muted)}
+.idea{display:flex;gap:12px;align-items:flex-start;background:var(--mint-lt);border-radius:16px;padding:12px 14px}
+.idea .ic{font-size:22px;line-height:1.2}
+.idea p{font-size:13.5px;line-height:1.5}
+
+/* REVEAL PANEL */
+.reveal{background:radial-gradient(120% 140% at 100% 0%,#24507a 0%,var(--navy) 45%,var(--navy-dk) 100%);color:#fff;padding:22px 20px 22px;position:relative;border-radius:0 0 28px 28px;overflow:hidden}
+.reveal::before{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.28),transparent 70%);pointer-events:none}
+.reveal.empty .r-body{display:none}
+.r-empty{display:none;text-align:center;color:rgba(255,255,255,.78);font-weight:700;padding:18px 0}
+.r-empty .big-q{display:block;font-family:var(--serif);font-size:54px;color:var(--gold);line-height:1;margin-bottom:8px}
+.reveal.empty .r-empty{display:block}
+.r-head{position:relative}
+.big{font-family:var(--serif);font-weight:700;font-size:clamp(42px,8vw,62px);line-height:1.02;margin:10px 0 8px;letter-spacing:-.5px;color:var(--gold);display:inline-block;position:relative}
+.big .amt{background:linear-gradient(100deg,var(--gold) 0%,var(--gold) 38%,#fff6d8 50%,var(--gold) 62%,var(--gold) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration-color:rgba(201,168,76,.5)}
+.big.shine .amt{animation:shine 1.6s ease-out}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.spark{position:absolute;width:10px;height:10px;pointer-events:none;animation:spark 2.8s ease-in-out infinite;opacity:0}
+.spark::before,.spark::after{content:"";position:absolute;left:50%;top:50%;background:#fff6d8;border-radius:2px;transform:translate(-50%,-50%)}
+.spark::before{width:2px;height:10px}.spark::after{width:10px;height:2px}
+.spark.s1{right:-16px;top:2px}.spark.s2{right:30%;top:-8px;animation-delay:.9s}.spark.s3{left:-12px;bottom:6px;animation-delay:1.7s}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.4) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0}}
+.r-sub{font-size:15px;color:rgba(255,255,255,.82)}
+.r-sub b{color:#fff}
+.jump{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(224,122,63,.2);color:#ffc7a6;font-weight:900;font-size:13px;border-radius:100px;padding:5px 12px}
+.climb{margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:12px 12px 6px}
+.climb .cap{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
+svg{display:block;width:100%;height:auto}
+.anim .bar-r{transform-box:fill-box;transform-origin:bottom;animation:rise .9s cubic-bezier(.2,.9,.3,1.15) both}
+.anim .lbl{animation:fade .5s ease-out both}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:640px){.tiles{grid-template-columns:1fr}}
+@media(min-width:900px){.tiles{grid-template-columns:1fr 1fr}.tiles .tile:first-child{grid-column:1/-1}}
+.tile{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:13px 15px;animation:fade .5s ease-out both}
+.tile:nth-child(2){animation-delay:.08s}.tile:nth-child(3){animation-delay:.16s}
+.tile .tl{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.tile .tv{font-family:var(--serif);font-weight:700;font-size:26px;margin:4px 0 2px}
+.tile .ts{font-size:12.5px;color:rgba(255,255,255,.72)}
+.tile.sip .tv{color:var(--mint)}
+.tile.lump .tv{color:var(--gold)}
+.split{margin-top:12px}
+.split .bar{display:flex;height:14px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.1)}
+.split .bar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.split .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:rgba(255,255,255,.82)}
+.split .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.covered{margin-top:16px;background:rgba(42,157,143,.22);border:1px solid rgba(189,233,228,.35);border-radius:16px;padding:14px 16px;font-weight:800;color:#dff6f2}
+.takeaway{margin-top:16px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.45;color:#fff;padding-left:14px;border-left:3px solid var(--gold)}
+.r-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.r-foot a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:100px;font-weight:800;font-size:13.5px;text-decoration:none;border:1.5px solid rgba(255,255,255,.25);color:#fff}
+.r-foot a:hover{background:rgba(255,255,255,.1)}
+.amt{cursor:pointer;text-decoration:underline dotted rgba(127,127,127,.55);text-underline-offset:4px;font-variant-numeric:tabular-nums}
+.add{display:flex;justify-content:center;margin:2px 0 30px}
+
+/* BLUEPRINT TOTAL (2+ goals) */
+.blueprint{display:none;background:#fff;border-radius:28px;box-shadow:var(--shadow);border:1px solid var(--line);padding:22px 20px;margin-bottom:34px}
+.blueprint.show{display:block;animation:pop .4s ease-out}
+.blueprint h2{font-size:clamp(24px,3.6vw,32px);margin:8px 0 16px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.totals{grid-template-columns:1fr}}
+.tot{border-radius:20px;padding:16px 18px}
+.tot .tl{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.tot .tv{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.15;margin-top:4px}
+.tot .ts{font-size:12.5px;opacity:.8;margin-top:2px}
+.tot.cost{background:var(--navy);color:#fff}.tot.cost .tv{color:var(--gold)}
+.tot.sip{background:var(--teal);color:#fff}
+.tot.lump{background:var(--gold-lt);color:var(--navy)}
+.stack{margin-top:18px}
+.stack .bar{display:flex;height:22px;border-radius:12px;overflow:hidden;background:var(--mint-lt)}
+.stack .bar i{display:block;height:100%;transition:width .6s}
+.rows{margin-top:10px;display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:11px 8px;border:0;border-bottom:1px solid var(--line);border-radius:12px;background:none;text-align:left;cursor:pointer;width:100%}
+.row:hover{background:var(--cream)}
+.row:last-child{border-bottom:0}
+.row .dot{width:12px;height:12px;border-radius:4px}
+.row .n{font-weight:900}
+.row .n small{display:block;font-weight:700;color:var(--muted);font-size:12.5px}
+.row .v{text-align:right;font-family:var(--serif);font-weight:700;font-size:18px}
+.row .v small{display:block;font-family:var(--sans);font-weight:800;font-size:12px;color:var(--teal-dk)}
+
+/* HOW IT WORKS */
+.how{margin-bottom:30px}
+.how-head h2{font-size:clamp(26px,4vw,38px);margin:10px 0 8px}
+.how-head p{color:var(--muted);max-width:60ch}
+.steps{display:grid;gap:16px;margin-top:18px}
+.step{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:var(--shadow)}
+@media(max-width:760px){.step{grid-template-columns:1fr}}
+.scene{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--mint-lt);margin-bottom:14px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.scene video.ready{opacity:1}
+.step .no{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;font-size:15px}
+.step h3{font-size:23px;margin:10px 0 8px}
+.step p{font-size:15px;color:#33536b;max-width:48ch}
+.step p + p{margin-top:8px}
+.maths{margin-top:12px;font-size:13px;color:var(--muted)}
+.maths summary{cursor:pointer;font-weight:800;color:var(--teal-dk);list-style:none}
+.maths summary::-webkit-details-marker{display:none}
+.maths summary::before{content:"＋ "}
+.maths[open] summary::before{content:"− "}
+.maths code{display:block;margin-top:8px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:var(--sans);font-weight:800;color:var(--navy);font-size:13.5px;line-height:1.6}
+.viz{background:var(--cream);border-radius:20px;padding:14px;min-height:180px;display:flex;flex-direction:column;justify-content:center}
+.viz .empty-v{text-align:center;color:var(--muted);font-weight:700;font-size:14px;padding:16px}
+.viz .empty-v .pill{margin-top:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.coin{animation:drop 1.1s cubic-bezier(.5,0,.6,1.4) both}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}30%{opacity:1}}
+
+footer{border-top:1px solid var(--line);padding:22px 0 34px;text-align:center}
+.disclaimer{font-size:13.5px;color:var(--navy);font-weight:800}
+.disclaimer + p{font-size:12.5px;color:var(--muted);margin-top:4px}
+footer .pill{margin-top:16px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" target="_top"><img src="IFM%20round%20logo%20for%20watermark.png" alt=""/><span>Money Blueprint<small>Investing for Mummies</small></span></a>
+    <a class="pill ghost" href="/" target="_top">← All games</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Goal planner · 2 minutes</span>
+      <h1>What will your dream <em>really</em> cost?</h1>
+      <p>The number in your head is today's price. Pick a goal below and see what it will actually cost when you need it, and what saving for it could look like.</p>
+      <div class="trust"><span>🔒 Nothing leaves your phone</span><span>No sign-up</span><span>No jargon</span></div>
+    </div>
+    <!-- Flow slot: content/game-assets/mb-hero.mp4 fades in over this illustration once it exists -->
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMax slice">
+        <defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e3c46a"/><stop offset="1" stop-color="#a8862e"/></linearGradient></defs>
+        <circle cx="196" cy="36" r="16" fill="#f6e7bf" opacity=".9"/>
+        <g fill="#fff"><circle class="twinkle" cx="40" cy="34" r="1.6"/><circle class="twinkle" style="animation-delay:.8s" cx="124" cy="20" r="1.3"/><circle class="twinkle" style="animation-delay:1.6s" cx="290" cy="28" r="1.5"/><circle class="twinkle" style="animation-delay:.4s" cx="250" cy="60" r="1.1"/></g>
+        <g class="rise">
+          <rect x="176" y="156" width="16" height="48" rx="4" fill="#bde9e4" opacity=".5" style="animation-delay:.1s"/>
+          <rect x="198" y="140" width="16" height="64" rx="4" fill="#bde9e4" opacity=".65" style="animation-delay:.25s"/>
+          <rect x="220" y="120" width="16" height="84" rx="4" fill="#bde9e4" opacity=".8" style="animation-delay:.4s"/>
+          <rect x="242" y="96" width="16" height="108" rx="4" fill="url(#hg)" style="animation-delay:.55s"/>
+          <rect x="264" y="68" width="16" height="136" rx="4" fill="url(#hg)" style="animation-delay:.7s"/>
+        </g>
+        <path d="M184 146 L206 130 L228 110 L250 86 L272 58" stroke="#f6e7bf" stroke-width="2.5" fill="none" stroke-dasharray="4 5"/>
+        <rect x="0" y="204" width="320" height="16" fill="#2a9d8f"/>
+        <rect x="26" y="122" width="116" height="84" rx="4" fill="#f6e7bf"/>
+        <polygon points="16,126 84,78 152,126" fill="#e07a3f"/>
+        <rect x="70" y="156" width="28" height="50" rx="14" fill="#1a3a5c"/>
+        <rect x="38" y="140" width="22" height="22" rx="4" fill="#bde9e4"/>
+        <rect x="108" y="140" width="22" height="22" rx="4" fill="#bde9e4"/>
+        <path d="M66 152 q5 6 9 0 q5 6 9 0 q5 6 9 0 q5 6 9 0" stroke="#2a9d8f" stroke-width="3.5" fill="none"/>
+        <circle cx="168" cy="150" r="10" fill="#8d5a3b"/>
+        <path d="M158 148 q10 -15 20 0 q-2 -9 -10 -10 q-8 1 -10 10z" fill="#141a2b"/>
+        <path d="M155 206 l5 -46 q8 -6 16 0 l5 46z" fill="#c9a84c"/>
+        <path d="M160 160 q12 12 20 46 l-9 0 q-5 -26 -12 -36z" fill="#e07a3f"/>
+        <circle cx="196" cy="176" r="7.5" fill="#8d5a3b"/>
+        <path d="M188.5 174 q7.5 -12 15 0 q-2 -7 -7.5 -8 q-5.5 1 -7.5 8z" fill="#141a2b"/>
+        <path d="M189 206 l3 -24 q4 -4 8 0 l3 24z" fill="#bde9e4"/>
+        <line x1="178" y1="170" x2="190" y2="184" stroke="#8d5a3b" stroke-width="3.5" stroke-linecap="round"/>
+        <g class="float"><g transform="translate(36,36) rotate(-8)">
+          <path d="M0 0 h58 l14 15 l-14 15 h-58z" fill="#fff"/><circle cx="58" cy="15" r="3" fill="#1a3a5c"/>
+          <text x="29" y="21" font-family="Nunito,sans-serif" font-size="15" font-weight="900" fill="#1a3a5c" text-anchor="middle">₹ ? ?</text>
+        </g></g>
+      </svg>
+      <video data-flow="content/game-assets/mb-hero.mp4" muted loop playsinline preload="none"></video>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="planner" aria-label="Goal planner">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Your goals"></div>
+    <div id="goals"></div>
+    <div class="add"><button class="pill dash" type="button" id="add_goal">＋ Plan another goal</button></div>
+  </section>
+
+  <section class="blueprint" id="blueprint" aria-live="polite">
+    <span class="eyebrow">Your money blueprint</span>
+    <h2 id="bp_h">All your goals, together</h2>
+    <div class="totals">
+      <div class="tot cost"><div class="tl">Total future cost</div><div class="tv"><span class="amt" id="t_cost"></span></div><div class="ts">after prices rise</div></div>
+      <div class="tot sip" id="t_sip_box"><div class="tl">Save every month</div><div class="tv"><span class="amt" id="t_sip"></span></div><div class="ts" id="t_sip_s"></div></div>
+      <div class="tot lump" id="t_lump_box"><div class="tl">Or one amount today</div><div class="tv"><span class="amt" id="t_lump"></span></div><div class="ts" id="t_lump_s"></div></div>
+    </div>
+    <div class="stack"><div class="bar" id="stack_bar" role="img" aria-label="Share of the total future cost by goal"></div></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="how-head">
+      <span class="eyebrow">How is this calculated?</span>
+      <h2 id="how-h">Three ideas, drawn with <em>your</em> numbers</h2>
+      <p id="how_for">No formulas to learn. Each picture changes as you change your goal. Tap "the maths" under any step to check our working.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div>
+          <!-- Flow slot: content/game-assets/mb-climb.mp4 -->
+          <div class="scene" aria-hidden="true">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#e6f4f1"/>
+              <g class="rise">
+                <rect x="70" y="120" width="34" height="40" rx="6" fill="#bde9e4"/><rect x="114" y="104" width="34" height="56" rx="6" fill="#bde9e4" style="animation-delay:.15s"/>
+                <rect x="158" y="86" width="34" height="74" rx="6" fill="#e3c46a" style="animation-delay:.3s"/><rect x="202" y="62" width="34" height="98" rx="6" fill="#c9a84c" style="animation-delay:.45s"/>
+              </g>
+              <g class="float"><path d="M196 30 h40 l10 11 l-10 11 h-40z" fill="#fff"/><text x="214" y="46" font-family="Nunito" font-size="14" font-weight="900" fill="#1a3a5c" text-anchor="middle">₹</text></g>
+              <rect y="160" width="320" height="20" fill="#2a9d8f" opacity=".5"/></svg>
+            <video data-flow="content/game-assets/mb-climb.mp4" muted loop playsinline preload="none"></video>
+          </div>
+          <span class="no">1</span>
+          <h3>Prices climb a little every year</h3>
+          <p><b>Inflation</b> means prices rise every year, so the same thing costs more later.</p>
+          <p id="s1_text"></p>
+          <details class="maths"><summary>the maths</summary><code>Future cost = cost today × (1 + inflation) ^ years</code></details>
+        </div>
+        <div class="viz" id="viz1"></div>
+      </article>
+      <article class="step">
+        <div>
+          <!-- Flow slot: content/game-assets/mb-grow.mp4 -->
+          <div class="scene" aria-hidden="true">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#fbf3dc"/>
+              <rect y="150" width="320" height="30" fill="#8d5a3b" opacity=".35"/>
+              <g class="rise"><rect x="156" y="70" width="8" height="82" rx="3" fill="#8d5a3b"/></g>
+              <g class="float"><circle cx="160" cy="62" r="34" fill="#2a9d8f"/><circle cx="134" cy="76" r="22" fill="#2a9d8f" opacity=".85"/><circle cx="188" cy="74" r="24" fill="#1f7d72"/>
+                <circle class="twinkle" cx="150" cy="52" r="5" fill="#c9a84c"/><circle class="twinkle" style="animation-delay:.7s" cx="176" cy="66" r="5" fill="#c9a84c"/><circle class="twinkle" style="animation-delay:1.3s" cx="138" cy="78" r="4.5" fill="#c9a84c"/></g></svg>
+            <video data-flow="content/game-assets/mb-grow.mp4" muted loop playsinline preload="none"></video>
+          </div>
+          <span class="no">2</span>
+          <h3>Saved money snowballs</h3>
+          <p><b>Compounding</b> means your money earns a little, and then that little earns too, so savings grow faster the longer they stay put.</p>
+          <p id="s2_text"></p>
+          <details class="maths"><summary>the maths</summary><code>Monthly saving = gap × (r ÷ 12) ÷ ((1 + r ÷ 12) ^ months − 1)<br/>r is the yearly return you typed. Saved at the end of each month.</code></details>
+        </div>
+        <div class="viz" id="viz2"></div>
+      </article>
+      <article class="step">
+        <div>
+          <!-- Flow slot: content/game-assets/mb-jar.mp4 -->
+          <div class="scene" aria-hidden="true">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#e6f4f1"/>
+              <rect x="122" y="40" width="76" height="118" rx="16" fill="#fff" stroke="#1a3a5c" stroke-width="3"/>
+              <rect x="116" y="32" width="88" height="10" rx="5" fill="#1a3a5c"/>
+              <rect x="125" y="110" width="70" height="45" fill="#2a9d8f"/><rect x="125" y="88" width="70" height="22" fill="#c9a84c"/>
+              <circle class="coin" cx="160" cy="70" r="9" fill="#e3c46a" stroke="#a8862e" stroke-width="2" style="animation-iteration-count:infinite;animation-duration:2.2s"/></svg>
+            <video data-flow="content/game-assets/mb-jar.mp4" muted loop playsinline preload="none"></video>
+          </div>
+          <span class="no">3</span>
+          <h3>Fill the gap</h3>
+          <p id="s3_text"></p>
+          <details class="maths"><summary>the maths</summary><code>Your savings later = already saved × (1 + return) ^ years<br/>Gap = future cost − your savings later<br/>One amount today = gap ÷ (1 + return) ^ years</code></details>
+        </div>
+        <div class="viz" id="viz3"></div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:14px">These are estimates. Real prices and returns go up and down from year to year; we use one steady rate for each so you can see the size of the goal.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disclaimer">For education only. This is not investment advice, and no returns are guaranteed.</p>
+    <p>We never name or recommend any fund, stock or product. Tap any underlined amount to see the exact figure.</p>
+    <a class="pill ghost" href="/" target="_top">🏠 Back to all games</a>
+  </div>
+</footer>
+
+<template id="goal_tpl">
+  <article class="goal" role="tabpanel">
+    <div class="goal-top">
+      <div class="goal-emoji" data-emoji>🎯</div>
+      <div class="who">
+        <label data-for="type">What are you planning for?</label>
+        <div class="picker"><select data-k="type"></select></div>
+      </div>
+      <button class="x" type="button" data-remove aria-label="Remove this goal" hidden>✕</button>
+    </div>
+    <div class="goal-body">
+      <div class="inputs">
+        <div class="q wide namebox"><span>Call it</span><input data-k="name" maxlength="50" autocomplete="off" aria-label="Your name for this goal"/></div>
+        <div class="q">
+          <label class="q-label" data-for="cost">What does it cost today?</label>
+          <div class="money"><span class="rs">₹</span><input data-k="cost" type="text" inputmode="numeric" autocomplete="off" placeholder="20,00,000"/><span class="words" data-words hidden></span></div>
+          <span class="filled" data-filled></span>
+          <div class="quick" data-quick></div>
+        </div>
+        <div class="q">
+          <div class="slide-head"><label class="q-label" data-for="years">When do you need it?</label><span class="val" data-yv></span></div>
+          <input type="range" data-k="years" min="1" max="40" step="1" value="8"/>
+          <div class="slide-head"><span class="ends">1 yr</span><label class="yearbox">or type the year <input data-k="year" type="text" inputmode="numeric" maxlength="4" aria-label="Target year"/></label><span class="ends">40</span></div>
+        </div>
+        <div class="q wide">
+          <div class="slide-head"><label class="q-label" data-for="infl">Inflation</label><span class="val" data-iv></span></div>
+          <input type="range" class="gold-r" data-k="infl" min="0" max="15" step="0.5" value="6"/>
+          <p class="note">Prices rise every year. 6% is a reasonable guess for India; change it if you like.</p>
+        </div>
+        <div class="q wide">
+          <label class="q-label" data-for="saved">Already saved for this goal? <span class="opt">(optional)</span></label>
+          <div class="money sm" style="max-width:360px"><span class="rs">₹</span><input data-k="saved" type="text" inputmode="numeric" autocomplete="off" placeholder="0"/><span class="words" data-words hidden></span></div>
+        </div>
+        <label class="switch q wide">
+          <input type="checkbox" data-k="show"/>
+          <span class="sw" aria-hidden="true"></span>
+          <span class="t">Also show me how much to save<small>Monthly, or as one amount today</small></span>
+        </label>
+        <div class="savings q wide" data-savings>
+          <div class="q">
+            <label class="q-label" data-for="ret">Yearly return on your savings</label>
+            <div class="pct"><input data-k="ret" type="text" inputmode="decimal" autocomplete="off" placeholder="10"/><span>%</span></div>
+            <p class="note">Type any number you want to test. The 10 shown is <b>just an example, not a suggestion</b>. Leave it empty and we'll skip this part.</p>
+          </div>
+          <div class="idea"><span class="ic">⛄</span><p><b>Compounding</b> means your money earns a little, and then that little earns too. So the earlier you start, the less you need to put in.</p></div>
+        </div>
+      </div>
+      <div class="reveal empty" aria-live="polite">
+        <p class="r-empty"><span class="big-q">₹ ?</span>Type what it costs today, and the real price appears here.</p>
+        <div class="r-body">
+          <div class="r-head">
+            <span class="eyebrow on-dark" data-o="when"></span><br/>
+            <div class="big" data-o="bigwrap"><span class="amt" data-o="future"></span><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i></div>
+            <div class="r-sub" data-o="sub"></div>
+            <span class="jump" data-o="jump"></span>
+          </div>
+          <div class="climb"><div class="cap">The price, year by year</div><div data-o="climb"></div></div>
+          <div data-o="save"></div>
+          <p class="takeaway" data-o="take"></p>
+          <div class="r-foot"><a href="#how">How did we get this? ↓</a></div>
+        </div>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script>
+(function(){
+'use strict';
+var NOW = new Date().getFullYear();
+var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COLORS = ['#2a9d8f','#c9a84c','#e07a3f','#1a3a5c','#7fc8bf','#a8862e'];
+/* cost + years are typical starting points the visitor overwrites; never a recommendation */
+var TYPES = [
+  {k:'college', e:'🎓', name:"Child's college", cost:2000000, years:8},
+  {k:'home', e:'🏠', name:'Home down payment', cost:2500000, years:5},
+  {k:'wedding', e:'💍', name:"Child's wedding", cost:1500000, years:12},
+  {k:'holiday', e:'✈️', name:'Family holiday', cost:300000, years:2},
+  {k:'retire', e:'🌴', name:'Retirement', cost:10000000, years:25},
+  {k:'car', e:'🚗', name:'A new car', cost:1000000, years:4},
+  {k:'other', e:'🎯', name:'Something else', cost:0, years:5}
+];
+function type(k){ return TYPES.filter(function(t){ return t.k === k; })[0] || TYPES[TYPES.length-1]; }
+
+/* ---------- money words ---------- */
+function exact(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+function t2(x){ return x.toFixed(2).replace(/\.?0+$/,''); }
+function short(n){
+  if (n >= 1e7) return '₹' + t2(n/1e7) + ' crore';
+  if (n >= 1e5) return '₹' + t2(n/1e5) + ' lakh';
+  return exact(n);
+}
+function tiny(n){
+  if (n >= 1e7) return (n/1e7).toFixed(2).replace(/\.?0+$/,'') + 'Cr';
+  if (n >= 1e5) return (n/1e5 >= 100 ? Math.round(n/1e5) : (n/1e5).toFixed(1).replace(/\.0$/,'')) + 'L';
+  if (n >= 1e3) return Math.round(n/1e3) + 'K';
+  return String(Math.round(n));
+}
+function words(n){
+  if (n >= 1e7) return t2(n/1e7) + ' crore';
+  if (n >= 1e5) return t2(n/1e5) + ' lakh';
+  if (n >= 1e3) return t2(n/1e3) + ' thousand';
+  return '';
+}
+function num(s){ var v = parseFloat(String(s).replace(/[,\s₹]/g,'')); return isFinite(v) ? v : NaN; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function amt(n){ return '<span class="amt" tabindex="0" role="button" title="' + exact(n) + '" data-short="' + short(n) + '" data-exact="' + exact(n) + '" data-showing="short">' + short(n) + '</span>'; }
+function setAmt(el, n){
+  el.dataset.short = short(n); el.dataset.exact = exact(n); el.dataset.showing = 'short';
+  el.title = exact(n); el.tabIndex = 0; el.setAttribute('role','button');
+  el.textContent = short(n);
+}
+function countTo(el, n){
+  var from = el._v || 0; el._v = n;
+  if (el._raf) cancelAnimationFrame(el._raf);
+  if (REDUCE || Math.abs(n - from) < 1) { setAmt(el, n); return; }
+  var t0 = null, d = 700;
+  function step(t){
+    if (!t0) t0 = t;
+    var k = Math.min(1, (t - t0)/d), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = short(from + (n - from)*e);
+    if (k < 1) el._raf = requestAnimationFrame(step); else setAmt(el, n);
+  }
+  el._raf = requestAnimationFrame(step);
+}
+function flip(a){ var s = a.dataset.showing === 'short' ? 'exact' : 'short'; a.dataset.showing = s; a.textContent = a.dataset[s]; }
+document.addEventListener('click', function(e){ var a = e.target.closest('.amt'); if (a && a.dataset.short) flip(a); });
+document.addEventListener('keydown', function(e){ var a = e.target.closest && e.target.closest('.amt'); if (a && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); flip(a); } });
+
+/* ---------- the maths, exactly as the brief states it ---------- */
+function compute(v){
+  if (!(v.cost > 0) || !(v.years > 0)) return null;
+  var infl = v.infl/100;
+  var r = { years:v.years, year:NOW + v.years, cost:v.cost, infl:infl };
+  r.future = v.cost * Math.pow(1 + infl, v.years);
+  if (v.show && isFinite(v.ret) && v.ret >= 0) {
+    var rr = v.ret/100, months = v.years*12, saved = v.saved > 0 ? v.saved : 0, m = rr/12;
+    r.ret = rr; r.saved = saved; r.months = months;
+    r.savedLater = saved * Math.pow(1 + rr, v.years);
+    r.gap = Math.max(0, r.future - r.savedLater);
+    if (rr === 0) { r.sip = r.gap/months; r.lump = r.gap; }
+    else { r.sip = r.gap*m/(Math.pow(1 + m, months) - 1); r.lump = r.gap/Math.pow(1 + rr, v.years); }
+    r.putIn = r.sip*months;
+    r.growth = Math.max(0, r.gap - r.putIn);
+  }
+  return r;
+}
+
+/* ---------- SVG charts (bars carry class bar-r so a wrapper .anim makes them rise) ---------- */
+function niceYears(n, want){ var out = [], step = Math.max(1, Math.ceil(n/want)); for (var y = 0; y <= n; y += step) out.push(y); if (out[out.length-1] !== n) out.push(n); return out; }
+function delay(i, n){ return ' style="animation-delay:' + (i/Math.max(1,n)*0.6).toFixed(2) + 's"'; }
+
+function climbSVG(r, dark){
+  var W = 360, H = 170, top = 26, base = 140;
+  var ys = niceYears(r.years, 16), n = ys.length, gap = 5;
+  var bw = (W - 12 - gap*(n-1))/n, max = r.future;
+  var ink = dark ? 'rgba(255,255,255,.75)' : '#5a7d8a', strong = dark ? '#fff' : '#1a3a5c';
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Price grows from ' + short(r.cost) + ' today to ' + short(r.future) + ' in ' + r.year + '">';
+  s += '<line x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '" stroke="' + (dark ? 'rgba(255,255,255,.2)' : '#dfe9e6') + '"/>';
+  var todayH = (r.cost/max)*(base - top);
+  s += '<line x1="0" x2="' + W + '" y1="' + (base - todayH) + '" y2="' + (base - todayH) + '" stroke="' + (dark ? 'rgba(189,233,228,.45)' : '#7fc8bf') + '" stroke-dasharray="4 4"/>';
+  ys.forEach(function(y, i){
+    var v = r.cost*Math.pow(1 + r.infl, y), h = Math.max(3, (v/max)*(base - top));
+    var x = 6 + i*(bw + gap), last = i === n-1, first = i === 0;
+    var fill = first ? '#bde9e4' : last ? '#c9a84c' : (dark ? 'rgba(214,186,110,' + (0.6 + 0.35*i/n) + ')' : 'rgba(201,168,76,' + (0.3 + 0.55*i/n) + ')');
+    s += '<rect class="bar-r"' + delay(i, n) + ' x="' + x.toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(5, bw/3).toFixed(1) + '" fill="' + fill + '"/>';
+    if (first || last) {
+      var lx = first ? x : x + bw, anchor = first ? 'start' : 'end';
+      s += '<g class="lbl"' + delay(i, n) + '><text x="' + lx.toFixed(1) + '" y="' + (base - h - 7).toFixed(1) + '" fill="' + strong + '" font-size="13" font-weight="900" font-family="Nunito,sans-serif" text-anchor="' + anchor + '">' + tiny(v) + '</text></g>';
+      s += '<text x="' + lx.toFixed(1) + '" y="' + (base + 18) + '" fill="' + ink + '" font-size="11.5" font-weight="800" font-family="Nunito,sans-serif" text-anchor="' + anchor + '">' + (first ? 'Today' : r.year) + '</text>';
+    }
+  });
+  return s + '</svg>';
+}
+
+function snowSVG(r){
+  var W = 360, H = 190, top = 24, base = 150;
+  var ys = niceYears(r.years, 14).filter(function(y){ return y > 0; }), n = ys.length, gap = 5;
+  var bw = (W - 8 - gap*(n-1))/n, m = r.ret/12;
+  function fv(months){ return m === 0 ? r.sip*months : r.sip*(Math.pow(1 + m, months) - 1)/m; }
+  var max = fv(r.months) || 1;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Saving ' + short(r.sip) + ' a month: you put in ' + short(r.putIn) + ' and growth adds ' + short(r.growth) + '">';
+  s += '<line x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '" stroke="#dfe9e6"/>';
+  ys.forEach(function(y, i){
+    var tot = fv(y*12), inn = r.sip*y*12, x = 4 + i*(bw + gap);
+    var hT = (tot/max)*(base - top), hI = (inn/max)*(base - top);
+    s += '<g class="bar-r"' + delay(i, n) + '><rect x="' + x.toFixed(1) + '" y="' + (base - hT).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, hT - hI + 3).toFixed(1) + '" fill="#c9a84c" rx="3"/>';
+    s += '<rect x="' + x.toFixed(1) + '" y="' + (base - hI).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hI.toFixed(1) + '" fill="#2a9d8f"/></g>';
+    if (i === n-1) s += '<g class="lbl"' + delay(i, n) + '><text x="' + (x + bw).toFixed(1) + '" y="' + (base - hT - 7).toFixed(1) + '" fill="#1a3a5c" font-size="13" font-weight="900" font-family="Nunito,sans-serif" text-anchor="end">' + tiny(tot) + '</text></g>';
+    if (i === 0 || i === n-1) s += '<text x="' + (i === 0 ? x : x + bw).toFixed(1) + '" y="' + (base + 18) + '" fill="#5a7d8a" font-size="11.5" font-weight="800" font-family="Nunito,sans-serif" text-anchor="' + (i === 0 ? 'start' : 'end') + '">Year ' + y + '</text>';
+  });
+  return s + '</svg>';
+}
+
+function jarSVG(r){
+  var W = 360, H = 206, jx = 30, jw = 120, top = 34, base = 190, Ht = base - top;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="A jar that holds ' + short(r.future) + '">';
+  s += '<rect x="' + (jx - 6) + '" y="' + (top - 8) + '" width="' + (jw + 12) + '" height="10" rx="5" fill="#1a3a5c"/>';
+  s += '<rect x="' + jx + '" y="' + top + '" width="' + jw + '" height="' + Ht + '" rx="16" fill="#fff"/>';
+  var parts = [];
+  if (r.sip === undefined) parts.push({v:r.future, c:'#e6f4f1', t:'Still to save: ' + tiny(r.future)});
+  else {
+    if (r.savedLater > 0) parts.push({v:Math.min(r.savedLater, r.future), c:'#1a3a5c', t:'Your savings so far, grown: ' + tiny(r.savedLater)});
+    if (r.putIn > 0) parts.push({v:r.putIn, c:'#2a9d8f', t:'You put in: ' + tiny(r.putIn)});
+    if (r.growth > 0) parts.push({v:r.growth, c:'#c9a84c', t:'Growth adds: ' + tiny(r.growth)});
+  }
+  var y = base, labels = [];
+  s += '<clipPath id="jarclip"><rect x="' + jx + '" y="' + top + '" width="' + jw + '" height="' + Ht + '" rx="16"/></clipPath><g clip-path="url(#jarclip)">';
+  parts.forEach(function(p, i){
+    var h = (p.v/r.future)*Ht; y -= h;
+    s += '<rect class="bar-r" style="animation-delay:' + (i*0.35) + 's" x="' + jx + '" y="' + y.toFixed(1) + '" width="' + jw + '" height="' + (h + 0.5).toFixed(1) + '" fill="' + p.c + '"/>';
+    labels.push({y:y + h/2, t:p.t, c:p.c, i:i});
+  });
+  s += '</g><rect x="' + jx + '" y="' + top + '" width="' + jw + '" height="' + Ht + '" rx="16" fill="none" stroke="#1a3a5c" stroke-width="3"/>';
+  if (r.sip !== undefined) for (var c = 0; c < 3; c++) {
+    s += '<circle class="coin" style="animation-delay:' + (0.9 + c*0.25) + 's" cx="' + (jx + jw/2 + (c - 1)*22) + '" cy="' + (top + 10) + '" r="8" fill="#e3c46a" stroke="#a8862e" stroke-width="2"><animate attributeName="opacity" from="1" to="0" begin="' + (2.1 + c*0.25) + 's" dur=".3s" fill="freeze"/></circle>';
+  }
+  var minGap = 34; labels.sort(function(a,b){ return a.y - b.y; });
+  for (var i = 1; i < labels.length; i++) if (labels[i].y - labels[i-1].y < minGap) labels[i].y = labels[i-1].y + minGap;
+  var over = labels.length ? labels[labels.length-1].y - (base - 8) : 0;
+  if (over > 0) labels.forEach(function(l){ l.y -= over; });
+  labels.forEach(function(l){
+    var bits = l.t.split(': ');
+    s += '<g class="lbl" style="animation-delay:' + (l.i*0.35 + 0.3) + 's"><circle cx="' + (jx + jw + 22) + '" cy="' + l.y.toFixed(1) + '" r="6" fill="' + l.c + '" stroke="#1a3a5c" stroke-width="' + (l.c === '#e6f4f1' ? 1.5 : 0) + '"/>';
+    s += '<text x="' + (jx + jw + 34) + '" y="' + (l.y - 2).toFixed(1) + '" fill="#5a7d8a" font-size="12" font-weight="800" font-family="Nunito,sans-serif">' + esc(bits[0]) + '</text>';
+    s += '<text x="' + (jx + jw + 34) + '" y="' + (l.y + 14).toFixed(1) + '" fill="#1a3a5c" font-size="15" font-weight="900" font-family="Nunito,sans-serif">' + esc(bits[1]) + '</text></g>';
+  });
+  s += '<text x="' + (jx + jw/2) + '" y="14" fill="#1a3a5c" font-size="12" font-weight="900" font-family="Nunito,sans-serif" text-anchor="middle">Goal: ' + tiny(r.future) + '</text>';
+  return s + '</svg>';
+}
+
+/* Replace a chart. Bars animate only when the chart's shape changes (new goal, new number of years),
+   not on every slider tick, so dragging stays smooth. */
+function paint(el, html, sig){
+  var animate = !REDUCE && el._sig !== sig;
+  el._sig = sig;
+  el.innerHTML = '<div class="' + (animate ? 'anim' : '') + '">' + html + '</div>';
+}
+
+/* ---------- goals ---------- */
+var goals = [], seq = 0, activeId = null;
+
+function addGoal(k){
+  var id = ++seq;
+  var el = document.getElementById('goal_tpl').content.firstElementChild.cloneNode(true);
+  var g = {id:id, el:el, t:type(k || 'other')};
+  goals.push(g);
+  el.id = 'goal_' + id;
+  el.querySelectorAll('[data-k]').forEach(function(i){ i.id = i.dataset.k + '_' + id; });
+  el.querySelectorAll('[data-for]').forEach(function(l){ l.htmlFor = l.dataset.for + '_' + id; });
+  var $ = function(key){ return el.querySelector('[data-k="' + key + '"]'); };
+
+  var sel = $('type');
+  if (!k) sel.innerHTML = '<option value="" selected disabled>Choose a goal…</option>';
+  TYPES.forEach(function(tt){ var o = document.createElement('option'); o.value = tt.k; o.textContent = tt.e + '  ' + tt.name; sel.appendChild(o); });
+  if (k) { sel.value = k; applyType(g, k, true); }
+  else { $('year').value = NOW + +$('years').value; $('name').placeholder = 'e.g. Ria\'s first laptop'; }
+
+  sel.addEventListener('change', function(){ applyType(g, sel.value, false); render(); });
+
+  var q = el.querySelector('[data-quick]');
+  [[100000,'1 lakh'],[500000,'5 lakh'],[1000000,'10 lakh'],[2500000,'25 lakh'],[10000000,'1 crore']].forEach(function(p){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = '₹' + p[1];
+    b.addEventListener('click', function(){ $('cost').value = p[0].toLocaleString('en-IN'); fmtMoney($('cost')); clearFilled(g); render(); });
+    q.appendChild(b);
+  });
+
+  el.querySelector('[data-remove]').addEventListener('click', function(){
+    var idx = goals.indexOf(g);
+    goals.splice(idx, 1); el.remove();
+    activeId = goals[Math.max(0, idx - 1)].id;
+    render();
+    var tab = document.querySelector('.tab[aria-selected=true]'); (tab || document.getElementById('add_goal')).focus();
+  });
+  $('show').addEventListener('change', function(){ el.querySelector('[data-savings]').classList.toggle('open', this.checked); render(); if (this.checked) $('ret').focus(); });
+  $('years').addEventListener('input', function(){ $('year').value = NOW + +this.value; });
+  $('year').addEventListener('input', function(){
+    var y = parseInt(this.value, 10);
+    if (this.value.length === 4 && y > NOW) $('years').value = Math.min(40, y - NOW);
+  });
+  el.addEventListener('input', function(e){
+    var key = e.target.dataset.k;
+    if (key === 'cost' || key === 'saved') fmtMoney(e.target);
+    if (key === 'cost') clearFilled(g);
+    render();
+  });
+  document.getElementById('goals').appendChild(el);
+  activeId = id;
+  return g;
+}
+
+function applyType(g, k, initial){
+  var t = type(k), el = g.el, $ = function(key){ return el.querySelector('[data-k="' + key + '"]'); };
+  g.t = t;
+  var em = el.querySelector('[data-emoji]'); em.textContent = t.e;
+  if (!initial && !REDUCE) { em.classList.remove('bump'); void em.offsetWidth; em.classList.add('bump'); }
+  $('name').value = k === 'other' ? '' : t.name;
+  $('name').placeholder = k === 'other' ? 'Name your goal' : t.name;
+  if (t.cost) {
+    $('cost').value = t.cost.toLocaleString('en-IN'); fmtMoney($('cost'));
+    el.querySelector('[data-filled]').textContent = '✎ A typical cost to start from. Change it to yours.';
+  } else { clearFilled(g); }
+  $('years').value = t.years; $('year').value = NOW + t.years;
+  if (k === 'other' && !initial) $('name').focus();
+}
+function clearFilled(g){ g.el.querySelector('[data-filled]').textContent = ''; }
+
+function fmtMoney(inp){
+  var raw = inp.value.replace(/[^\d]/g,'');
+  var before = (inp.selectionStart != null ? inp.value.slice(0, inp.selectionStart) : inp.value).replace(/[^\d]/g,'').length;
+  var n = raw ? parseInt(raw, 10) : NaN;
+  inp.value = raw ? n.toLocaleString('en-IN') : '';
+  if (document.activeElement === inp) {
+    var pos = 0, seen = 0;
+    while (pos < inp.value.length && seen < before) { if (/\d/.test(inp.value[pos])) seen++; pos++; }
+    try { inp.setSelectionRange(pos, pos); } catch (e) {}
+  }
+  var w = inp.parentNode.querySelector('[data-words]'), t = raw ? words(n) : '';
+  w.textContent = t; w.hidden = !t;
+}
+
+function read(g){
+  var $ = function(k){ return g.el.querySelector('[data-k="' + k + '"]'); };
+  var years = +$('years').value, typed = parseInt($('year').value, 10);
+  if ($('year').value.length === 4 && typed > NOW) years = typed - NOW;
+  return {
+    name:$('name').value.trim(), cost:num($('cost').value), years:years,
+    infl:+$('infl').value, saved:num($('saved').value), show:$('show').checked,
+    ret:$('ret').value.trim() === '' ? NaN : num($('ret').value)
+  };
+}
+function label(g){ return g.v && g.v.name ? g.v.name : (g.t.k === 'other' ? 'Goal ' + (goals.indexOf(g) + 1) : g.t.name); }
+function paintRange(r){ r.style.setProperty('--p', ((r.value - r.min)/(r.max - r.min)*100) + '%'); }
+
+function renderGoal(g, i){
+  var v = read(g), r = compute(v), el = g.el;
+  var wasEmpty = !g.r;
+  g.v = v; g.r = r; g.color = COLORS[i % COLORS.length];
+  el.hidden = g.id !== activeId;
+  el.querySelector('[data-remove]').hidden = goals.length < 2;
+  el.querySelectorAll('input[type=range]').forEach(paintRange);
+  el.querySelector('[data-yv]').innerHTML = v.years + ' <small>' + (v.years === 1 ? 'year' : 'years') + '</small>';
+  el.querySelector('[data-iv]').innerHTML = t2(v.infl) + '<small>% a year</small>';
+  el.querySelector('.reveal').classList.toggle('empty', !r);
+  if (!r) return;
+  var o = function(k){ return el.querySelector('[data-o="' + k + '"]'); };
+  var nm = label(g);
+  o('when').textContent = 'In ' + r.year + ', ' + nm.charAt(0).toLowerCase() + nm.slice(1) + ' will cost';
+  countTo(o('future'), r.future);
+  if (wasEmpty && !REDUCE) { var bw = o('bigwrap'); bw.classList.remove('shine'); void bw.offsetWidth; bw.classList.add('shine'); }
+  o('sub').innerHTML = 'Today it costs <b>' + amt(r.cost) + '</b>.';
+  var extra = r.future - r.cost;
+  o('jump').textContent = extra >= 1 ? '▲ ' + short(extra) + ' more, just from rising prices' : 'Prices stay flat at 0%';
+  paint(o('climb'), climbSVG(r, true), r.years + ':' + (g.id === activeId));
+
+  var s = '';
+  if (r.sip !== undefined) {
+    if (r.gap <= 0) {
+      s = '<div class="covered">🎉 Your ' + amt(r.saved) + ' already saved could grow to ' + amt(r.savedLater) + ' by ' + r.year + ', enough for this goal at the return you typed.</div>';
+    } else {
+      s = '<div class="tiles">' +
+        '<div class="tile sip"><div class="tl">Save every month</div><div class="tv">' + amt(r.sip) + '</div><div class="ts">for ' + r.months + ' months. This is called a SIP.</div></div>' +
+        '<div class="tile lump"><div class="tl">Or one amount today</div><div class="tv">' + amt(r.lump) + '</div><div class="ts">put away once, left to grow till ' + r.year + '</div></div>' +
+        (r.saved > 0
+          ? '<div class="tile"><div class="tl">Your savings grow to</div><div class="tv">' + amt(r.savedLater) + '</div><div class="ts">from ' + short(r.saved) + ' today</div></div>'
+          : '<div class="tile"><div class="tl">Gap to fill</div><div class="tv">' + amt(r.gap) + '</div><div class="ts">nothing saved yet, and that\'s fine</div></div>') +
+        '</div>';
+      var pIn = r.putIn/r.gap*100;
+      s += '<div class="split"><div class="bar"><i style="width:' + pIn.toFixed(1) + '%;background:var(--mint)"></i><i style="width:' + (100 - pIn).toFixed(1) + '%;background:var(--gold)"></i></div>' +
+        '<div class="legend"><span style="--c:var(--mint)">You put in ' + short(r.putIn) + '</span><span style="--c:var(--gold)">Growth adds ' + short(r.growth) + '</span></div></div>';
+    }
+  }
+  var sv = o('save'), sig = s.replace(/<span class="amt[^>]*>[^<]*<\/span>|[\d.,]+/g,'');
+  if (sv._sig !== sig) { sv._sig = sig; sv.innerHTML = s; }
+  else {
+    /* same layout, new numbers: update text in place so the tiles don't re-animate while typing */
+    var tmp = document.createElement('div'); tmp.innerHTML = s;
+    var a = sv.querySelectorAll('.amt, .ts, .legend span, .covered'), b = tmp.querySelectorAll('.amt, .ts, .legend span, .covered');
+    for (var j = 0; j < a.length; j++) if (b[j]) {
+      a[j].innerHTML = b[j].innerHTML;
+      if (b[j].dataset.short) { a[j].dataset.short = b[j].dataset.short; a[j].dataset.exact = b[j].dataset.exact; a[j].dataset.showing = 'short'; a[j].title = b[j].title; }
+    }
+    var bi = sv.querySelectorAll('.split i'), ti = tmp.querySelectorAll('.split i');
+    for (var k2 = 0; k2 < bi.length; k2++) if (ti[k2]) bi[k2].style.width = ti[k2].style.width;
+  }
+  o('take').textContent = 'Your ' + short(r.cost) + ' ' + nm.toLowerCase() + ' needs to be ' + short(r.future) + ' in ' + r.years + (r.years === 1 ? ' year' : ' years') + '. ' +
+    (extra/r.cost >= 0.02 ? 'That is what ' + t2(r.infl*100) + '% inflation does, and why starting early matters.' : 'With prices barely rising, a steady plan is all it takes.');
+}
+
+function render(){
+  goals.forEach(renderGoal);
+  renderTabs();
+  renderBlueprint();
+  renderHow();
+}
+
+function renderTabs(){
+  var box = document.getElementById('tabs');
+  if (goals.length < 2) { box.innerHTML = ''; goals.forEach(function(g){ g.el.removeAttribute('aria-labelledby'); }); return; }
+  box.innerHTML = goals.map(function(g){
+    return '<button type="button" class="tab" role="tab" id="tab_' + g.id + '" aria-controls="goal_' + g.id + '" aria-selected="' + (g.id === activeId) + '" tabindex="' + (g.id === activeId ? 0 : -1) + '" data-id="' + g.id + '"><span class="e">' + g.t.e + '</span>' + esc(label(g)) + (g.r ? ' <small>' + tiny(g.r.future) + '</small>' : '') + '</button>';
+  }).join('');
+  goals.forEach(function(g){ g.el.setAttribute('aria-labelledby', 'tab_' + g.id); });
+}
+function select(id, focusTab){
+  activeId = id; render();
+  if (focusTab) { var t = document.getElementById('tab_' + id); if (t) t.focus(); }
+}
+document.getElementById('tabs').addEventListener('click', function(e){ var b = e.target.closest('.tab'); if (b) select(+b.dataset.id); });
+document.getElementById('tabs').addEventListener('keydown', function(e){
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  var i = goals.findIndex(function(g){ return g.id === activeId; });
+  i = (i + (e.key === 'ArrowRight' ? 1 : -1) + goals.length) % goals.length;
+  select(goals[i].id, true);
+});
+
+function renderBlueprint(){
+  var done = goals.filter(function(g){ return g.r; }), box = document.getElementById('blueprint');
+  box.classList.toggle('show', done.length > 1);
+  if (done.length < 2) return;
+  var tc = 0, ts = 0, tl = 0, ns = 0;
+  done.forEach(function(g){ tc += g.r.future; if (g.r.sip !== undefined) { ts += g.r.sip; tl += g.r.lump; ns++; } });
+  document.getElementById('bp_h').textContent = 'All ' + done.length + ' goals, together';
+  countTo(document.getElementById('t_cost'), tc);
+  document.getElementById('t_sip_box').hidden = document.getElementById('t_lump_box').hidden = !ns;
+  if (ns) {
+    countTo(document.getElementById('t_sip'), ts); countTo(document.getElementById('t_lump'), tl);
+    var sub = ns === done.length ? 'across all ' + ns + ' goals' : 'for ' + ns + ' of ' + done.length + ' goals (the ones with a return typed in)';
+    document.getElementById('t_sip_s').textContent = sub; document.getElementById('t_lump_s').textContent = sub;
+  }
+  document.getElementById('stack_bar').innerHTML = done.map(function(g){ return '<i style="width:' + (g.r.future/tc*100).toFixed(2) + '%;background:' + g.color + '" title="' + esc(label(g)) + '"></i>'; }).join('');
+  document.getElementById('rows').innerHTML = done.map(function(g){
+    return '<button type="button" class="row" data-id="' + g.id + '"><span class="dot" style="background:' + g.color + '"></span><span class="n">' + g.t.e + ' ' + esc(label(g)) + '<small>' + g.r.year + ' · costs ' + short(g.r.cost) + ' today</small></span>' +
+      '<span class="v">' + short(g.r.future) + (g.r.sip !== undefined && g.r.gap > 0 ? '<small>' + short(g.r.sip) + ' a month</small>' : '') + '</span></button>';
+  }).join('');
+}
+document.getElementById('rows').addEventListener('click', function(e){
+  var b = e.target.closest('.row'); if (!b) return;
+  select(+b.dataset.id);
+  document.querySelector('.planner').scrollIntoView({block:'start'});
+});
+
+function renderHow(){
+  var g = goals.filter(function(x){ return x.id === activeId; })[0];
+  var v1 = document.getElementById('viz1'), v2 = document.getElementById('viz2'), v3 = document.getElementById('viz3');
+  var t1 = document.getElementById('s1_text'), t2el = document.getElementById('s2_text'), t3 = document.getElementById('s3_text');
+  if (!g || !g.r) {
+    [v1, v2, v3].forEach(function(v){ v.innerHTML = '<div class="empty-v">Fill in your goal above to see this with your numbers.</div>'; v._sig = null; });
+    t1.textContent = ''; t2el.textContent = ''; t3.textContent = 'Once we know the real price, we work out how to get there.';
+    document.getElementById('how_for').textContent = 'No formulas to learn. Each picture changes as you change your goal. Tap "the maths" under any step to check our working.';
+    return;
+  }
+  var r = g.r, nm = label(g), lower = nm.toLowerCase();
+  document.getElementById('how_for').innerHTML = 'Showing <b>' + g.t.e + ' ' + esc(nm) + '</b>. Each picture changes as you change your goal. Tap "the maths" under any step to check our working.';
+  t1.innerHTML = 'At ' + t2(r.infl*100) + '% a year, ' + esc(lower) + ' goes from ' + short(r.cost) + ' today to ' + short(r.cost*(1 + r.infl)) + ' next year, then keeps climbing on the new, higher price. After ' + r.years + (r.years === 1 ? ' year' : ' years') + ' it is <b>' + short(r.future) + '</b>.';
+  paint(v1, climbSVG(r, false) + '<div class="key"><span style="--c:#bde9e4">Today\'s price</span><span style="--c:#c9a84c">Price in ' + r.year + '</span></div>', g.id + ':' + r.years);
+
+  if (r.sip !== undefined && r.gap > 0) {
+    t2el.innerHTML = 'Put away ' + short(r.sip) + ' every month and, at the ' + t2(r.ret*100) + '% you typed, it grows into ' + short(r.gap) + '. Only <b>' + short(r.putIn) + '</b> of that is your own money; growth adds the other <b>' + short(r.growth) + '</b>. The gold part gets bigger every year, which is why starting early matters.';
+    paint(v2, snowSVG(r) + '<div class="key"><span style="--c:#2a9d8f">What you put in</span><span style="--c:#c9a84c">What growth adds</span></div>', g.id + ':' + r.years + ':sip');
+  } else if (r.sip !== undefined) {
+    t2el.innerHTML = 'Your ' + short(r.saved) + ' already saved, left to grow at ' + t2(r.ret*100) + '%, becomes ' + short(r.savedLater) + ' by ' + r.year + '. That already covers it.';
+    paint(v2, '<div class="empty-v">🎉 No monthly saving needed for this goal at the return you typed.</div>', g.id + ':covered');
+  } else {
+    t2el.textContent = 'Turn on "Also show me how much to save" for ' + nm + ' and type a return you want to test. This picture will then show how a monthly amount grows.';
+    paint(v2, '<div class="empty-v">This picture needs a return to work with.<br/><button type="button" class="pill teal" data-turn-on>Show me with my numbers</button></div>', g.id + ':off');
+  }
+
+  if (r.sip === undefined) t3.innerHTML = 'Think of the goal as a jar that holds <b>' + short(r.future) + '</b>. Turn on the savings part above and we\'ll show how your savings so far, your monthly amount and growth fill it to the top.';
+  else if (r.gap <= 0) t3.innerHTML = 'The jar holds ' + short(r.future) + '. Your savings so far, left to grow, fill it on their own.';
+  else t3.innerHTML = 'The jar holds <b>' + short(r.future) + '</b>. ' + (r.savedLater > 0 ? 'Your ' + short(r.saved) + ' saved today grows to ' + short(r.savedLater) + ' and fills the bottom. ' : '') + 'Your monthly amount and its growth fill the rest. If you\'d rather put in one amount today, it is ' + short(r.lump) + ', which grows into the same ' + short(r.gap) + '.';
+  paint(v3, jarSVG(r), g.id + ':' + (r.sip === undefined ? 'off' : r.gap <= 0 ? 'cov' : (r.savedLater > 0 ? 3 : 2)));
+}
+document.getElementById('viz2').addEventListener('click', function(e){
+  if (!e.target.closest('[data-turn-on]')) return;
+  var g = goals.filter(function(x){ return x.id === activeId; })[0]; if (!g) return;
+  var cb = g.el.querySelector('[data-k="show"]'); cb.checked = true; cb.dispatchEvent(new Event('change', {bubbles:true}));
+  var ret = g.el.querySelector('[data-k="ret"]'); ret.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block:'center'}); ret.focus({preventScroll:true});
+});
+
+document.getElementById('add_goal').addEventListener('click', function(){
+  var g = addGoal(); render();
+  document.querySelector('.planner').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block:'start'});
+  g.el.querySelector('[data-k="type"]').focus({preventScroll:true});
+});
+
+/* Flow clips: each slot loads its video only if the file exists, then fades it in over the drawing. */
+document.querySelectorAll('video[data-flow]').forEach(function(v){
+  if (REDUCE) return;
+  fetch(v.dataset.flow, {method:'HEAD'}).then(function(res){
+    if (!res.ok) return;
+    v.src = v.dataset.flow;
+    v.addEventListener('loadeddata', function(){ v.classList.add('ready'); v.play().catch(function(){}); }, {once:true});
+    v.load();
+  }).catch(function(){});
+});
+
+/* open with the brief's own example, already worked out */
+addGoal('college');
+render();
+})();
+</script>
+</body>
+</html>

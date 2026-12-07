@@ -1,0 +1,46 @@
+*🎯 KBC QUIZ: HOW TO RUN IT*
+
+*📅 WHICH QUIZ TODAY?*
+Open the host link. The screen tells you:
+👉 *"Malad batch · Day 2 · Next up: Quiz 3"*
+• Pick the quiz shown as Next up (it glows gold)
+• A green ✓ on a number means it was already played
+• Don't repeat a quiz marked ✓
+• 2 quizzes a day. Day 1: Quiz 1 & 2. Day 2: Quiz 3 & 4. Day 3: Quiz 5 & 6
+
+*📺 BEFORE CLASS*
+1. Open this on the TV or projector, in Chrome:
+https://infinity-kbc.vercel.app/?role=host&batch=malad
+2. Enter the code *4567* and tap Open
+3. Save this link, you will use it every day
+4. Don't refresh this screen once the quiz starts
+
+*▶️ STARTING*
+1. Check the quiz number on the TV, then tap *Start Quiz →*
+2. Trainees scan the QR code on the TV with their phone camera
+3. Each person taps *their own name*. A name greys out once it's taken
+4. Name not on the list? Tap *"My name is not here"*, type your name, join
+5. When everyone is in, press *Start*
+
+*❓ DURING THE QUIZ*
+1. Questions show on the TV, trainees answer on their phones
+2. After each question press *Reveal the answer →*, then *Next →*
+3. Someone slow? You can reveal without waiting
+
+*✍️ THE 2 WRITTEN QUESTIONS (at the end)*
+1. Trainees type their answer on the phone. 2 minutes
+2. Press the button to close the answers. The TV shows them *without names*
+3. Grade each answer: *Needs work / Good / Excellent*
+4. Press *Show key points* and read the ideal answer aloud
+5. Press *Reveal names →*, then *Next question →*
+
+*✅ WHEN IT ENDS*
+• Results save by themselves. Nothing to do
+• See all results here:
+https://infinity-kbc.vercel.app/?role=results
+• Then start the day's second quiz. The screen will now say "Next up"
+
+*🆘 IF SOMETHING GOES WRONG*
+• Trainee's page closed: scan the QR again, tap your name
+• TV froze: don't refresh. Message Aditya
+• Wrong quiz or wrong name: tell Aditya. Don't start a second game on top

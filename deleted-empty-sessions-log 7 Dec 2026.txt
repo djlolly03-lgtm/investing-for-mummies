@@ -1,0 +1,29 @@
+Sessions whose message files were missing (deleted 7 Dec 2026). Titles and dates kept here as the only record.
+date | turns | kind | title
+----------------------------------------------------------------------
+2026-04-22 |  20 | chat | IFM digital Self learning course
+2026-04-24 |   3 | chat | Organize lesson content for Instagram
+2026-04-24 |   3 | chat | Market Madness V2
+2026-04-28 |  88 | chat | games.resources adjustments
+2026-05-03 |  81 | chat | Check Vercel deployment for Investing for Mummies
+2026-05-04 |  22 | chat | News Agent
+2026-05-13 |   2 | chat | Market Pulse
+2026-05-15 |   3 | chat | Money Map
+2026-05-15 |  21 | chat | broke by friday
+2026-05-16 |   5 | chat | Chess VISUALS
+2026-05-18 | 101 | chat | IFM games adjustments
+2026-05-19 |   6 | chat | Find IPO bonanza feature or bug
+2026-05-19 |   8 | chat | Finalize games uploaded list
+2026-05-21 |   1 | chat | Install gstack skill package
+2026-05-22 |  51 | chat | Stock Rush Pro OLD
+2026-05-22 |   3 | chat | AVIS Short Squeeze
+2026-06-08 |   4 | chat | Gen Z asset allocation game
+2026-06-12 |   9 | chat | Swipe Right on SIP
+2026-06-14 |  27 | chat | Space X IPO
+2026-06-15 |  23 | chat | Vedanta
+2026-06-29 |   7 | chat | IFM website (aniket)
+2026-07-09 |  53 | chat | IFM mutual fund classroom simulation
+2026-07-18 |  62 | chat | Flyer layout redesign
+2026-07-06 |   4 | run  | Weekly competitor refresh
+2026-07-06 |   3 | run  | Weekly competitor refresh
+2026-07-18 |   1 | run  | Weekly competitor refresh

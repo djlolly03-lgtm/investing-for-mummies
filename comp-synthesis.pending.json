@@ -1,31 +1,31 @@
 {
- "generated": "2026-10-12",
- "based_on": "23 tracked accounts \u2014 7 direct, 8 content, 7 benchmark, 1 platform; 11 with live post-level data this week (66 posts), plus all 74 of IFM's own",
+ "generated": "2026-12-07",
+ "based_on": "23 tracked accounts — 7 direct, 8 content, 7 benchmark, 1 platform; 11 with live post-level data this week (66 posts), plus all 109 of IFM's own",
  "patterns": [
   {
-   "icon": "\ud83d\udcf0",
-   "title": "News pegs are the only thing producing outlier reach \u2014 and it is now reproducible, not luck",
-   "text": "IFM's top three reels by views are all news pegs: Tata Sons IPO (14,100 views \u2014 14x the 994 median reel), the Tata boardroom story (2,916) and the NSE IPO (2,071). Nothing evergreen comes close. The two tracked accounts with the best engagement per follower run the same engine: Neha Nagar (33K, 1.32% \u2014 the highest in the set) is explicitly news-reactive, and Anushka Rathod (1M, 0.92%) is news-decoded 30-second explainers. Nobody in the 23 is claiming 'money news a mum actually needs'. Make one news-peg reel a fixed weekly slot, not something that happens when there is time."
+   "icon": "📰",
+   "title": "A question a mum is already asking now pulls as many views as a news peg",
+   "text": "IFM's top three of 15 reels in the last 30 days are level: \"Am I too old to start investing?\" (2,018 views), \"Would you gift a newborn stocks instead of gold?\" (2,017) and the Nvidia $1.6 trillion news peg (2,004). The median reel got 806. Two of the three are worry-questions, not news. Across the set the same split shows: Rachana Ranade's 4 Dec post drew 4,097 likes against 357 and 710 for the posts either side, and Anushka Rathod's best of the week hit 11K against 4,203–4,848. Action: alternate one news peg with one \"is it too late / should I\" question reel each week, and open on the question itself."
   },
   {
-   "icon": "\ud83c\udfac",
-   "title": "Static posts are dead weight \u2014 IFM's own numbers say 2.7x, and the whole field has already moved",
-   "text": "IFM's 43 reels average 37.2 likes; its 30 static posts average 13.6 \u2014 2.7x in favour of video, and all 16 posts in the last 30 days were already reels. The field agrees: Shreyaa Kapoor (580K) pivoted off static to character-driven video, Anushka Rathod is one-concept-per-reel only, LXME calls reels 'the primary growth engine'. Ellevest is the last carousel-led account in the set \u2014 and it hid the like count on 3 of its 6 sampled posts. Keep static only where a carousel earns a save (a checklist, an organiser), never as the default."
+   "icon": "📌",
+   "title": "The big numbers are pinned history — current posts are a fraction of them",
+   "text": "Rachana Ranade's three pinned posts sit at 80K–98K likes; her last three average 1.7K. Vinita: 2,732 pinned, 9 recent. LXME: 378–477 pinned, 10 recent on roughly 123K followers. Her First $100K: 12K pinned, 954 recent. IFM averages 26 likes on 681 followers, about 3.8% per follower; Anushka Rathod's recent posts run near 0.5%, Rachana's near 0.2%, LXME's under 0.01%. Action: judge rivals on the recent average the hub now shows, not the headline average, and pin IFM's own three best-viewed reels so new visitors see the same kind of proof."
   },
   {
-   "icon": "\ud83d\udcca",
-   "title": "Per follower IFM already beats every account tracked \u2014 the big numbers are pinned history",
-   "text": "On last-30-day posts IFM runs 6.0% engagement (34 likes / 570 followers). Every tracked account on current posts: Neha Nagar 1.32%, Anushka Rathod 0.92%, Ellevest 0.14%, Vinita 0.13%, Her First 100K 0.11%, Her Money Talks 0.05%, Monika Halan 0.05%, LXME 0.04%, CA Rachana Ranade 0.02%. Rachana's headline 45.8K average is three pinned 2022\u20132025 megahits (80K/96K/98K); her actual last-30-day average is 195 likes. Lead proposals and the media kit with engagement rate and views, never follower count \u2014 on follower count IFM loses to all of them, and on attention per follower it beats all of them."
+   "icon": "🤝",
+   "title": "For small accounts, collab posts beat their own posts every time",
+   "text": "15 of the 66 tiles sampled this week are collab posts shared from another account. Her Money Talks' own posts got 1–5 likes; its three collabs with @shevestindia got 16–42. LXME's own posts this week got 8 and 11; its collab with @lxmeiwlofficial got 127. Monika Halan's grid is half collabs. IFM has 2 collab posts in 109. Action: make one collab post a month with a partner whose audience is mums or first-time investors (a school, a workshop host, a referral partner) — it is the cheapest reach available at IFM's size."
   },
   {
-   "icon": "\ud83d\ude48",
-   "title": "The set is going dark \u2014 9 of 66 sampled posts now have no public like count",
-   "text": "Shreyaa Kapoor (580K) hid the count on all 6 posts sampled this week, and Ellevest on 3 of 6. That is 9 of 66, and both are accounts whose format IFM is actively learning from. Benchmark those two on cadence, hook grammar and format mix instead of likes, and stop reading a missing number as a weak number \u2014 it is a deliberate setting, and it is spreading."
+   "icon": "🙈",
+   "title": "Two accounts have gone fully dark on likes — 12 of 66 posts show no count",
+   "text": "Every sampled post from Ellevest and Shreyaa Kapoor now hides its like count (12 of 66, up from 9 of 66 on 12 Oct). Their averages in this tab are blank, not zero. Likes are becoming a weaker yardstick for the whole set; IFM's own reel views (77 of 77 captured) are the better measure. Action: track IFM by views, and track these two accounts by posting pace and topic rather than likes."
   },
   {
-   "icon": "\ud83c\udfaf",
-   "title": "Three proven mechanics exist in the set and none of them exists for Indian mums",
-   "text": "The sheet already records each as working for someone else: Bekifaayati's regional-language delivery (reaching an audience the English-first finfluencers cannot), LakshMe's Family Record Book (a take-home artefact that keeps a one-off workshop in the house), and Female Invest's practice tool (letting members act without risking money \u2014 IFM already owns this in its games and under-uses it). Meanwhile Her Money Talks runs IFM's exact IRL-workshop model and is sub-scale at 3,639 followers and 2 likes a post. The PTA / school / housing-society channel is open; the cheapest of the three to ship is the mums' money organiser as the lead magnet the funnel still lacks."
+   "icon": "🧭",
+   "title": "The direct rivals are not winning Instagram — the contest is workshops and what happens after",
+   "text": "The three direct or same-lane accounts with live data are all behind IFM on recent likes despite far more followers: Her Money Talks 3, Vinita 9, LXME 10, IFM 26. Their strength is elsewhere: LXME's app funnel, Finsafe's and Sophia's company contracts, Money Gym's answer to \"what do I do the week after the course?\". Nobody in the 23 pairs women's money education with games, and nobody targets mums. Action: put the effort into a free take-home lead magnet (a mums' money organiser) and a next step for workshop graduates, not into chasing rivals' like counts."
   }
  ]
 }
