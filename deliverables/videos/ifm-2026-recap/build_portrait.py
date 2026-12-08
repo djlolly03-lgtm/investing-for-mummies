@@ -31,9 +31,9 @@ BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 
 # ---------------------------------------------------------------- the reference, measured
 DIGIT_FRAMES = [(8, 32), (65, 95), (119, 142), (175, 200)]          # draw-on start/end per digit
-DIGIT_CX = [150, 410, 670, 930]; DIGIT_CY = 940; DIGIT_H = 600
-CUTS = [230, 235, 241, 248, 253, 258, 265, 279, 290, 297, 304, 342, 349, 354, 359, 364, 401, 408,
-        414, 419, 431, 438, 453, 462, 478, 492, 506, 518, 533, 548, 575, 589, 603, 616, 631, 645,
+DIGIT_CX = [300, 780, 300, 780]; DIGIT_CYS = [500, 500, 1320, 1320]; DIGIT_H = 760   # "20" over "26"
+# opening cuts slowed (user, 8 Dec): the reference's 5-6 frame flurry is now ~one shot per beat
+CUTS = [230, 245, 262, 279, 290, 304, 342, 353, 364, 401, 410, 419, 431, 438, 453, 462, 478, 492, 506, 518, 533, 548, 575, 589, 603, 616, 631, 645,
         660, 673, 686, 702, 714, 728, 740, 754, 769, 784, 798, 811, 825, 839, 851, 867, 881, TOTAL]
 POPS = {   # shot start -> [(frame it appears, (x0, y0, x1, y1))], as in the reference
     304: [(318, (500, 260, 1030, 640)), (321, (60, 600, 560, 980)),
@@ -46,12 +46,16 @@ GLOW_AT = 453            # Colmar -> bar: blurred, brightened dissolve over 9 fr
 STICKER_AT = (811, 819)  # shot start, frame the sticker lands
 
 # ---------------------------------------------------------------- media
-LOOKS = {   # curated, adults only, one of each near-duplicate
-    "hiral": [69, 759], "teaching": [1030, 1041, 643],
-    "certA": [363, 1155, 1153, 362], "certB": [365, 494, 1161, 1158],
-    "group": [80, 102, 113, 106, 359, 501], "goa": [253, 252, 251, 1010], "eo": [502, 503, 506],
-    "stage": [868, 335, 869], "game": [507, 508, 1043, 1038, 1100, 511, 385], "phone": [1019, 384],
-    "huddle": [791, 115, 795, 1017], "detail": [63, 395],
+LOOKS = {   # faces + Hiral with the group (user, 8 Dec); adults only; one of each near-duplicate
+    "lounge": [80, 773, 102, 106, 1130, 112, 517],
+    "cert": [363, 1155, 1153, 365, 865, 1158, 1161, 362],
+    "board": [3, 89, 167, 175, 192, 148, 787, 834, 839, 855, 860, 809, 578, 524],
+    "red": [1028, 1108, 1041, 1114, 1042, 1045, 1021],
+    "green": [645, 1116, 1056],
+    "goa": [253, 1012, 252, 1010],
+    "eo": [337, 501, 503, 869],
+    "huddle": [790, 110, 1017],
+    "solo": [522, 576, 69],
 }
 HAVE = {int(f[:-4]) for f in os.listdir(PH) if f.endswith(".jpg")}
 LOOKS = {k: [i for i in L if i in HAVE] for k, L in LOOKS.items()}
@@ -116,16 +120,22 @@ for i, (a, b) in enumerate(shots):
     if prev is not None: cands.sort(key=lambda it: -contrast(prev, it))
     pick = random.choice(cands[:3]) if prev is not None else random.choice(cands)
     used.add(pick); prev = pick; plan.append(pick)
-spare = [i for i in PHOTOS if i not in used] + PHOTOS            # for pop-in cards and the collage
+_left = {k: [i for i in L if i not in used] for k, L in LOOKS.items() if k != "clip"}
+spare = []                                                       # pop-in cards: never a repeat, and
+while any(_left.values()):                                       # round-robin so one shot's cards
+    for k in list(_left):                                        # come from different rooms
+        if _left[k]: spare.append(_left[k].pop(0))
+assert sum(len(v) for v in POPS.values()) <= len(spare), "not enough unique photos"
+assert len(set(plan)) == len(plan), "repeat in shot plan"
 
 # ---------------------------------------------------------------- "2026": glyphs and stroke order
-DIGIT_W = 245                                 # the reference's digits are tall and narrow (0.43:1)
+DIGIT_W = 410                                 # the reference's digits are tall and narrow (0.43:1)
 F = font(1000)
 glyph, geo = [], []
-for ch, cx in zip("2026", DIGIT_CX):
+for ch, cx, cy in zip("2026", DIGIT_CX, DIGIT_CYS):
     g = Image.new("L", (900, 1300), 0); ImageDraw.Draw(g).text((450, 650), ch, font=F, fill=255, anchor="mm")
     g = g.crop(g.getbbox()).resize((DIGIT_W, DIGIT_H), Image.LANCZOS)
-    m = Image.new("L", (W, H), 0); m.paste(g, (cx - DIGIT_W // 2, DIGIT_CY - DIGIT_H // 2))
+    m = Image.new("L", (W, H), 0); m.paste(g, (cx - DIGIT_W // 2, cy - DIGIT_H // 2))
     sc = 6; sm = np.array(m.resize((W // sc, H // sc), Image.BILINEAR)) > 100
     ys, xs = np.nonzero(sm)
     start = (max(zip(ys, xs), key=lambda p: (-p[0] * 2 + p[1])) if ch == "6"
@@ -143,14 +153,14 @@ for ch, cx in zip("2026", DIGIT_CX):
 
 # video thumbnails: a brick grid of small tiles, each one a class clip playing in place
 TILES = sorted(d for d in os.listdir(TD) if os.path.isdir(os.path.join(TD, d)))
-TW, TH, GAP = 104, 138, 6
+TW, TH, GAP = 150, 200, 8
 _tf = {}
 def tile_frames(d):
     if d not in _tf:
         fs = sorted(os.listdir(os.path.join(TD, d)))
         _tf[d] = [grade(Image.open(os.path.join(TD, d, x)).convert("RGB").resize((TW, TH), Image.BILINEAR)) for x in fs]
     return _tf[d]
-y0 = DIGIT_CY - DIGIT_H // 2 - TH // 2; y1 = DIGIT_CY + DIGIT_H // 2 + TH // 2
+y0 = DIGIT_CYS[0] - DIGIT_H // 2 - TH // 2; y1 = DIGIT_CYS[2] + DIGIT_H // 2 + TH // 2
 GRID, rnd, r = [], random.Random(7), 0
 for y in range(y0, y1, TH + GAP):
     off = -(TW // 2) * (r % 2)
