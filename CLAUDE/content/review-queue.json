@@ -1,8 +1,44 @@
 {
- "generated_by": "daily-content-processor 2026-12-01",
- "note": "1 Dec run: 15 roots, 237 folders, 2,824 media files, 0 listing errors — 31 new files since 27 Nov, 0 gone. All 31 catalogued as 17 new rows (IFM-1207..1223) plus one update (IFM-653 got Aakara's new reel cover). Nothing new is left uncatalogued. Items 1–5 below are new today; the rest are carried.",
- "count": 38,
+ "generated_by": "daily-content-processor 2026-12-08",
+ "note": "8 Dec run: 15 roots, 243 folders, 2,859 media files, 0 listing errors — 22 new files since the 4 Dec scan, 0 gone; 44 files in 8 Content Library folders had no row (22 new plus 22 that had sat there since 24 Nov–3 Dec). All 44 are now catalogued as 15 rows (IFM-1224..1238). Nothing is left uncatalogued except the known Aakara — June 2026 mirror. Items 1–6 are new today; the rest are carried.",
+ "count": 42,
  "items": [
+  {
+   "source": "Preview clips owed — 15 new Video rows from 8 Dec (IFM-1224..1238) are invisible in the Library, on top of 1 Dec's 15",
+   "title": "8 Dec staged 15 rows, all video, so the V1 Library count did not move (1,152 → 1,152); they show in the hub only. Worth doing first: IFM-1224, the finished Repo-rate / FD reel (34 MB, Hero, social-ready), then the EO Nagpur talk clips IFM-1235 and IFM-1237 (77–94 MB). The six raw-take folder rows (IFM-1225..1230) need a clip from one take each; IFM-1230 is a 900 MB single take, so cut from the first minutes. The 1 Dec backlog (IFM-1207..1223, minus the two photos) is still owed. Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "Is Warren Buffett's death real, or just a folder name? (IFM-1227)",
+   "title": "Sakshi's folder is called 'Warren Buffet (passed away)' and holds 6 raw takes of Hiral in a Nagpur hotel room on 2 Dec. The row's title says only 'Warren Buffett reel' and its notes flag that the 'passed away' angle was NOT verified by this run. Confirm the news before anything with that framing is posted — the user's real-data rule (8 Nov) applies.",
+   "folder_url": "https://drive.google.com/drive/folders/1hvn_uAxVoslv3-ePyGi5AoOUJC3MiF1R",
+   "status": "needs_review"
+  },
+  {
+   "source": "Three new topic folders have raw takes and no finished reel yet: Forbes, Share buyback, Nvidia part 2",
+   "title": "IFM-1228 Forbes (7 takes, 7 Dec), IFM-1226 Share buyback (6 takes, 3 Dec), IFM-1229 Nvidia part 2 (8 takes, 24 Nov). Each has one folder row. When the finished reel lands, the next run catalogues it as its own row. Nvidia part 2 and the two Nagpur single takes had sat uncatalogued since 24 Nov / 3 Dec — the 4 Dec run scanned but staged nothing, so they were caught up today.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "IFM-1231 (EO nagpur/IMG_9167) is owned by ketaki.vaidya115@gmail.com — who is that?",
+   "title": "The only file in 'Content Library/EO nagpur', uploaded 24 Nov by an outside account. It is mirrored to IFM Content Archive/From Sakshi/EO nagpur, so it survives if she unshares. Probably the EO Nagpur organiser's contact; nothing else is known.",
+   "folder_url": "https://drive.google.com/drive/folders/1AQnLmkTbqusH7SE0wj7Y4HVOtc4X1HZ3",
+   "status": "needs_review"
+  },
+  {
+   "source": "Hiral Media Kit — nine new rank-3 entries to glance at (8 Dec)",
+   "title": "Portrait: IFM-1225 (pink kurta, armchair), 1226 (blue shirt, boardroom desk), 1227 (pinstripe, hotel chair), 1228 (black cowl top, mural), 1229 (black top, office desk), 1230 (hotel-room desk, 'unfiltered'). Candid: IFM-1234 (fitting her mic, Nagpur), 1238 (hotel lobby). Teaching: IFM-1235 (at the lectern, Nagpur). All rank 3 (hidden by default): video frames, identity by eye. Nothing new reached rank 1 or 2, and no Drive Media Kit copies were made (no Hero portrait/teaching still).",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "check-types flags 4 old rows as MISLABELLED: IFM-204, 321, 343, 375",
+   "title": "All four were corrected to Image on 18 Sep (their Drive files are Aakara reel-cover PNGs), but each now carries a video field pointing at content/clips/IFM-NNN.mp4, and check-types reads that first and says Video. Either a preview clip was built for a cover that has no reel (so the clip is of something else), or the finished reel turned up and the row should be Video again. Look at one clip to decide; not changed by this run.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
   {
    "source": "Preview clips owed — 15 new Video rows from 1 Dec (IFM-1207..1223, all but the two photos) are invisible in the Library",
    "title": "1 Dec staged 17 rows from the 27 Nov last-day shoot and the Delimitation-bill takes. Only the two photo rows (IFM-1211 room wide with the cake, IFM-1217 graduation line-up) show in the Library; the other 15 are Video and show in the hub only, until each has a preview clip that media-map.js says plays. Small masters first: the 27 Nov class/certificate clips are 13–70 MB each (IFM-1208..1216, 1218..1220). IFM-1220 (Hiral cutting the cake) is the one worth having first. IFM-1223 is a 4.1 GB feedback recording — cut from the first minutes only. Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",
@@ -19,12 +55,6 @@
    "source": "'Nov feedback 2026' is Hiral reading feedback aloud, not participant testimonials (IFM-1221..1223)",
    "title": "Same pattern as IFM-739/740 in October: three clips (45 MB, 93 MB, 4.1 GB) of Hiral in the red striped dress reading from a sheet at the head of the table on 27 Nov. Catalogued one row per file under the testimonial rule, shot 'Testimonial — video', but not transcribed — nobody knows whose feedback is being read. Listen once; if they are written participant feedback read out, retitle in enrichment.json. Also: an empty sibling folder 'IFM Nov feedback' (17TmNTCU2B2sgWsjkinl6wNBWEiO0pKsi) appeared at the same time with 0 files — probably a mis-click, safe to ignore or delete by hand.",
    "folder_url": "https://drive.google.com/drive/folders/1TLwgynnGbYMXuG4-NfANVUNrmTFAyxYj",
-   "status": "needs_review"
-  },
-  {
-   "source": "Hiral Media Kit — three new rank-3 entries to glance at (1 Dec)",
-   "title": "IFM-1207 (Delimitation-bill takes, seated at the desk in a white top — portrait), IFM-1219 (laughing by the cake, 27 Nov — candid), IFM-1220 (cutting the cake with the class — candid). All rank 3 (hidden by default): video frames, identity judged by eye. Nothing new reached rank 1 or 2, and no Drive Media Kit copies were made (none is a Hero portrait/teaching still).",
-   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
    "status": "needs_review"
   },
   {
@@ -151,12 +181,6 @@
    "source": "Possible feedback clips — listen before using (carried)",
    "title": "Six long participant clips from the corporate workshop look like sharing or feedback pieces but are untranscribed: IFM-580, IFM-605, IFM-606 (1 Oct) and IFM-620, IFM-621, IFM-622 (6 Oct). If they are testimonials they should be tagged Testimonial — video and considered for social.",
    "folder_url": "https://drive.google.com/drive/folders/1TYulg-Wlp-48FF1p9ueLg_yzPMTgNBZY",
-   "status": "needs_review"
-  },
-  {
-   "source": "Hiral Media Kit — three new rank-3 entries to glance at (30 Oct)",
-   "title": "30 Oct 2026: 23 new rows with Hiral in them were assessed; three entered the kit, all at rank 3 (hidden by default, shown behind a click): IFM-725 teaching (Hiral mid-question at the quiz TV, profile, phone footage), IFM-730 candid (Hiral seated, laughing between rounds), IFM-744 portrait (the Canon takes against the mural — a clean to-camera frame, but a raw take; worth pulling a proper still from MVI_0272 for a rank-1/2 portrait). Kept out on purpose: every other 22/27/28 Oct teaching frame (she is small or back-to-camera), IFM-741 and IFM-747 (finished reels with copy baked in), IFM-742/743 (dark-wall and mural takes at phone quality). The two rank-3 entries from 28 Oct (IFM-655, IFM-658) are still unreviewed.",
-   "folder_url": "",
    "status": "needs_review"
   },
   {
