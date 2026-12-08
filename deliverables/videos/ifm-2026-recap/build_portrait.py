@@ -31,6 +31,23 @@ BLACK, WHITE = (0, 0, 0), (255, 255, 255)
 
 # ---------------------------------------------------------------- the reference, measured
 DIGIT_FRAMES = [(8, 32), (65, 95), (119, 142), (175, 200)]          # draw-on start/end per digit
+# The reference does NOT draw smoothly: each digit jumps forward on a hit in the music and holds
+# between hits (user, 8 Dec: "the 2 is forming slowly with the sound"). Measured from the
+# reference's per-digit fill: (frame, fraction of the digit drawn).
+DIGIT_STEPS = [
+    [(8, .20), (13, .39), (19, .63), (23, .73), (27, .96), (32, 1.0)],
+    [(65, .21), (70, .32), (75, .47), (79, .64), (82, .75), (87, .95), (95, 1.0)],
+    [(119, .23), (124, .34), (130, .44), (134, .66), (137, .85), (142, 1.0)],
+    [(175, .09), (186, .31), (189, .46), (193, .65), (195, .80), (197, .91), (200, 1.0)],
+]
+def step_level(steps, f):
+    """Hold the last step's level; snap to each new step over 2 frames."""
+    prev = 0.0
+    for t, lv in steps:
+        if f < t: return prev
+        if f < t + 2: return prev + (lv - prev) * (f - t + 1) / 2
+        prev = lv
+    return prev
 DIGIT_CX = [300, 780, 300, 780]; DIGIT_CYS = [500, 500, 1320, 1320]; DIGIT_H = 760   # "20" over "26"
 # opening cuts slowed (user, 8 Dec): the reference's 5-6 frame flurry is now ~one shot per beat
 CUTS = [230, 245, 262, 279, 290, 304, 342, 353, 364, 401, 410, 419, 431, 438, 453, 462, 478, 492, 506, 518, 533, 548, 575, 589, 603, 616, 631, 645,
@@ -49,8 +66,8 @@ STICKER_AT = (811, 819)  # shot start, frame the sticker lands
 LOOKS = {   # faces + Hiral with the group (user, 8 Dec); adults only; one of each near-duplicate
     "lounge": [80, 773, 102, 106, 1130, 112, 517],
     "cert": [363, 1155, 1153, 365, 865, 1158, 1161, 362],
-    "board": [3, 89, 167, 175, 192, 148, 787, 834, 839, 855, 860, 809, 578, 524],
-    "red": [1028, 1108, 1041, 1114, 1042, 1045, 1021],
+    "board": [3, 167, 192, 809, 834, 855],
+    "red": [1028, 1041, 1114],
     "green": [645, 1116, 1056],
     "goa": [253, 1012, 252, 1010],
     "eo": [337, 501, 503, 869],
@@ -59,11 +76,13 @@ LOOKS = {   # faces + Hiral with the group (user, 8 Dec); adults only; one of ea
 }
 HAVE = {int(f[:-4]) for f in os.listdir(PH) if f.endswith(".jpg")}
 LOOKS = {k: [i for i in L if i in HAVE] for k, L in LOOKS.items()}
-CLIPS = [c for c in ["c12", "c14", "c16", "c17", "c19", "c21", "c22", "c24", "c28", "c30", "c31"]
-         if os.path.isdir(os.path.join(CF, c))]
-LOOKS["clip"] = CLIPS
-LOOK_OF = {i: k for k, L in LOOKS.items() for i in L}
-PHOTOS = [i for k, L in LOOKS.items() if k != "clip" for i in L]
+# colour from outside the classroom (user, 8 Dec): our own reels, game reels and animations
+COLOUR = [c for c in sorted(os.listdir(CF)) if c.startswith("x_")]
+CLASS = [c for c in ["c12", "c17", "c19", "c22", "c28", "c31"] if os.path.isdir(os.path.join(CF, c))]
+CLIPS = COLOUR + CLASS
+LOOKS["anim"] = COLOUR; LOOKS["classclip"] = CLASS; LOOKS["clip"] = CLIPS
+LOOK_OF = {i: k for k, L in LOOKS.items() if k != "clip" for i in L}
+PHOTOS = [i for k, L in LOOKS.items() if k not in ("clip", "anim", "classclip") for i in L]
 
 def font(sz): return ImageFont.truetype(FONT, sz)
 def ease(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
@@ -120,7 +139,7 @@ for i, (a, b) in enumerate(shots):
     if prev is not None: cands.sort(key=lambda it: -contrast(prev, it))
     pick = random.choice(cands[:3]) if prev is not None else random.choice(cands)
     used.add(pick); prev = pick; plan.append(pick)
-_left = {k: [i for i in L if i not in used] for k, L in LOOKS.items() if k != "clip"}
+_left = {k: [i for i in L if i not in used] for k, L in LOOKS.items() if k not in ("clip", "anim", "classclip")}
 spare = []                                                       # pop-in cards: never a repeat, and
 while any(_left.values()):                                       # round-robin so one shot's cards
     for k in list(_left):                                        # come from different rooms
@@ -181,10 +200,10 @@ def tilewall(f):
 
 def intro(f):
     alpha = np.zeros((H, W), np.float32)
-    for (a, b), g, gm in zip(DIGIT_FRAMES, geo, glyph):
-        p = (f - a) / (b - a)
-        if p <= 0: continue
-        reveal = np.clip((min(1.0, ease(p) * 1.02) - g) / 0.025, 0, 1)
+    for steps, g, gm in zip(DIGIT_STEPS, geo, glyph):
+        v = step_level(steps, f)
+        if v <= 0: continue
+        reveal = np.clip((min(1.0, v * 1.02) - g) / 0.025, 0, 1)
         alpha = np.maximum(alpha, gm * reveal)
     out = Image.new("RGB", (W, H), BLACK)
     out.paste(tilewall(f), (0, 0), Image.fromarray((alpha * 255).astype(np.uint8)))
