@@ -1,0 +1,192 @@
+#!/usr/bin/env /usr/bin/python3
+"""IFM 2026 recap — an exact remake of the reference reel (reel_Dgp-HW4BIrs.mp4) with IFM media.
+
+  /usr/bin/python3 build_exact.py <photo_dir> <landscape_clipframes_dir> <out.mp4>
+
+Matched to the reference frame by frame (measured 8 Dec 2026): 1920x1080, 30 fps, 897 frames
+(29.9 s); "2026" in one row on black, each digit drawn on at the reference's frames with a
+collage of photo cards inside; then the reference's 53 hard cuts at the same frames, photo
+cards popping in over two shots, one more over a third, a blurred glow dissolve at frame 453,
+and a sticker moment at 819. The reference's own audio is laid on afterwards.
+
+Media order: every cut contrasts with the one before (brightness, warmth, colour) and two
+shots from the same setting never touch (user, 8 Dec 2026).
+"""
+import os, random, subprocess, sys
+from collections import deque
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance
+
+W, H, FPS, TOTAL = 1920, 1080, 30, 897
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT = os.path.join(HERE, "..", "flagship-course", "next-batch-flash", "fonts", "Anton-Regular.ttf")
+LOGO = os.path.join(HERE, "..", "flagship-course", "next-batch-flash", "logo.png")
+PH, CF, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+random.seed(2026)
+BLACK, WHITE = (0, 0, 0), (255, 255, 255)
+
+# ---------------------------------------------------------------- the reference, measured
+DIGIT_FRAMES = [(8, 32), (65, 95), (119, 142), (175, 200)]          # draw-on start/end per digit
+DIGIT_CX = [430, 780, 1130, 1490]; DIGIT_CY = 530; DIGIT_H = 780
+CUTS = [230, 235, 241, 248, 253, 258, 265, 279, 290, 297, 304, 342, 349, 354, 359, 364, 401, 408,
+        414, 419, 431, 438, 453, 462, 478, 492, 506, 518, 533, 548, 575, 589, 603, 616, 631, 645,
+        660, 673, 686, 702, 714, 728, 740, 754, 769, 784, 798, 811, 825, 839, 851, 867, 881, TOTAL]
+POPS = {   # shot start -> [(frame it appears, (x0, y0, x1, y1))], as in the reference
+    304: [(318, (1190, 40, 1870, 330)), (321, (790, 230, 1400, 470)),
+          (327, (450, 470, 1150, 850)), (336, (40, 650, 720, 1050))],
+    364: [(378, (420, 440, 1080, 830)), (380, (40, 650, 560, 1000)),
+          (388, (690, 240, 1340, 620)), (397, (1040, 50, 1560, 420))],
+    419: [(426, (480, 280, 1010, 700))],
+}
+GLOW_AT = 453            # Colmar -> bar: blurred, brightened dissolve over 9 frames
+STICKER_AT = (811, 819)  # shot start, frame the sticker lands
+
+# ---------------------------------------------------------------- media
+LOOKS = {   # curated, adults only, one of each near-duplicate
+    "hiral": [69, 759], "teaching": [1030, 1041, 643],
+    "certA": [363, 1155, 1153, 362], "certB": [365, 494, 1161, 1158],
+    "group": [80, 102, 113, 106, 359, 501], "goa": [253, 252, 251, 1010], "eo": [502, 503, 506],
+    "stage": [868, 335, 869], "game": [507, 508, 1043, 1038, 1100, 511, 385], "phone": [1019, 384],
+    "huddle": [791, 115, 795, 1017], "detail": [63, 395],
+}
+HAVE = {int(f[:-4]) for f in os.listdir(PH) if f.endswith(".jpg")}
+LOOKS = {k: [i for i in L if i in HAVE] for k, L in LOOKS.items()}
+CLIPS = [c for c in ["c12", "c14", "c16", "c17", "c19", "c21", "c22", "c24", "c28", "c30", "c31"]
+         if os.path.isdir(os.path.join(CF, c))]
+LOOKS["clip"] = CLIPS
+LOOK_OF = {i: k for k, L in LOOKS.items() for i in L}
+PHOTOS = [i for k, L in LOOKS.items() if k != "clip" for i in L]
+
+def font(sz): return ImageFont.truetype(FONT, sz)
+def ease(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
+def grade(im): return ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.08)).enhance(1.15)
+def zoom(img, s):
+    if abs(s - 1) < 1e-3: return img
+    w, h = img.size; nw, nh = int(w * s), int(h * s)
+    big = img.resize((nw, nh), Image.BILINEAR); l, t = (nw - w) // 2, (nh - h) // 2
+    return big.crop((l, t, l + w, t + h))
+
+_raw = {}
+def raw(i):
+    if i not in _raw:
+        _raw[i] = ImageOps.exif_transpose(Image.open(os.path.join(PH, f"{i}.jpg"))).convert("RGB")
+    return _raw[i]
+_full = {}
+def photo_full(i):
+    if i not in _full: _full[i] = grade(ImageOps.fit(raw(i), (W, H), centering=(0.5, 0.36)))
+    return _full[i]
+def card(i, w, h):
+    return grade(ImageOps.fit(raw(i), (w, h), centering=(0.5, 0.36)))
+_cl = {}
+def clip_frame(c, k):
+    if c not in _cl: _cl[c] = sorted(os.listdir(os.path.join(CF, c)))
+    fs = _cl[c]; return grade(Image.open(os.path.join(CF, c, fs[min(k, len(fs) - 1)])).convert("RGB"))
+
+def first_frame(it): return clip_frame(it, 15) if isinstance(it, str) else photo_full(it)
+_feat = {}
+def feat(it):
+    if it not in _feat:
+        a = np.asarray(first_frame(it).resize((160, 90))).astype(np.float32)
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        luma = (0.299 * r + 0.587 * g + 0.114 * b).mean() / 2.55
+        warm = (r - b).mean() / 2.0
+        rg, yb = r - g, 0.5 * (r + g) - b
+        colour = (np.sqrt(rg.std() ** 2 + yb.std() ** 2) + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2)) / 1.5
+        _feat[it] = np.array([luma, warm, colour])
+    return _feat[it]
+def contrast(a, b):
+    fa, fb = feat(a), feat(b)
+    return abs(fa[0] - fb[0]) + 1.3 * abs(fa[1] - fb[1]) + 0.8 * abs(fa[2] - fb[2])
+
+# ---------------------------------------------------------------- shot plan
+shots = [(CUTS[i], CUTS[i + 1]) for i in range(len(CUTS) - 1)]
+# the longest shots (and the ones carrying pop-ins) get the class clips: the reference's are video
+by_len = sorted(range(len(shots)), key=lambda i: -(shots[i][1] - shots[i][0]))
+clip_slots = set(by_len[:len(CLIPS)]) | {i for i, s in enumerate(shots) if s[0] in POPS}
+used, prev, plan = set(), None, []
+for i, (a, b) in enumerate(shots):
+    want_clip = i in clip_slots and len([u for u in used if isinstance(u, str)]) < len(CLIPS)
+    cands = [it for it in (CLIPS if want_clip else PHOTOS) if it not in used
+             and (prev is None or LOOK_OF.get(it) != LOOK_OF.get(prev))]
+    if not cands: cands = [it for it in PHOTOS if it not in used] or PHOTOS
+    if prev is not None: cands.sort(key=lambda it: -contrast(prev, it))
+    pick = random.choice(cands[:3]) if prev is not None else random.choice(cands)
+    used.add(pick); prev = pick; plan.append(pick)
+spare = [i for i in PHOTOS if i not in used] + PHOTOS            # for pop-in cards and the collage
+
+# ---------------------------------------------------------------- "2026": glyphs and stroke order
+DIGIT_W = 330                                 # the reference's digits are tall and narrow (0.43:1)
+F = font(1000)
+glyph, geo = [], []
+for ch, cx in zip("2026", DIGIT_CX):
+    g = Image.new("L", (900, 1300), 0); ImageDraw.Draw(g).text((450, 650), ch, font=F, fill=255, anchor="mm")
+    g = g.crop(g.getbbox()).resize((DIGIT_W, DIGIT_H), Image.LANCZOS)
+    m = Image.new("L", (W, H), 0); m.paste(g, (cx - DIGIT_W // 2, DIGIT_CY - DIGIT_H // 2))
+    sc = 6; sm = np.array(m.resize((W // sc, H // sc), Image.BILINEAR)) > 100
+    ys, xs = np.nonzero(sm)
+    start = (max(zip(ys, xs), key=lambda p: (-p[0] * 2 + p[1])) if ch == "6"
+             else min(zip(ys, xs), key=lambda p: (p[0] * 2 + p[1] * 0.6)))
+    dist = np.full(sm.shape, -1, np.int32); dist[start] = 0; q = deque([start])
+    while q:
+        y, x = q.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < sm.shape[0] and 0 <= nx < sm.shape[1] and sm[ny, nx] and dist[ny, nx] < 0:
+                dist[ny, nx] = dist[y, x] + 1; q.append((ny, nx))
+    dist = dist.astype(np.float32); mx = dist.max(); dist[dist < 0] = mx + 1
+    geo.append(np.array(Image.fromarray((dist / (mx + 1) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)) / 255.0)
+    glyph.append(np.array(m).astype(np.float32) / 255.0)
+
+def collage(seed):
+    """Photo cards of mixed sizes scattered over the frame, as inside the reference's digits."""
+    rnd = random.Random(seed); im = Image.new("RGB", (W, H), (20, 20, 20))
+    for _ in range(120):
+        w = rnd.randint(150, 360); h = int(w * rnd.choice([0.75, 1.0, 1.33, 1.5]))
+        x = rnd.randint(-60, W - 60); y = rnd.randint(-60, H - 60)
+        im.paste(card(rnd.choice(PHOTOS), w, h), (x, y))
+    return im
+COLL = [collage(s) for s in range(8)]
+
+def intro(f):
+    alpha = np.zeros((H, W), np.float32)
+    for (a, b), g, gm in zip(DIGIT_FRAMES, geo, glyph):
+        p = (f - a) / (b - a)
+        if p <= 0: continue
+        reveal = np.clip((min(1.0, ease(p) * 1.02) - g) / 0.025, 0, 1)
+        alpha = np.maximum(alpha, gm * reveal)
+    out = Image.new("RGB", (W, H), BLACK)
+    out.paste(COLL[(f // 8) % len(COLL)], (0, 0), Image.fromarray((alpha * 255).astype(np.uint8)))
+    return out
+
+# ---------------------------------------------------------------- render
+logo = Image.open(LOGO).convert("RGBA"); logo = logo.resize((300, round(logo.height * 300 / logo.width)), Image.LANCZOS)
+def base_frame(it, k, n):
+    if isinstance(it, str): return clip_frame(it, k)
+    return zoom(photo_full(it), 1.0 + 0.04 * k / max(n, 1))         # slow push, like handheld footage
+
+p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+                      "-i", "pipe:0", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "medium",
+                      "-movflags", "+faststart", "-an", OUT], stdin=subprocess.PIPE)
+for f in range(CUTS[0]):
+    p.stdin.write(intro(f).tobytes())
+pop_cards = {}
+for si, ((a, b), it) in enumerate(zip(shots, plan)):
+    n = b - a
+    if a in POPS:
+        pop_cards[a] = [(t, box, card(spare.pop(0), box[2] - box[0], box[3] - box[1])) for t, box in POPS[a]]
+    for k in range(n):
+        f = a + k
+        img = base_frame(it, k, n)
+        if a == GLOW_AT and k < 9:                                 # blurred glow dissolve from the last shot
+            pa, pb = shots[si - 1]; prev_img = base_frame(plan[si - 1], pb - pa - 1, pb - pa)
+            t = k / 9
+            mix = Image.blend(prev_img, img, t).filter(ImageFilter.GaussianBlur(18 * (1 - t) + 2 * t))
+            img = ImageEnhance.Brightness(mix).enhance(1.0 + 0.15 * np.sin(np.pi * t))
+        for t, box, c in pop_cards.get(a, []):
+            if f >= t: img.paste(c, (box[0], box[1]))
+        if a == STICKER_AT[0] and f >= STICKER_AT[1]:
+            img.paste(logo, (60, 20), logo)
+        p.stdin.write(img.tobytes())
+p.stdin.close(); p.wait()
+print(f"wrote {OUT}  {TOTAL} frames  {TOTAL / FPS:.2f}s  shots={len(shots)}  rc={p.returncode}")
+print("plan:", " ".join(str(x) for x in plan))
