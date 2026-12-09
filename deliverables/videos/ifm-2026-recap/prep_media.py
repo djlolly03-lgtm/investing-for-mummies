@@ -130,5 +130,29 @@ for k, p, j in [("ai_hmv1_1", A + "HiralMV_01-A_202608261929.mp4", 1), ("banner_
     d = dur(p); tile(k, p, frac(p, j, 3 if d > 20 else 2 if d > 9 else 1))
 p = V + "explainers/IFM-compounding-coins-v2.mp4"; tile("ex_coins_0", p, min(dur(p) * 0.15, max(0, dur(p) - 4.3)))
 
+# full animations inside "2026" (user, 9 Dec): each plays start to finish from the moment its digit draws
+# on, so a tile holds the whole animated window; build_portrait.py stretches it to fit (an_ = play once)
+def anim_tile(name, src, st, en, keep, scene=False):
+    from PIL import Image
+    o = f"{TD}/{name}"; fresh(o)
+    vf = (f"fps=30,crop=iw*{keep}:ih,scale=240:320:force_original_aspect_ratio=increase,crop=240:320" if scene
+          else f"fps=30,crop=iw*{keep}:ih,scale=240:-2:flags=lanczos")
+    ff("-ss", f"{st:.2f}", "-i", src, "-t", f"{en - st:.2f}", "-vf", vf, "-q:v", "3", f"{o}/%03d.jpg")
+    if scene: return
+    fs = sorted(os.listdir(o)); last = np.asarray(Image.open(f"{o}/{fs[-1]}").convert("RGB")).astype(float)
+    bg = np.median(np.concatenate([last[:4].reshape(-1, 3), last[-4:].reshape(-1, 3)]), axis=0)
+    hh = last.shape[0]; y0 = (320 - hh) // 2
+    for f in fs:
+        c = np.empty((320, 240, 3)); c[:] = bg
+        c[y0:y0 + hh] = np.asarray(Image.open(f"{o}/{f}").convert("RGB"))
+        Image.fromarray(c.astype(np.uint8)).save(f"{o}/{f}", quality=92)
+HG = os.path.expanduser("~/Desktop/HG presentation/")
+anim_tile("an_jar_wants", HG + "30pct wants jar.mp4", 0.5, 6.0, 1.0)
+anim_tile("an_jar_savings", HG + "20pct savings jar.mp4", 0.5, 6.0, 1.0)
+anim_tile("an_bucket_stab", HG + "stability bucket animation.mp4", 0.2, 3.0, 1.0)
+anim_tile("an_bucket_growth", HG + "growth bucket animation.mp4", 0.2, 3.0, 1.0)
+anim_tile("an_stock_overload", HG + "stock-overload-animation.mp4", 0.0, 5.5, 0.6, scene=True)
+anim_tile("an_compound", A + "compounding .mp4", 1.5, 8.0, 0.5)
+
 bad = [d for d in os.listdir(TD) if len(os.listdir(f"{TD}/{d}")) < 60] + [d for d in os.listdir(CF) if len(os.listdir(f"{CF}/{d}")) < 30]
 print(f"{len(os.listdir(CF))} shots, {len(os.listdir(TD))} tiles -> {OUT}", "SHORT: " + " ".join(bad) if bad else "")

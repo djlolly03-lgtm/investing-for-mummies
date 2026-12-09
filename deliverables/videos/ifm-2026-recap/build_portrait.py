@@ -223,15 +223,16 @@ for y in range(y0, y1, TH + GAP):
         if cov > 0.005: cells.append((cov, x, y))
     r += 1
 cells.sort(reverse=True)
-rnd = random.Random(7); pool = TILES[:]; rnd.shuffle(pool)
+rnd = random.Random(7); pool = [t for t in TILES if not t.startswith("an_")]; rnd.shuffle(pool)
+pool = [t for t in TILES if t.startswith("an_")] + pool        # full animations take the most visible cells
 GRID, main = [], [c for c in cells if c[0] >= 0.12]
 assert len(main) <= len(pool), f"{len(main)} visible tiles but only {len(pool)} distinct videos"
 for (cov, x, y), d in zip(main, pool):
     GRID.append((x, y, d, rnd.randint(0, 90)))
 def _near(g, h): return abs(g[0] - h[0]) < TW * 1.6 and abs(g[1] - h[1]) < TH * 1.6
 for _ in range(400):                                   # same-shoot tiles (fx = one red-skirt shoot) apart
-    bad = [i for i, g in enumerate(GRID) if g[2].startswith("fx") and
-           any(j != i and h[2].startswith("fx") and _near(g, h) for j, h in enumerate(GRID))]
+    bad = [i for i, g in enumerate(GRID) if g[2][:2] in ("fx", "an") and
+           any(j != i and h[2][:2] == g[2][:2] and _near(g, h) for j, h in enumerate(GRID))]
     if not bad: break
     i = bad[0]; j = rnd.randrange(len(GRID))
     gi, gj = GRID[i], GRID[j]; GRID[i] = (gi[0], gi[1], gj[2], gi[3]); GRID[j] = (gj[0], gj[1], gi[2], gj[3])
@@ -239,10 +240,20 @@ for cov, x, y in cells[len(main):]:
     far = max(GRID, key=lambda g: (g[0] - x) ** 2 + (g[1] - y) ** 2)
     GRID.append((x, y, far[2], rnd.randint(0, 90)))
 print(f"tiles: {len(main)} distinct + {len(cells) - len(main)} slivers, from {len(pool)} videos")
+# an_ tiles play their whole animation ONCE, from the frame their digit starts drawing to just before
+# the cut, then hold the finished state (user, 9 Dec: "so the full animation can be played")
+def _digit_start(x, y):
+    cov = [g[max(y, 0):min(y + TH, H), max(x, 0):min(x + TW, W)].mean() for g in glyph]
+    return DIGIT_FRAMES[int(np.argmax(cov))][0]
+AN_START = {(x, y): _digit_start(x, y) for x, y, d, o in GRID if d.startswith("an_")}
+AN_END = CUTS[0] - 8
 def tilewall(f):
     im = Image.new("RGB", (W, H), (12, 12, 12))
     for x, y, d, o in GRID:
-        fr = tile_frames(d); n = len(fr); k = (f + o) % (2 * n - 2)
+        fr = tile_frames(d); n = len(fr)
+        if d.startswith("an_"):
+            s0 = AN_START[(x, y)]; im.paste(fr[int(np.clip((f - s0) / (AN_END - s0), 0, 1) * (n - 1))], (x, y)); continue
+        k = (f + o) % (2 * n - 2)
         im.paste(fr[k if k < n else 2 * n - 2 - k], (x, y))          # ping-pong so loops never jump
     return im
 
