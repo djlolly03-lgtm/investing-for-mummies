@@ -26,7 +26,7 @@ const T={bead:1.70,burst:1.94,flood:2.05,shrink:2.19,land:2.44,hop:2.94,hopLand:
   l1:[3.50,3.80,3.92],l2:[4.00,4.36,4.44],l3:[4.50,4.84,4.92],out:5.42,
   list:5.93,jump:8.94,apex:9.20,land2:9.45,bounces:[9.45,9.70,9.95,10.20],ledge:10.20,swell:10.44,cards:10.70,
   plainLand:11.20,CT:[11.46,12.47,12.72,12.97,13.22,13.47,13.72,13.97,14.22,14.47],
-  ST:[14.97,15.94,16.98,17.98],toWall:18.98,WT:[19.48,19.97,20.48,20.99,21.49,21.74,21.98,22.24],half:22.74,shrinkCard:24.25,mosaic:24.50,
+  ST:[14.97,15.80,16.73,17.60,18.23],toWall:18.98,WT:[19.48,19.97,20.48,20.99,21.49,21.74,21.98,22.24],half:22.74,shrinkCard:24.25,mosaic:24.50,
   mline:25.00,next:[25.50,25.90,26.01],name:27.39,nameLand:28.01,role:28.52,url:28.78,end:29.30,logo:29.81,total:32.4};
 // ---------------------------------------------------------------- the counter
 let CTR=null;
@@ -88,7 +88,7 @@ function drops(t){const g=$('dropg1'),sp=$('splash');g.style.display='none';let 
 }
 // ---------------------------------------------------------------- content
 const ITEMS=['Mutual funds','SIPs','Stocks','Gold','Retirement','Tax','Insurance','Budgeting','Spotting scams',"Kids' money",'Corporate workshops','Wealth Conversations'];
-const QUOTES=[['The explanations\nwere immaculate','Bharati, May batch'],['Hiral is the\nabsolute best!','Shahin, May batch'],['Going to start\ninvesting tomorrow!','Natasha, Goa workshop'],['Investing is not a luxury,\nbut a necessity','Shivani, May batch']];
+const STAGES=['Scared','Curious','Learning','Investing','Confident'];
 const CAPS=['my book','jargon, decoded','jargon, decoded','jargon, decoded','11 classroom games','11 classroom games','11 classroom games','11 classroom games','11 classroom games','11 classroom games'];
 function cardHTML(k){
   if(k===0)return `<div class="card" style="left:0;top:-60px;width:900px;height:720px;box-shadow:0 30px 60px rgba(0,0,0,.35)"><img src="assets/book_crop.jpg" style="object-position:50% 50%"></div>`;
@@ -170,13 +170,11 @@ function seek(t){
     if(k<0){cw.style.opacity=0;cap.textContent=''}
     else{const f=(t-T.CT[k])*30;if(!CARDS[k])CARDS[k]=cardHTML(k);if(cw.dataset.k!=String(k)){cw.innerHTML=CARDS[k];cw.dataset.k=String(k)}
       cw.style.opacity=clamp(f/2);cw.style.transformOrigin='50% 50%';cw.style.transform=`scale(${0.92+0.08*eob(f/6,1.5)})`;cap.textContent=CAPS[k];cap.style.opacity=k&&CAPS[k]===CAPS[k-1]?1:clamp(f/4)}}
-  // ---- 8. in their words: four student quotes, one per hit, previous ones stack dim above
-  if(t>=T.ST[0]&&t<T.WT[0]){show('s7',true);const k=Math.min(3,stepAt(T.ST,t));const u=t-T.ST[k];
-    const prev=QUOTES.slice(Math.max(0,k-2),k).map(q=>q[0].replace(/\n/g,' ')+(q[0].endsWith('!')?'':'.'));$('dimlist').innerHTML=prev.map(x=>'<div style="margin-bottom:14px">'+x+'</div>').join('');
-    const a=$('active');a.style.top=px(660+prev.length*64+(prev.length?26:0));const [q,who]=QUOTES[k];setText(a,q.slice(0,Math.round(clamp(u/0.22)*q.length)));const an=anchor(a);
-    const wq=$('qwho');wq.textContent='— '+who;wq.style.top=px(a.offsetTop+a.offsetHeight+24);wq.style.opacity=clamp((u-0.22)/0.1);
-    if(t<T.toWall){a.style.opacity=1;$('dimlist').style.opacity=1;dot(cursorOrPeriod(an,u,0.24))}
-    else{const v=eio((t-T.toWall)/(T.WT[0]-T.toWall));dot({x:lerp(an.x,540,v),y:lerp(an.y,960,v)-120*Math.sin(Math.PI*v),r:lerp(an.r,100,v)});const o=1-clamp(v*3);a.style.opacity=o;$('dimlist').style.opacity=o;wq.style.opacity=o}}
+  // ---- 8. every woman goes from scared to confident
+  if(t>=T.ST[0]&&t<T.WT[0]){show('s7',true);const k=stepAt(T.ST,t);const u=t-T.ST[k];
+    $('dimlist').innerHTML=STAGES.slice(0,k).map(s=>s+'.').join('<br>');const a=$('active');a.style.top=px(660+k*58+12);const w=STAGES[k];setText(a,w.slice(0,Math.round(clamp(u/0.18)*w.length)));const an=anchor(a);
+    if(t<T.toWall){a.style.opacity=1;$('dimlist').style.opacity=1;dot(cursorOrPeriod(an,u,0.2))}
+    else{const v=eio((t-T.toWall)/(T.WT[0]-T.toWall));dot({x:lerp(an.x,540,v),y:lerp(an.y,960,v)-120*Math.sin(Math.PI*v),r:lerp(an.r,100,v)});a.style.opacity=1-clamp(v*3);$('dimlist').style.opacity=a.style.opacity}}
   // ---- 9. 200 women fill the frame, doubling on the hits
   if(t>=T.WT[0]&&t<T.mosaic){show('s8',true);const k=Math.max(0,stepAt(T.WT,t));const f=(t-T.WT[k])*30;const L=wall(k);
     const cc=$('ccard');const cs=lerp(200,170,k/7);cc.style.width=cc.style.height=px(cs);cc.style.borderRadius=px(lerp(100,34,clamp((t-T.WT[0])/0.15)));$('cnum').style.fontSize=px(cs*0.4);$('cnum').style.marginTop=px(cs*0.2);
@@ -184,6 +182,8 @@ function seek(t){
     for(let i=0;i<240;i++){const e=tileEls[i];if(t<T.half+0.5&&i<L.cells.length){const c=L.cells[i];e.style.display='block';e.style.left=px(c.x);e.style.top=px(c.y);e.style.width=px(c.w);e.style.height=px(c.h);
         e.style.borderRadius=px(Math.min(18,c.w*0.08));e.style.transformOrigin='50% 50%';e.style.transform=`scale(${f<5?0.78+0.22*eob(f/5,1.3):1})`;e.style.opacity=t>=T.half?1-eo((t-T.half)/0.5):1}else e.style.display='none'}
     cc.style.transform=`translate(-50%,-50%) scale(${1+0.07*Math.exp(-f/3)})`;cc.style.opacity=1;
+    {const S=[[22.97,'98%','would highly recommend'],[23.50,'4.7/5','rated by teens']];let k=-1;S.forEach((x,i)=>{if(t>=x[0])k=i});const st=$('stat');
+      if(k<0||t>=T.shrinkCard+0.1)st.style.opacity=0;else{const u=t-S[k][0];$('statn').textContent=S[k][1];$('statl').textContent=S[k][2];st.style.opacity=clamp(u/0.06)*(t>=T.shrinkCard?1-clamp((t-T.shrinkCard)/0.1):1);st.style.transform=`scale(${0.9+0.1*eob(u/0.2,1.6)})`}}
     if(t>=T.half){show('half',true);halftone((t-T.half)/(T.mosaic-T.half),clamp((t-T.half)/0.4))}else show('half',false);
     if(t>=T.shrinkCard){const u=eio((t-T.shrinkCard)/(T.mosaic-T.shrinkCard));cc.style.transform=`translate(-50%,-50%) scale(${lerp(1,0.01,u)})`;cc.style.opacity=1-clamp(u*2);dot({x:540,y:960,r:lerp(cs/2,16,u)})}}
   // ---- 10. mosaic: everything, then "You're next."
