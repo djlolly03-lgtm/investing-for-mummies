@@ -1,4 +1,13 @@
-# IFM intro reel (kinetic-type profile reel), v1 — 9 Dec 2026
+# IFM intro reel (kinetic-type profile reel) — 9 Dec 2026
+
+**v2 (current):** original reel audio (music/bed2.wav = the reference's own track, loudnorm -14), every scene timed in
+SECONDS to the reference's hits (T table in index.html), one dot sprite (SVG ellipse + anisotropic blur) that drips into
+the 0, bursts to flood the frame, shrinks onto the i of Hi with a squash, hops, leaps to the cursor, sits as the period of
+every line, jumps/falls/bounces at centre, drops into navy, becomes the face-wall counter, and ends as the flood under the
+IFM logo (held 1.3 s; no longer a seamless loop). Face wall fills the frame edge to edge (wall() in index.html).
+v1 page kept as index_v1.html (Suno track, beat grid, looped).
+
+## v1 notes
 
 Reference: reel_DgroJ0dMmy2.mp4 (Hamza Jilani portfolio reel): 31 s, music only, one travelling dot, beat-locked.
 Work folder: ~/Developer/ifm-intro-reel (assets/faces = student face crops, NOT in the repo).

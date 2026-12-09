@@ -4,41 +4,44 @@
 @font-face{font-family:Lora;src:url(assets/fonts/Lora.ttf);font-weight:400 700}
 @font-face{font-family:Lora;src:url(assets/fonts/Lora-Italic.ttf);font-weight:400 700;font-style:italic}
 @font-face{font-family:Nunito;src:url(assets/fonts/Nunito.ttf);font-weight:200 1000}
-:root{--teal:#2a9d8f;--navy:#1a3a5c;--muted:#5a7d8a;--cream:#f7faf9;--mint:#bde9e4;--mintlt:#e0f3f0;--ink:#13293f}
+:root{--teal:#2a9d8f;--navy:#1a3a5c;--muted:#5a7d8a;--cream:#f7faf9;--mint:#bde9e4}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
 .L{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
 .abs{position:absolute}
 .lora{font-family:Lora;font-weight:700;color:var(--navy);line-height:1}
 .nun{font-family:Nunito;font-weight:800;color:var(--muted);letter-spacing:5px;text-transform:uppercase}
-.dot{position:absolute;border-radius:50%;background:var(--teal)}
 .pre{white-space:pre}
+.mk{display:inline-block;width:0;height:1em;vertical-align:baseline}
 .card{position:absolute;overflow:hidden;border-radius:28px;background:#fff}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
-.tile{position:absolute;overflow:hidden;border-radius:12%;background:#223}
+.tile{position:absolute;overflow:hidden;background:#223}
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
-.cursor{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:var(--teal);vertical-align:baseline;margin-left:.06em}
 .mcard{position:absolute;overflow:hidden;border-radius:26px;background:#20486b}
 .mcard img{width:100%;height:100%;object-fit:cover;display:block}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="vb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="vbg" stdDeviation="0 0"/></filter>
+ <filter id="tb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="tbg" stdDeviation="0 0"/></filter>
+</defs></svg>
 <div id="stage">
  <div id="s1" class="L">
-  <div id="big200" class="abs lora" style="left:90px;top:520px;font-size:330px">200+</div>
-  <div id="liq" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <div id="big200" class="abs lora" style="left:90px;top:520px;font-size:330px;transform-origin:50% 50%">200+</div>
+  <canvas id="liq" class="abs" style="left:0;top:0" width="1080" height="1920"></canvas>
   <div id="womenlbl" class="abs nun" style="left:96px;top:880px;font-size:28px">women taught</div>
  </div>
+ <div id="flood" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:var(--teal);display:none"></div>
  <div id="s2" class="L">
-  <div id="hi" class="abs lora" style="left:90px;top:620px;font-size:420px;transform-origin:0 0;position:absolute">H&#305;<span id="hidot" class="dot" style="width:.176em;height:.176em;left:calc(80% - .088em);top:calc(23.5% - .088em)"></span></div>
+  <div id="hi" class="abs lora" style="left:90px;top:620px;font-size:420px;transform-origin:0 0">H&#305;</div>
  </div>
  <div id="s3" class="L">
   <div id="typed" class="abs lora pre" style="left:90px;top:660px;font-size:84px;line-height:1.12"></div>
  </div>
  <div id="s4" class="L">
   <div class="abs nun" style="left:92px;top:760px;font-size:26px">what I teach</div>
-  <div id="item" class="abs lora" style="left:90px;top:806px;font-size:70px"></div>
+  <div id="item" class="abs lora pre" style="left:90px;top:806px;font-size:70px"></div>
   <div id="counter" class="abs nun" style="right:90px;top:1520px;font-size:22px;letter-spacing:3px;text-align:right"></div>
  </div>
- <div id="s5" class="L"><div id="drop" class="dot"></div></div>
  <div id="s6" class="L" style="background:var(--navy)">
   <div class="abs nun" style="left:92px;top:520px;font-size:26px;color:var(--mint)">I turn jargon into</div>
   <div id="plain" class="abs lora pre" style="left:90px;top:566px;font-size:92px;color:var(--cream)"></div>
@@ -51,12 +54,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--c
  </div>
  <div id="s8" class="L" style="background:var(--navy)">
   <div id="tiles" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
-  <div id="ccard" class="abs" style="left:540px;top:960px;width:200px;height:200px;border-radius:30px;background:var(--teal);transform:translate(-50%,-50%);text-align:center">
+  <canvas id="half" width="1080" height="1920" style="position:absolute;left:0;top:0;display:none"></canvas>
+  <div id="ccard" class="abs" style="left:540px;top:960px;width:200px;height:200px;border-radius:30px;background:var(--teal);transform:translate(-50%,-50%);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)">
    <div id="cnum" class="lora" style="color:var(--cream);font-size:84px;margin-top:38px">2</div>
-   <div class="nun" style="color:var(--navy);font-size:20px;letter-spacing:4px;margin-top:6px">women</div>
+   <div id="cwl" class="nun" style="color:var(--navy);font-size:20px;letter-spacing:4px;margin-top:6px">women</div>
   </div>
  </div>
- <div id="s9" class="L" style="background:var(--navy)"><canvas id="half" width="1080" height="1920" style="position:absolute;left:0;top:0"></canvas></div>
  <div id="s10" class="L" style="background:var(--navy)">
   <div id="mosaic" class="abs" style="left:540px;top:960px;width:0;height:0"></div>
   <div class="abs" style="left:0;top:1180px;width:1080px;height:740px;background:linear-gradient(180deg,rgba(26,58,92,0) 0%,rgba(26,58,92,.92) 38%,#1a3a5c 100%)"></div>
@@ -69,64 +72,67 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--c
   <div id="prole" class="abs nun" style="left:92px;top:1580px;font-size:24px;color:var(--mint)">founder · investing for mummies</div>
   <div id="purl" class="abs" style="left:90px;top:1630px;font-family:Nunito;font-weight:600;font-size:38px;color:var(--cream)">investingformummies.com</div>
  </div>
- <div id="wipe" class="abs" style="left:0;top:0;width:0;height:1920px;background:var(--teal);display:none"></div>
- <div id="navyball" class="dot" style="display:none;background:var(--navy)"></div>
- <svg id="wave" class="abs" style="left:0;top:0;display:none" width="1080" height="1920"><path id="wavep" fill="#2a9d8f"/><path id="wavep2" fill="#f7faf9"/></svg>
- <div id="frame0" class="L" style="background:var(--cream)"></div>
+ <div id="s12" class="L" style="background:var(--cream)">
+  <img id="logo" src="assets/logo-alpha.png" class="abs" style="left:100px;top:760px;width:880px;transform-origin:50% 50%">
+  <div id="lurl" class="abs nun" style="left:0;top:1180px;width:1080px;text-align:center;font-size:26px;color:var(--teal);letter-spacing:6px">investingformummies.com</div>
+ </div>
+ <div id="creamball" class="abs" style="display:none;border-radius:50%;background:var(--cream)"></div>
+ <svg id="dotsvg" style="position:absolute;left:0;top:0;overflow:visible;z-index:50;pointer-events:none" width="1080" height="1920">
+  <defs><filter id="mb" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></defs>
+  <ellipse id="dotel" cx="0" cy="0" rx="0" ry="0" fill="#2a9d8f" filter="url(#mb)"/>
+ </svg>
 </div>
 <script src="assets.js"></script>
 <script>
-const W=1080,H=1920,BPM=122,B=60/BPM;
+const W=1080,H=1920;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eo=x=>1-Math.pow(1-clamp(x),3), ei=x=>Math.pow(clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const lerp=(a,b,u)=>a+(b-a)*u;
 const $=id=>document.getElementById(id);
 const show=(id,on)=>{$(id).style.display=on?'block':'none'};
 const px=v=>v+'px';
-// ---------- scene 1: the hole of the first 0, measured by pixel scan
-let ZERO=null;
-function measureZero(){
-  const c=document.createElement('canvas');c.width=1080;c.height=700;const g=c.getContext('2d');
-  g.fillStyle='#fff';g.fillRect(0,0,1080,700);g.fillStyle='#000';g.font='700 330px Lora';g.textBaseline='top';
-  g.fillText('200+',0,0);
-  const w2=g.measureText('2').width,w0=g.measureText('0').width;
-  const x0=Math.round(w2),x1=Math.round(w2+w0);const d=g.getImageData(0,0,1080,700).data;
-  const ink=(x,y)=>d[(y*1080+x)*4]<128;
-  // find vertical ink extent of the 0
-  let top=-1,bot=-1;for(let y=0;y<700;y++){let any=false;for(let x=x0;x<x1;x++)if(ink(x,y)){any=true;break}if(any){if(top<0)top=y;bot=y}}
-  const cy=(top+bot)/2, cx=(x0+x1)/2;
-  // hole: scan from centre outwards along x and y until ink
-  let l=cx;while(l>x0&&!ink(Math.round(l),Math.round(cy)))l--;let r=cx;while(r<x1&&!ink(Math.round(r),Math.round(cy)))r++;
-  let u=cy;while(u>top&&!ink(Math.round(cx),Math.round(u)))u--;let dn=cy;while(dn<bot&&!ink(Math.round(cx),Math.round(dn)))dn++;
-  ZERO={cx:90+cx,cy:520+(u+dn)/2,rx:(r-l)/2,ry:(dn-u)/2};
+// ---------------------------------------------------------------- the dot: one sprite, one state per frame
+let DOT={on:false,x:0,y:0,r:20,sx:1,sy:1,bx:0,by:0,c:'#2a9d8f'};
+function dot(o){DOT=Object.assign({on:true,sx:1,sy:1,bx:0,by:0,c:'#2a9d8f'},o)}
+function drawDot(){const e=$('dotel');if(!DOT.on){e.setAttribute('rx',0);e.setAttribute('ry',0);return}
+  e.setAttribute('cx',DOT.x);e.setAttribute('cy',DOT.y);e.setAttribute('rx',Math.max(0,DOT.r*DOT.sx));e.setAttribute('ry',Math.max(0,DOT.r*DOT.sy));e.setAttribute('fill',DOT.c);
+  $('mbg').setAttribute('stdDeviation',`${DOT.bx.toFixed(1)} ${DOT.by.toFixed(1)}`)}
+// squash on landing: u = seconds since impact
+function squash(u,amt=0.45,dur=0.16){if(u<0||u>dur)return{sx:1,sy:1};const k=Math.sin(Math.PI*u/dur)*amt;return{sx:1+k*1.1,sy:1-k}}
+// stretch along vertical motion from velocity (px/s)
+function stretch(v,k=1/2600){const s=1+Math.min(0.7,Math.abs(v)*k);return{sx:1/Math.sqrt(s),sy:s}}
+// where the "period" after the text in el sits: centre x,y and radius for that font size
+function anchor(el){const m=el.querySelector('.mk');if(!m)return null;const r=m.getBoundingClientRect();const fs=parseFloat(getComputedStyle(el).fontSize);
+  return{x:r.left+fs*0.19,y:r.bottom-fs*0.13,r:fs*0.095}}
+function setText(el,txt){el.textContent=txt;const m=document.createElement('span');m.className='mk';el.appendChild(m)}
+// ---------------------------------------------------------------- scene 1: the 0's counter as an exact mask
+let HOLE=null;
+function measureHole(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,1080,1920);g.fillStyle='#000';g.font='700 330px Lora';g.textBaseline='top';g.fillText('200+',90,520);
+  const w2=g.measureText('2').width,w0=g.measureText('0').width;const x0=Math.round(90+w2),x1=Math.round(90+w2+w0);
+  const d=g.getImageData(0,0,1080,1920).data;const ink=(x,y)=>d[(y*1080+x)*4]<128;
+  let top=-1,bot=-1;for(let y=520;y<900;y++){let any=false;for(let x=x0;x<x1;x++)if(ink(x,y)){any=true;break}if(any){if(top<0)top=y;bot=y}}
+  const cx=Math.round((x0+x1)/2),cy=Math.round((top+bot)/2);
+  const mask=new Uint8Array(1080*1920);const st=[[cx,cy]];mask[cy*1080+cx]=1;let minx=cx,maxx=cx,miny=cy,maxy=cy;
+  while(st.length){const [x,y]=st.pop();minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y);
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<x0-2||nx>x1+2||ny<top-2||ny>bot+2)continue;const i=ny*1080+nx;if(mask[i]||ink(nx,ny))continue;mask[i]=1;st.push([nx,ny])}}
+  HOLE={mask,x0:minx,x1:maxx,y0:miny,y1:maxy,cx:(minx+maxx)/2,cy:(miny+maxy)/2,ry:(maxy-miny)/2,rx:(maxx-minx)/2};
 }
-function liquid(level,t){
-  const z=ZERO,e=$('liq');
-  if(level<=0){e.innerHTML='';return}
-  const top=z.cy+z.ry-level*2*z.ry;
-  let p=`M${z.cx-z.rx-10},${z.cy+z.ry+10} L${z.cx-z.rx-10},${top}`;
-  for(let x=z.cx-z.rx-10;x<=z.cx+z.rx+10;x+=6)p+=` L${x},${top+Math.sin(x/28+t*9)*5}`;
-  p+=` L${z.cx+z.rx+10},${z.cy+z.ry+10} Z`;
-  e.innerHTML=`<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><clipPath id="hole"><ellipse cx="${z.cx}" cy="${z.cy}" rx="${z.rx+1}" ry="${z.ry+1}"/></clipPath><path d="${p}" fill="#2a9d8f" clip-path="url(#hole)"/></svg>`;
-}
-// ---------- text helpers
-function typeInto(el,full,p,cursor=true){ // p 0..1 → chars shown
-  const n=Math.round(clamp(p)*full.length);el.textContent=full.slice(0,n);
-  if(cursor){const c=document.createElement('span');c.className='cursor';el.appendChild(c)}
-}
-function wordDot(el,text,p){ // text ending in "." → the period becomes a teal dot, letters type in
-  const body=text.replace(/\.$/,'');const n=Math.round(clamp(p)*body.length);el.textContent=body.slice(0,n);
-  if(n>=body.length){const c=document.createElement('span');c.className='cursor';c.style.width='.2em';c.style.height='.2em';c.style.marginLeft='.04em';el.appendChild(c)}
-}
-// ---------- scene 4 list
+function liquid(level,t){const c=$('liq'),g=c.getContext('2d');g.clearRect(0,0,1080,1920);if(level<=0)return;const h=HOLE;
+  const surf=h.y1-level*(h.y1-h.y0);const w=h.x1-h.x0+1;const img=g.createImageData(w,h.y1-h.y0+1);const D=img.data;
+  for(let y=h.y0;y<=h.y1;y++)for(let x=h.x0;x<=h.x1;x++){if(!h.mask[y*1080+x])continue;const s=surf+Math.sin(x/16+t*11)*4+Math.sin(x/7-t*17)*2;
+    if(y<s)continue;const i=((y-h.y0)*w+(x-h.x0))*4;D[i]=42;D[i+1]=157;D[i+2]=143;D[i+3]=255}
+  g.putImageData(img,h.x0,h.y0)}
+// ---------------------------------------------------------------- content
 const ITEMS=['Mutual funds','SIPs','Stocks','Gold','Retirement','Tax','Insurance','Budgeting','Scam spotting',"Kids' money",'Corporate workshops','Wealth Conversation series'];
-// ---------- scene 6 cards
+const STAGES=['Scared','Curious','Learning','Investing','Confident'];
 function cardHTML(k){
   if(k===0)return `<div class="card" style="left:150px;top:0;width:600px;height:600px;border-radius:14px 34px 34px 14px;background:#20486b;box-shadow:inset 26px 0 40px -30px #000">
    <div style="position:absolute;left:52px;top:84px;width:496px;font-family:Lora;font-style:italic;font-weight:700;font-size:74px;line-height:1.05;color:#f7faf9">Investing for Mummies</div>
    <div style="position:absolute;left:52px;top:348px;width:120px;height:4px;background:#2a9d8f"></div>
    <div style="position:absolute;left:52px;top:380px;font-family:Nunito;font-weight:800;font-size:24px;letter-spacing:5px;color:#bde9e4">THE BOOK</div>
-   <div style="position:absolute;left:52px;top:430px;font-family:Nunito;font-weight:600;font-size:30px;color:#f7faf9">Hiral Goel</div>
-   <img src="assets/screens/logo-round.png" style="position:absolute;right:44px;bottom:40px;width:96px;height:96px;object-fit:contain"></div>`;
+   <div style="position:absolute;left:52px;top:430px;font-family:Nunito;font-weight:600;font-size:30px;color:#f7faf9">Hiral Goel</div></div>`;
   const SP=[['SIP','a fixed amount, every month,<br>on autopilot.'],['NAV','the price of one unit<br>of a fund.'],['Compounding','your returns start<br>earning returns.']];
   if(k<=3){const [w,d]=SP[k-1];return `<div class="card" style="left:0;top:40px;width:900px;height:520px;background:#fbfdfc">
    <div style="position:absolute;left:0;top:0;width:12px;height:520px;background:#2a9d8f"></div>
@@ -136,103 +142,123 @@ function cardHTML(k){
    <div style="position:absolute;left:64px;top:400px;width:560px;height:10px;border-radius:5px;background:#e0f3f0"></div>
    <div style="position:absolute;left:64px;top:426px;width:420px;height:10px;border-radius:5px;background:#e0f3f0"></div>
    <div style="position:absolute;left:64px;top:452px;width:500px;height:10px;border-radius:5px;background:#e0f3f0"></div></div>`}
-  const s=ASSETS.screens[k-4];return `<div class="card" style="left:0;top:40px;width:900px;height:520px;background:#0f2238"><img src="assets/screens/${s}"></div>`;
+  return `<div class="card" style="left:0;top:40px;width:900px;height:520px;background:#0f2238"><img src="assets/screens/${ASSETS.screens[k-4]}"></div>`;
 }
-let CARDS=[];
-// ---------- scene 7
-const STAGES=['Scared.','Curious.','Learning.','Investing.','Confident.'];
-// ---------- scene 8 tiles
-const NS=[2,4,8,16,32,64,128,200],SZ=[300,236,186,140,106,80,60,48];
-let tileEls=[];
-function buildTiles(){const t=$('tiles');for(let i=0;i<200;i++){const d=document.createElement('div');d.className='tile';d.style.display='none';const im=document.createElement('img');im.src='assets/faces/'+ASSETS.faces[i%ASSETS.faces.length];d.appendChild(im);t.appendChild(d);tileEls.push(d)}}
-function layout(k){
-  const s=SZ[k],g=Math.round(s*0.09),N=NS[k],cols=Math.floor((W-40)/(s+g)),rows=Math.floor((H-120)/(s+g));
-  const card=Math.max(150,s*0.95),cardHalf=card/2+g;const cells=[];
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=W/2+(c-(cols-1)/2)*(s+g),y=H/2+(r-(rows-1)/2)*(s+g);
-    if(Math.abs(x-W/2)<cardHalf+s/2&&Math.abs(y-H/2)<cardHalf+s/2)continue;cells.push({x,y,d:Math.hypot(x-W/2,(y-H/2)*0.9)})}
-  cells.sort((a,b)=>a.d-b.d);return {cells:cells.slice(0,N),s,card};
-}
-// ---------- scene 9 halftone
-function halftone(p,fade){const c=$('half'),g=c.getContext('2d');g.fillStyle='#1a3a5c';g.fillRect(0,0,W,H);
+const CARDS=[];let LAST_AM={x:540,y:1680,r:9};
+// ---------------------------------------------------------------- face wall: fills the frame
+const NS=[2,4,8,16,32,64,128,200];let tileEls=[];
+function buildTiles(){const t=$('tiles');for(let i=0;i<240;i++){const d=document.createElement('div');d.className='tile';d.style.display='none';const im=document.createElement('img');im.src='assets/faces/'+ASSETS.faces[i%ASSETS.faces.length];d.appendChild(im);t.appendChild(d);tileEls.push(d)}}
+function wall(k){const N=NS[k];let cols=Math.max(1,Math.round(Math.sqrt(N*W/H)));let rows=Math.ceil(N/cols);const gap=k<3?10:6;
+  const tw=(W-gap*(cols+1))/cols,th=(H-gap*(rows+1))/rows;const cells=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push({x:gap+c*(tw+gap),y:gap+r*(th+gap),w:tw,h:th});return{cells,tw,th}}
+function halftone(p,fade){const c=$('half'),g=c.getContext('2d');g.clearRect(0,0,W,H);
   const cell=24,R=p*1500;for(let y=cell/2;y<H;y+=cell)for(let x=cell/2;x<W;x+=cell){const d=Math.hypot(x-W/2,(y-H/2));
     const ring=Math.exp(-Math.pow((d-R)/230,2)),base=0.06+0.08*Math.max(0,1-d/1200);const i=clamp(base+ring*0.9)*fade;
-    const sz=4+16*i;g.fillStyle=`rgba(189,233,228,${0.25+0.75*i})`;g.fillRect(x-sz/2,y-sz/2,sz,sz)}}
-// ---------- scene 10 mosaic
+    const sz=4+16*i;g.fillStyle=`rgba(189,233,228,${(0.25+0.75*i)*fade})`;g.fillRect(x-sz/2,y-sz/2,sz,sz)}}
 function buildMosaic(){const m=$('mosaic');const cw=330,ch=440,gap=24,cols=5,rows=7;let i=0;
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const [kind,f]=ASSETS.mix[i%ASSETS.mix.length];i++;const d=document.createElement('div');d.className='mcard';
     d.style.left=px((c-(cols-1)/2)*(cw+gap)-cw/2);d.style.top=px((r-(rows-1)/2)*(ch+gap)-ch/2);d.style.width=px(cw);d.style.height=px(ch);
-    const im=document.createElement('img');im.src=`assets/${kind}/${f}`;if(kind==='screens'){im.style.objectFit='cover'}d.appendChild(im);m.appendChild(d)}}
-// ---------- wave
-function wavePath(level,t,amp){let p=`M0,${H} L0,${H*(1-level)}`;for(let x=0;x<=W;x+=12)p+=` L${x},${H*(1-level)+Math.sin(x/110+t*7)*amp+Math.sin(x/47-t*5)*amp*0.4}`;return p+` L${W},${H} Z`}
-// ---------- master
+    const im=document.createElement('img');im.src=`assets/${kind}/${f}`;d.appendChild(im);m.appendChild(d)}}
+// ---------------------------------------------------------------- timeline (seconds, locked to the reference's hits)
+const T={drips:[0.45,0.85,1.25,1.6],levels:[0.16,0.34,0.5,0.64],burst:1.85,flood:2.0,shrink:2.2,land:2.42,hop:2.8,toType:3.1,
+  list:5.95,jump:8.95,fall:9.12,land2:9.5,navy:10.3,cards:10.45,stages:15.0,wall:19.75,half:22.0,mosaic:24.0,name:28.0,end:30.1,total:32.4};
 function seek(t){
-  const b=t/B;const F=t*30;
-  ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','frame0'].forEach(id=>show(id,false));
-  show('wipe',false);show('navyball',false);$('wave').style.display='none';
-  // S1 0-4 beats: 200+ with the liquid filling the 0 on hits
-  if(b<4.6){show('s1',true);const steps=[[1,.28],[2,.52],[3,.76],[4,1]];let lv=0;for(const [bb,v] of steps){if(b>=bb){const prev=steps[steps.indexOf([bb,v])]?0:0;lv=v}}
-    // ease each step over 5 frames from the previous level
-    let prevv=0,cur=0;for(const [bb,v] of steps){if(b>=bb){cur=prevv+(v-prevv)*eo((b-bb)/(5/30/B));}prevv=b>=bb?v:prevv}
-    liquid(b<1?0:cur,t);}
-  // S2 wipe 4-5: teal sweeps across, Hi behind it
-  if(b>=4&&b<5.7){show('wipe',true);const p=(b-4);const w=p<.5?eo(p/.5)*W:W,x=p<.5?0:eo((p-.5)/.5)*W;$('wipe').style.left=px(x);$('wipe').style.width=px(w);
-    if(p>=.5){show('s1',false);show('s2',true);const hi=$('hi');hi.style.transform='scale(1)';
-      }
-    if(b>=5)show('wipe',false);if(p>=1){const k=eio((p-1)/0.7);const sc=1-(1-84/420)*k;$('hi').style.transform=`translate(0,${40*k}px) scale(${sc})`;}}
-  // S3 5.7-12 typewriter
-  if(b>=5.7&&b<12){show('s3',true);const ty=$('typed');const q=b-5.7;
-    const seq=[["Hi, I'm\nHiral Goel.",0,1.6,3.0],["I teach the basics\nof investing.",3.0,4.2,4.9],["And make the\njargon simple.",4.9,6.0,6.3]];
-    ty.textContent='';for(const [txt,a,bt,c] of seq){if(q>=a&&q<c){typeInto(ty,txt,(q-a)/(bt-a));}}}
-  // S4 12-18 list, half a beat each
-  if(b>=12&&b<18){show('s4',true);const k=Math.min(11,Math.floor((b-12)*2));const f=((b-12)*2-k)*B*30;const it=$('item');it.textContent=ITEMS[k];
-    const c=document.createElement('span');c.className='cursor';c.style.width='.22em';c.style.height='.22em';it.appendChild(c);
-    it.style.opacity=clamp(f/3);it.style.transform=`translateY(${(1-eo(f/3))*18}px)`;
-    $('counter').innerHTML=`${ITEMS[k]} &nbsp;<b style="color:#1a3a5c">${String(k+1).padStart(2,'0')}</b> / 12`}
-  // S5 18-20: dot drops, bounces, becomes the navy fill
-  if(b>=18&&b<20){show('s5',true);const q=(b-18);const d=$('drop');const r=24;let y;const x=90+10;
-    const bounce=(u)=>{ // u seconds since release
-      const g=9000;let t0=0,v=0,yy=0,floor=1420-820;let tt=u;let h=floor,vel=0;y=0;
-      // simulate
-      let py=0,pv=0,dt=1/300;for(let s=0;s<tt;s+=dt){pv+=g*dt;py+=pv*dt;if(py>floor){py=floor;pv=-pv*0.45;if(Math.abs(pv)<60)pv=0}}return py};
-    y=820+bounce(q*B);d.style.width=d.style.height=px(r*2);d.style.left=px(x);d.style.top=px(y);
-    if(q>1.25){show('navyball',true);const p=ei((q-1.25)/0.75);const R=r+p*2400;const nb=$('navyball');nb.style.width=nb.style.height=px(R*2);nb.style.left=px(x+r-R);nb.style.top=px(y+r-R);}}
-  // S6 20-30 cards
-  if(b>=20&&b<30){show('s6',true);const q=b-20;typeInto($('plain'),'plain language.',q/0.9,q<1.1);
-    const k=Math.min(9,Math.floor(q));const f=(q-k)*B*30;const cw=$('cardwrap');if(!CARDS[k]){CARDS[k]=cardHTML(k)}
-    if(cw.dataset.k!=String(k)){cw.innerHTML=CARDS[k];cw.dataset.k=String(k)}
-    const sc=0.94+0.06*eo(f/4);cw.style.transform=`scale(${sc})`;cw.style.opacity=clamp(f/3);cw.style.transformOrigin='50% 50%'}
-  // S7 30-40 stages
-  if(b>=30&&b<40){show('s7',true);const q=b-30;const k=Math.min(4,Math.floor(q/2));const f=(q-k*2)*B*30;
-    $('dimlist').innerHTML=STAGES.slice(0,k).map(s=>s).join('<br>');const a=$('active');a.style.top=px(660+k*58+12);wordDot(a,STAGES[k],f/10);
-    if(q>9.4){a.style.opacity=1-eo((q-9.4)/0.6)}else a.style.opacity=1}
-  // S8 40-48 doubling
-  if(b>=40&&b<48.6){show('s8',true);const q=b-40;const k=Math.min(7,Math.floor(q));const f=(q-k)*B*30;const L=layout(k);
-    for(let i=0;i<200;i++){const e=tileEls[i];if(i<L.cells.length){const c=L.cells[i];e.style.display='block';e.style.width=e.style.height=px(L.s);e.style.left=px(c.x-L.s/2);e.style.top=px(c.y-L.s/2);
-      const isNew=i>=(k?NS[k-1]:0);const s=isNew?eo(f/5):1;e.style.transform=`scale(${s})`;e.style.opacity=b>=48?1-eo((b-48)/0.6):1}else e.style.display='none'}
-    const cc=$('ccard');cc.style.width=cc.style.height=px(L.card);$('cnum').textContent=k===7?'200+':String(NS[k]);$('cnum').style.fontSize=px(L.card*0.4);$('cnum').style.marginTop=px(L.card*0.19);
-    cc.style.transform=`translate(-50%,-50%) scale(${1+0.08*Math.exp(-f/3)})`;}
-  // S9 48-52 halftone
-  if(b>=48&&b<52.5){show('s9',true);const q=b-48;halftone(q/4,clamp(q/0.5));
-    const cc=$('ccard');show('s8',true);$('tiles').style.display=b<48.6?'block':'none';cc.style.transform='translate(-50%,-50%)';$('s8').style.background='transparent';$('s8').style.zIndex=2;
-    if(b>=52)cc.style.opacity=1-eo((b-52)/0.5);else cc.style.opacity=1;$('s9').style.zIndex=1}
-  else{$('s8').style.background='var(--navy)';$('s8').style.zIndex='';$('ccard').style.opacity=1}
-  // S10 52-58 mosaic
-  if(b>=52&&b<58){show('s10',true);const q=b-52;const m=$('mosaic');const y=-q*55,sc=1.06-0.06*(q/6);m.style.transform=`translate(0,${y}px) rotate(-13deg) scale(${sc})`;
-    $('s10').style.opacity=clamp(q/0.6);$('mline').textContent=q>1.6?'200+ women · 11 games · corporate workshops · the book':'';$('mline').style.opacity=clamp((q-1.6)/0.4);
-    const mb=$('mbig');if(q>2){wordDot(mb,'The next one is you.',(q-2)/1.2)}else mb.textContent=''}
-  // S11 58-62 sign-off
-  if(b>=58&&b<62.3){show('s11',true);const q=b-58;const pc=$('pcard');pc.style.transform=`translateY(${(1-eo(q/0.6))*120}px)`;pc.style.opacity=clamp(q/0.4);
-    wordDot($('pname'),'Hiral Goel.',(q-0.4)/0.9);$('prole').style.opacity=clamp((q-1.2)/0.3);$('purl').style.opacity=clamp((q-1.5)/0.3)}
-  // S12 62-63.5 wave to the first frame
-  if(b>=62){$('wave').style.display='block';const q=b-62;const l1=eo(q/1.0),l2=q>0.55?eo((q-0.55)/0.95):0;
-    $('wavep').setAttribute('d',wavePath(clamp(l1*1.08),t,34));$('wavep2').setAttribute('d',wavePath(clamp(l2*1.08),t,30));
-    if(q>0.55){show('s1',true);liquid(0,t);$('s1').style.zIndex=4;$('s1').style.clipPath=`path('${wavePath(clamp(l2*1.08),t,30)}')`;$('wave').style.zIndex=3}}
-  else{$('s1').style.zIndex='';$('s1').style.clipPath=''}
-  if(b>=63.2){show('s1',true);liquid(0,t);$('s1').style.clipPath='';$('wave').style.display='none'}
-  window.SEEKED=t;
+  ['s1','s2','s3','s4','s6','s7','s8','s10','s11','s12'].forEach(id=>show(id,false));show('flood',false);show('creamball',false);
+  DOT={on:false};$('vbg').setAttribute('stdDeviation','0 0');$('tbg').setAttribute('stdDeviation','0 0');
+  const h=HOLE;
+  // ---- S1 200+ and the drips
+  if(t<T.flood){show('s1',true);let lv=0;for(let i=0;i<4;i++){const td=T.drips[i]+0.16;if(t>=td)lv=lerp(i?T.levels[i-1]:0,T.levels[i],eo((t-td)/0.12))}
+    if(t>=T.burst)lv=lerp(T.levels[3],1,eo((t-T.burst)/0.08));liquid(lv,t);
+    const b2=$('big200');if(t>=T.burst){const u=clamp((t-T.burst)/0.12);b2.style.opacity=1-u;b2.style.transform=`scale(${1+u*0.12})`;$('womenlbl').style.opacity=1-u}else{b2.style.opacity=1;b2.style.transform='';$('womenlbl').style.opacity=1}
+    for(let i=0;i<4;i++){const td=T.drips[i];if(t>=td&&t<td+0.16){const u=(t-td)/0.16;const y0=h.y0-190,y1=h.y1-T.levels[i]*(h.y1-h.y0)-6;const y=lerp(y0,y1,ei(u));
+      dot({x:h.cx+(i%2?8:-6),y,r:13,sx:0.75,sy:1.8,by:6+u*8})}}
+    if(t>=T.burst){const u=clamp((t-T.burst)/(T.flood-T.burst));dot({x:h.cx,y:h.cy,r:lerp(h.ry,2700,ei(u)),by:u<0.6?12*u:0})}}
+  // ---- flood, then the dot shrinks down onto the i of Hi
+  if(t>=T.flood&&t<T.land){if(t>=T.shrink){show('s2',true);const u=eio((t-T.shrink)/(T.land-T.shrink));
+      const hi=$('hi');hi.style.transform='';const r=hi.getBoundingClientRect();const tx=r.left+r.width*0.80,ty=r.top+r.height*0.235;
+      dot({x:lerp(540,tx,u),y:lerp(760,ty,u),r:lerp(2700,37,u)});
+      const vb=Math.max(0,24*(1-clamp((t-T.shrink-0.05)/0.17)));$('vbg').setAttribute('stdDeviation',`0 ${vb}`);hi.style.filter='url(#vb)';hi.style.opacity=clamp((t-T.shrink)/0.08)}
+    else dot({x:540,y:760,r:2700})}
+  // ---- Hi: landing squash, hop, then shrink into the typed line
+  if(t>=T.land&&t<T.toType+0.35){show('s2',true);const hi=$('hi');hi.style.opacity=1;hi.style.filter='';hi.style.transform='';const r=hi.getBoundingClientRect();
+    const tx=r.left+r.width*0.80,ty=r.top+r.height*0.235;let o={x:tx,y:ty,r:37};
+    if(t<T.hop){Object.assign(o,squash(t-T.land,0.45,0.18))}
+    else if(t<T.toType){const u=(t-T.hop)/(T.toType-T.hop);const yy=-120*Math.sin(Math.PI*clamp(u/0.85));const v=-120*Math.PI/0.85/(T.toType-T.hop)*Math.cos(Math.PI*clamp(u/0.85));
+      o.y=ty+yy;if(u<0.85){Object.assign(o,stretch(v));o.by=Math.abs(v)/400}else Object.assign(o,squash((u-0.85)*(T.toType-T.hop),0.4,0.15))}
+    if(t>=T.toType){const u=eio((t-T.toType)/0.35);const k=1-(1-84/420)*u;hi.style.transform=`translate(0,${40*u}px) scale(${k})`;
+      o={x:r.left+(tx-r.left)*k,y:r.top+40*u+(ty-r.top)*k,r:37*k}}
+    dot(o)}
+  // ---- typing
+  if(t>=T.toType+0.35&&t<T.list){show('s3',true);const ty=$('typed');const q=t-(T.toType+0.35);
+    const seq=[["Hi, I'm\nHiral Goel",0,0.75,1.1],["I teach the basics\nof investing, and\nmake the jargon simple",1.1,2.1,2.5]];let a=null;
+    for(const [txt,t0,t1,t2] of seq){if(q>=t0&&q<t2){const n=Math.round(clamp((q-t0)/(t1-t0))*txt.length);setText(ty,txt.slice(0,n));a=anchor(ty);
+      const done=q>=t1;dot({x:a.x,y:done?a.y:a.y-a.r*2.2,r:done?a.r:a.r*0.8,...(done?squash(q-t1,0.35,0.14):{})})}}
+    if(!a)setText(ty,'')}
+  // ---- what I teach list
+  if(t>=T.list&&t<T.fall){show('s4',true);const k=Math.min(11,Math.floor((t-T.list)/0.25));const u=(t-T.list-k*0.25);const it=$('item');setText(it,ITEMS[k]);
+    it.style.opacity=clamp(u/0.08);it.style.transform=`translateY(${(1-eo(u/0.1))*16}px)`;
+    $('counter').innerHTML=`${ITEMS[k]} &nbsp;<b style="color:#1a3a5c">${String(k+1).padStart(2,'0')}</b> / 12`;const a=anchor(it);
+    if(t<T.jump){const hopY=-26*Math.sin(Math.PI*clamp(u/0.12));dot({x:a.x,y:a.y+hopY,r:a.r+2,...(u>0.12?squash(u-0.12,0.35,0.1):stretch(hopY*40))})}
+    else{const q=t-T.jump;const D=T.fall-T.jump;const up=-300*eo(q/D);const v=-300/D*3*Math.pow(1-clamp(q/D),2);
+      dot({x:lerp(a.x,540,eio(q/0.45)),y:a.y+up,r:14,...stretch(v),by:Math.min(14,Math.abs(v)/300)});
+      const bl=18*clamp(q/0.2);$('tbg').setAttribute('stdDeviation',`0 ${bl}`);$('s4').style.filter='url(#tb)';$('s4').style.opacity=1-clamp((q-0.05)/0.2);$('s4').style.transform=`translateY(${-40*clamp(q/0.25)}px)`}}
+  else{$('s4').style.filter='';$('s4').style.opacity=1;$('s4').style.transform=''}
+  // ---- the fall, the bounces, the drop into navy
+  if(t>=T.fall&&t<T.cards){const floor=1000;let y=floor,o={x:540,r:14};
+    const bounces=[[T.land2,0.22,-190],[T.land2+0.22,0.14,-70],[T.land2+0.36,0.1,-20]];
+    if(t<T.land2){const D=T.land2-T.fall;const u=clamp((t-T.fall)/D);y=lerp(560,floor,ei(u));const v=(floor-560)*3*u*u/D;Object.assign(o,stretch(v));o.by=Math.min(16,v/350)}
+    else{let done=false;for(const [a0,dur,amp] of bounces){if(t<a0+dur){const u=(t-a0)/dur;y=floor+amp*Math.sin(Math.PI*u);const v=amp*Math.PI/dur*Math.cos(Math.PI*u);
+        if(u<0.25)Object.assign(o,squash(t-a0,0.5*(-amp/190),0.12));else Object.assign(o,stretch(v));done=true;break}}
+      if(!done){y=floor;Object.assign(o,squash(t-(T.land2+0.46),0.15,0.12))}}
+    if(t>=10.0){const D=T.navy-10.0;const u=clamp((t-10.0)/D);y=lerp(floor,1560,ei(u));const v=(1560-floor)*3*u*u/D;Object.assign(o,stretch(v,1/1800));o.by=Math.min(22,v/250)}
+    if(t>=T.navy){const u=clamp((t-T.navy)/(T.cards-T.navy));o.r=lerp(14,2700,ei(u));o.sx=o.sy=1;o.by=0;y=lerp(1560,1400,u);
+      o.c=`rgb(${Math.round(lerp(42,26,u))},${Math.round(lerp(157,58,u))},${Math.round(lerp(143,92,u))})`}
+    o.y=y;dot(o)}
+  // ---- S6 cards
+  if(t>=T.cards&&t<T.stages){show('s6',true);const q=t-T.cards;const txt='plain language';const n=Math.round(clamp(q/0.6)*txt.length);setText($('plain'),txt.slice(0,n));const a=anchor($('plain'));
+    if(q<0.6)dot({x:a.x,y:a.y-a.r*2.2,r:a.r*0.8});else dot({x:a.x,y:a.y,r:a.r,...squash(q-0.6,0.35,0.14)});
+    const k=Math.min(9,Math.max(0,Math.floor((q-0.45)/0.41)));const f=(q-0.45-k*0.41)*30;const cw=$('cardwrap');if(!CARDS[k])CARDS[k]=cardHTML(k);
+    if(cw.dataset.k!=String(k)){cw.innerHTML=CARDS[k];cw.dataset.k=String(k)}cw.style.opacity=q<0.45?0:clamp(f/3);cw.style.transformOrigin='50% 50%';cw.style.transform=`scale(${0.94+0.06*eo(f/4)})`}
+  // ---- S7 stages
+  if(t>=T.stages&&t<T.wall){show('s7',true);const q=t-T.stages;const per=(T.wall-T.stages)/5;const k=Math.min(4,Math.floor(q/per));const u=q-k*per;
+    $('dimlist').innerHTML=STAGES.slice(0,k).map(s=>s+'.').join('<br>');const a=$('active');a.style.top=px(660+k*58+12);const w=STAGES[k];const n=Math.round(clamp(u/0.3)*w.length);setText(a,w.slice(0,n));const an=anchor(a);
+    if(t<T.wall-0.3){a.style.opacity=1;$('dimlist').style.opacity=1;if(u<0.3)dot({x:an.x,y:an.y-an.r*2.2,r:an.r*0.8});else dot({x:an.x,y:an.y,r:an.r,...squash(u-0.3,0.35,0.14)})}
+    else{const v=eio((t-(T.wall-0.3))/0.3);dot({x:lerp(an.x,540,v),y:lerp(an.y,960,v),r:lerp(an.r,100,v),by:(1-v)*6});a.style.opacity=1-clamp((t-(T.wall-0.3))/0.15);$('dimlist').style.opacity=a.style.opacity}}
+  // ---- S8 face wall that fills the frame, then the halftone
+  if(t>=T.wall&&t<T.mosaic){show('s8',true);const q=t-T.wall;const per=(T.half-T.wall)/8;const k=Math.min(7,Math.floor(q/per));const f=(q-k*per)*30;const L=wall(k);
+    const cc=$('ccard');const cs=lerp(200,170,k/7);cc.style.width=cc.style.height=px(cs);cc.style.borderRadius=px(lerp(100,34,clamp(q/0.15)));$('cnum').style.fontSize=px(cs*0.4);$('cnum').style.marginTop=px(cs*0.2);
+    $('cnum').textContent=k===7?'200+':String(NS[k]);
+    for(let i=0;i<240;i++){const e=tileEls[i];if(t<T.half+0.5&&i<L.cells.length){const c=L.cells[i];e.style.display='block';e.style.left=px(c.x);e.style.top=px(c.y);e.style.width=px(c.w);e.style.height=px(c.h);
+        e.style.borderRadius=px(Math.min(18,c.w*0.08));e.style.transformOrigin='50% 50%';const sc=i>=(k?NS[k-1]:0)?0.7+0.3*eo(f/4):1;e.style.transform=`scale(${sc})`;
+        e.style.opacity=t>=T.half?1-eo((t-T.half)/0.5):1}else e.style.display='none'}
+    cc.style.transform=`translate(-50%,-50%) scale(${1+0.06*Math.exp(-f/3)})`;cc.style.opacity=1;
+    if(t>=T.half){show('half',true);halftone((t-T.half)/(T.mosaic-T.half),clamp((t-T.half)/0.4))}else show('half',false);
+    if(t>=T.mosaic-0.35){const u=eio((t-(T.mosaic-0.35))/0.35);cc.style.transform=`translate(-50%,-50%) scale(${lerp(1,0.01,u)})`;cc.style.opacity=1-clamp(u*2);dot({x:540,y:960,r:lerp(cs/2,16,u)})}}
+  // ---- S10 mosaic
+  if(t>=T.mosaic&&t<T.name){show('s10',true);const q=t-T.mosaic;const m=$('mosaic');m.style.transform=`translate(0,${-q*55}px) rotate(-13deg) scale(${1.06-0.06*(q/4)})`;
+    $('s10').style.opacity=clamp(q/0.5);$('mline').textContent='200+ women · 11 games · corporate workshops · the book';$('mline').style.opacity=clamp((q-0.9)/0.3);
+    const txt='The next one is you';const n=Math.round(clamp((q-1.3)/0.9)*txt.length);setText($('mbig'),txt.slice(0,n));const a=anchor($('mbig'));
+    if(q<1.3)dot({x:540,y:960,r:16});else if(q<2.2){const u=eio((q-1.3)/0.9);dot({x:lerp(540,a.x,u),y:lerp(960,a.y-a.r*2.2,u),r:lerp(16,a.r*0.8,u)})}
+    else dot({x:a.x,y:a.y,r:a.r,...squash(q-2.2,0.35,0.14)});if(n>=txt.length)LAST_AM=a;
+    if(t>=T.name-0.25)$('s10').style.opacity=1-clamp((t-(T.name-0.25))/0.25)}
+  // ---- S11 name
+  if(t>=T.name-0.25&&t<T.end){if(t>=T.name)show('s11',true);const q=t-T.name;const pc=$('pcard');pc.style.transform=`translateY(${(1-eo(q/0.5))*120}px)`;pc.style.opacity=clamp(q/0.3);
+    const txt='Hiral Goel';const n=Math.round(clamp((q-0.2)/0.6)*txt.length);setText($('pname'),txt.slice(0,n));const a=anchor($('pname'));
+    const am=LAST_AM;
+    if(q<0)dot({x:am.x,y:am.y,r:am.r});
+    else if(q<0.8){const u=eio(q/0.8);dot({x:lerp(am.x,a.x,u),y:lerp(am.y,a.y-a.r*2.2,u)-120*Math.sin(Math.PI*u),r:lerp(am.r,a.r*0.8,u)})}
+    else dot({x:a.x,y:a.y,r:a.r,...squash(q-0.8,0.35,0.14)});
+    $('prole').style.opacity=clamp((q-0.9)/0.3);$('purl').style.opacity=clamp((q-1.1)/0.3)}
+  // ---- S12 the dot floods teal, cream rises out of it, the logo lands
+  if(t>=T.end){show('s11',true);const q=t-T.end;const a=anchor($('pname'))||{x:540,y:1500,r:10};
+    if(q<0.5){const u=eio(q/0.5);dot({x:lerp(a.x,540,u),y:lerp(a.y,960,u),r:lerp(a.r,2700,ei(u))})}
+    else{dot({x:540,y:960,r:2700});show('s12',true);const u=clamp((q-0.5)/0.33);const R=lerp(0,2300,ei(u));
+      $('s12').style.zIndex=61;$('s12').style.clipPath=`circle(${R}px at 540px 960px)`;
+      const lu=clamp((q-0.62)/0.4);const sc=lu<1?0.6+0.4*(1-Math.pow(1-lu,3))*(1+0.12*Math.sin(Math.PI*lu)):1;$('logo').style.transform=`scale(${sc})`;$('logo').style.opacity=clamp(lu*2);$('lurl').style.opacity=clamp((q-0.85)/0.25)}}
+  else{$('s12').style.clipPath='';$('s12').style.zIndex=''}
+  drawDot();window.SEEKED=t;
 }
-document.fonts.load('700 330px Lora').then(()=>document.fonts.load('800 26px Nunito')).then(()=>document.fonts.load('700 italic 74px Lora')).then(()=>{measureZero();buildTiles();buildMosaic();for(let k=0;k<10;k++)CARDS[k]=cardHTML(k);
-  // warm the images
+document.fonts.load('700 330px Lora').then(()=>document.fonts.load('800 26px Nunito')).then(()=>document.fonts.load('700 italic 74px Lora')).then(()=>{measureHole();buildTiles();buildMosaic();for(let k=0;k<10;k++)CARDS[k]=cardHTML(k);
   const imgs=[...document.images];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{window.READY=true});});
 window.seek=seek;
 </script></body></html>
