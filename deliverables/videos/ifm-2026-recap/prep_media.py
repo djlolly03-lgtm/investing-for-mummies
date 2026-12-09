@@ -56,12 +56,12 @@ ANIM = {"x_ai_tree": (A + "sapling growing into tree with coins.mp4", .75),
         "x_ai_mother": (A + "Mother with more arms.mp4", .75),
         "x_nr_twinkle": (V + "nursery-rhymes/twinkle-twinkle-little-sip-v2.mp4", .45)}
 KEEP_W = {"x_ai_tree": .62, "x_ai_piggy": .66, "x_ai_monster": 1.0, "x_ai_mother": .66}   # cartoon's width, by eye
-def page(k, p, st, keep):
+def page(k, p, st, keep, t=1.6, speed=""):
     """Cartoon drawn on white: keep its full height and the given share of width, fill the rest of
     the 9:16 page with its own background colour, edges blended so no seam shows."""
     from PIL import Image
     o = f"{CF}/{k}"; fresh(o)
-    ff("-ss", f"{st:.2f}", "-i", p, "-t", "1.6", "-vf", f"fps=30,crop=iw*{keep}:ih,scale=1080:-2:flags=lanczos", "-q:v", "2", f"{o}/%03d.jpg")
+    ff("-ss", f"{st:.2f}", "-i", p, "-t", str(t), "-vf", f"{speed}fps=30,crop=iw*{keep}:ih,scale=1080:-2:flags=lanczos", "-q:v", "2", f"{o}/%03d.jpg")
     fs = sorted(os.listdir(o)); first = np.asarray(Image.open(f"{o}/{fs[0]}").convert("RGB")).astype(float)
     hh = first.shape[0]; y0 = (1920 - hh) // 2; fe = 160
     top = np.median(first[:8], axis=0); bot = np.median(first[-8:], axis=0)        # per-column edge colour
@@ -79,6 +79,15 @@ for k, (p, fr) in ANIM.items():
     d = dur(p); w, h = size(p); st = min(d * fr, max(0, d - 1.7))
     if w > h: page(k, p, st, KEEP_W[k])
     else: shot(k, p, st, 1.6, FILL.format(w=1080, h=1920))
+# the animated part only, sped up to play out inside its slot (user, 9 Dec): (start, end, frames on screen)
+def sp(st, en, n): return f"setpts=(PTS-STARTPTS)*{n / 30 / (en - st):.4f},"
+D = os.path.expanduser("~/Desktop/HG presentation/")
+page("x_jar_needs", D + "50pct needs jar.mp4", 0.4, 1.0, 5.8, sp(0.4, 6.2, 28))          # empty -> full
+page("x_bucket_emerg", D + "emergency bucket animation.mp4", 0.3, 1.0, 1.6, sp(0.3, 1.9, 16))  # items drop in
+p = A + "Snowball 20 years.mp4"                                                          # 5 -> 20 years
+shot("x_snowball", p, 3.5, 6.0, sp(3.5, 9.5, 28) + FIT(1080, 1920, 40, "crop=iw*0.46:ih:iw*0.3:0,", -0.05))
+# Hidden Fortunes as a still of the game screen + title (user, 9 Dec: "could be a static photo")
+o = f"{CF}/x_gr_hidden"; fresh(o); ff("-ss", "6.5", "-i", V + "game-reels/hidden-15s.mp4", "-frames:v", "1", "-q:v", "2", f"{o}/001.jpg")
 # game teasers: landscape screen recordings, middle 62% kept so the UI is readable, centred
 GAME = "crop=iw*0.62:ih,"
 shot("x_te_kbc", V + "game-teasers/kbc-teaser.mp4", 3.4, 1.6, FIT(1080, 1920, 40, GAME, -0.1))

@@ -53,6 +53,10 @@ DIGIT_CX = [300, 780, 300, 780]; DIGIT_CYS = [500, 500, 1320, 1320]; DIGIT_H = 7
 CUTS = [230, 279,   # 230-279: the orbit shot, held 1.6 s (user, 9 Dec)
          290, 304, 342, 353, 364, 401, 410, 419, 431, 438, 453, 462, 478, 492, 506, 518, 533, 548, 575, 589, 603, 616, 631, 645,
         660, 673, 686, 702, 714, 728, 740, 754, 769, 784, 798, 811, 825, 839, 851, 867, 881, TOTAL]
+# the four animations the user picked (9 Dec) get fixed slots; snowball and jar get a doubled beat so
+# their animation (5 -> 20 years, empty -> full) plays out
+for c in (492, 616): CUTS.remove(c)
+FORCE = {279: "x_te_stock", 353: "x_ai_mother", 410: "x_ai_tree", 438: "x_nr_twinkle", 478: "x_snowball", 518: "x_te_kbc", 548: "x_gr_hidden", 603: "x_jar_needs", 645: "x_bucket_emerg", 673: "x_ai_monster"}
 POPS = {   # shot start -> [(frame it appears, (x0, y0, x1, y1))], as in the reference
     304: [(318, (500, 260, 1030, 640)), (321, (60, 600, 560, 980)),
           (327, (470, 1000, 1030, 1420)), (336, (50, 1380, 600, 1780))],
@@ -142,16 +146,24 @@ OPENER = "x_orbit" if "x_orbit" in CLIPS else None      # Hiral + orbiting logos
 for i, (a, b) in enumerate(shots):
     if i == 0 and OPENER:
         used.add(OPENER); prev = OPENER; plan.append(OPENER); continue
+    if a in FORCE and FORCE[a] in CLIPS:
+        used.add(FORCE[a]); prev = FORCE[a]; plan.append(FORCE[a]); continue
     if i in CERT_SLOTS:
         if i == CERT_SLOTS[-1] and CERT_LAST in CERTS: pick = CERT_LAST
         else:
             cands = [c for c in CERTS if c not in used and c != CERT_LAST]
             cands.sort(key=lambda it: -contrast(prev, it)); pick = cands[0]
         used.add(pick); prev = pick; plan.append(pick); continue
-    want_clip = i in clip_slots and len([u for u in used if isinstance(u, str)]) < len(CLIPS)
-    cands = [it for it in (CLIPS if want_clip else PHOTOS) if it not in used
+    open_left = len([j for j, s in enumerate(shots) if j >= i and s[0] < 825 and j not in CERT_SLOTS and s[0] not in FORCE])
+    clips_left = len([c for c in CLIPS if c not in used and c not in FORCE.values()])
+    want_clip = clips_left > 0 and (i in clip_slots or clips_left >= open_left)   # every clip lands before the logo
+    cands = [it for it in (CLIPS if want_clip else PHOTOS) if it not in used and it not in FORCE.values()
              and (prev is None or LOOK_OF.get(it) != LOOK_OF.get(prev))]
     if not cands: cands = [it for it in PHOTOS if it not in used] or PHOTOS
+    if FORCE.get(shots[i + 1][0] if i + 1 < len(shots) else -1) in LOOKS["anim"]:      # no two cartoons back to back
+        cands = [it for it in cands if LOOK_OF.get(it) != "anim"] or \
+                [it for it in PHOTOS if it not in used and LOOK_OF.get(it) != LOOK_OF.get(prev)]
+        if prev is not None: cands.sort(key=lambda it: -contrast(prev, it))
     if prev is not None: cands.sort(key=lambda it: -contrast(prev, it))
     pick = random.choice(cands[:3]) if prev is not None else random.choice(cands)
     used.add(pick); prev = pick; plan.append(pick)
