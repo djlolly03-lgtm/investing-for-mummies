@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lora;src:url(assets/fonts/Lora.ttf);font-weight:400 700}
+@font-face{font-family:Lora;src:url(assets/fonts/Lora-Italic.ttf);font-weight:400 700;font-style:italic}
+@font-face{font-family:Nunito;src:url(assets/fonts/Nunito.ttf);font-weight:200 1000}
+:root{--teal:#2a9d8f;--navy:#1a3a5c;--muted:#5a7d8a;--cream:#f7faf9;--mint:#bde9e4;--mintlt:#e0f3f0;--ink:#13293f}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.abs{position:absolute}
+.lora{font-family:Lora;font-weight:700;color:var(--navy);line-height:1}
+.nun{font-family:Nunito;font-weight:800;color:var(--muted);letter-spacing:5px;text-transform:uppercase}
+.dot{position:absolute;border-radius:50%;background:var(--teal)}
+.pre{white-space:pre}
+.card{position:absolute;overflow:hidden;border-radius:28px;background:#fff}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.tile{position:absolute;overflow:hidden;border-radius:12%;background:#223}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.cursor{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:var(--teal);vertical-align:baseline;margin-left:.06em}
+.mcard{position:absolute;overflow:hidden;border-radius:26px;background:#20486b}
+.mcard img{width:100%;height:100%;object-fit:cover;display:block}
+</style></head><body>
+<div id="stage">
+ <div id="s1" class="L">
+  <div id="big200" class="abs lora" style="left:90px;top:520px;font-size:330px">200+</div>
+  <div id="liq" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <div id="womenlbl" class="abs nun" style="left:96px;top:880px;font-size:28px">women taught</div>
+ </div>
+ <div id="s2" class="L">
+  <div id="hi" class="abs lora" style="left:90px;top:620px;font-size:420px;transform-origin:0 0;position:absolute">H&#305;<span id="hidot" class="dot" style="width:.176em;height:.176em;left:calc(80% - .088em);top:calc(23.5% - .088em)"></span></div>
+ </div>
+ <div id="s3" class="L">
+  <div id="typed" class="abs lora pre" style="left:90px;top:660px;font-size:84px;line-height:1.12"></div>
+ </div>
+ <div id="s4" class="L">
+  <div class="abs nun" style="left:92px;top:760px;font-size:26px">what I teach</div>
+  <div id="item" class="abs lora" style="left:90px;top:806px;font-size:70px"></div>
+  <div id="counter" class="abs nun" style="right:90px;top:1520px;font-size:22px;letter-spacing:3px;text-align:right"></div>
+ </div>
+ <div id="s5" class="L"><div id="drop" class="dot"></div></div>
+ <div id="s6" class="L" style="background:var(--navy)">
+  <div class="abs nun" style="left:92px;top:520px;font-size:26px;color:var(--mint)">I turn jargon into</div>
+  <div id="plain" class="abs lora pre" style="left:90px;top:566px;font-size:92px;color:var(--cream)"></div>
+  <div id="cardwrap" class="abs" style="left:90px;top:780px;width:900px;height:600px"></div>
+ </div>
+ <div id="s7" class="L" style="background:var(--navy)">
+  <div class="abs nun" style="left:92px;top:600px;font-size:26px;color:var(--mint)">every woman goes from</div>
+  <div id="dimlist" class="abs" style="left:90px;top:660px;font-family:Nunito;font-weight:700;font-size:44px;line-height:58px;color:#5f84a0"></div>
+  <div id="active" class="abs lora pre" style="left:90px;font-size:110px;color:var(--cream)"></div>
+ </div>
+ <div id="s8" class="L" style="background:var(--navy)">
+  <div id="tiles" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <div id="ccard" class="abs" style="left:540px;top:960px;width:200px;height:200px;border-radius:30px;background:var(--teal);transform:translate(-50%,-50%);text-align:center">
+   <div id="cnum" class="lora" style="color:var(--cream);font-size:84px;margin-top:38px">2</div>
+   <div class="nun" style="color:var(--navy);font-size:20px;letter-spacing:4px;margin-top:6px">women</div>
+  </div>
+ </div>
+ <div id="s9" class="L" style="background:var(--navy)"><canvas id="half" width="1080" height="1920" style="position:absolute;left:0;top:0"></canvas></div>
+ <div id="s10" class="L" style="background:var(--navy)">
+  <div id="mosaic" class="abs" style="left:540px;top:960px;width:0;height:0"></div>
+  <div class="abs" style="left:0;top:1180px;width:1080px;height:740px;background:linear-gradient(180deg,rgba(26,58,92,0) 0%,rgba(26,58,92,.92) 38%,#1a3a5c 100%)"></div>
+  <div id="mline" class="abs" style="left:90px;top:1540px;font-family:Nunito;font-weight:700;font-size:30px;color:var(--mint);letter-spacing:1px"></div>
+  <div id="mbig" class="abs lora pre" style="left:90px;top:1596px;font-size:88px;color:var(--cream)"></div>
+ </div>
+ <div id="s11" class="L" style="background:var(--navy)">
+  <div id="pcard" class="card" style="left:90px;top:1000px;width:400px;height:400px;border-radius:30px"><img src="assets/portrait/IFM-067.jpg" style="object-position:50% 18%"></div>
+  <div id="pname" class="abs lora pre" style="left:90px;top:1446px;font-size:100px;color:var(--cream)"></div>
+  <div id="prole" class="abs nun" style="left:92px;top:1580px;font-size:24px;color:var(--mint)">founder · investing for mummies</div>
+  <div id="purl" class="abs" style="left:90px;top:1630px;font-family:Nunito;font-weight:600;font-size:38px;color:var(--cream)">investingformummies.com</div>
+ </div>
+ <div id="wipe" class="abs" style="left:0;top:0;width:0;height:1920px;background:var(--teal);display:none"></div>
+ <div id="navyball" class="dot" style="display:none;background:var(--navy)"></div>
+ <svg id="wave" class="abs" style="left:0;top:0;display:none" width="1080" height="1920"><path id="wavep" fill="#2a9d8f"/><path id="wavep2" fill="#f7faf9"/></svg>
+ <div id="frame0" class="L" style="background:var(--cream)"></div>
+</div>
+<script src="assets.js"></script>
+<script>
+const W=1080,H=1920,BPM=122,B=60/BPM;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3), ei=x=>Math.pow(clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=id=>document.getElementById(id);
+const show=(id,on)=>{$(id).style.display=on?'block':'none'};
+const px=v=>v+'px';
+// ---------- scene 1: the hole of the first 0, measured by pixel scan
+let ZERO=null;
+function measureZero(){
+  const c=document.createElement('canvas');c.width=1080;c.height=700;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,1080,700);g.fillStyle='#000';g.font='700 330px Lora';g.textBaseline='top';
+  g.fillText('200+',0,0);
+  const w2=g.measureText('2').width,w0=g.measureText('0').width;
+  const x0=Math.round(w2),x1=Math.round(w2+w0);const d=g.getImageData(0,0,1080,700).data;
+  const ink=(x,y)=>d[(y*1080+x)*4]<128;
+  // find vertical ink extent of the 0
+  let top=-1,bot=-1;for(let y=0;y<700;y++){let any=false;for(let x=x0;x<x1;x++)if(ink(x,y)){any=true;break}if(any){if(top<0)top=y;bot=y}}
+  const cy=(top+bot)/2, cx=(x0+x1)/2;
+  // hole: scan from centre outwards along x and y until ink
+  let l=cx;while(l>x0&&!ink(Math.round(l),Math.round(cy)))l--;let r=cx;while(r<x1&&!ink(Math.round(r),Math.round(cy)))r++;
+  let u=cy;while(u>top&&!ink(Math.round(cx),Math.round(u)))u--;let dn=cy;while(dn<bot&&!ink(Math.round(cx),Math.round(dn)))dn++;
+  ZERO={cx:90+cx,cy:520+(u+dn)/2,rx:(r-l)/2,ry:(dn-u)/2};
+}
+function liquid(level,t){
+  const z=ZERO,e=$('liq');
+  if(level<=0){e.innerHTML='';return}
+  const top=z.cy+z.ry-level*2*z.ry;
+  let p=`M${z.cx-z.rx-10},${z.cy+z.ry+10} L${z.cx-z.rx-10},${top}`;
+  for(let x=z.cx-z.rx-10;x<=z.cx+z.rx+10;x+=6)p+=` L${x},${top+Math.sin(x/28+t*9)*5}`;
+  p+=` L${z.cx+z.rx+10},${z.cy+z.ry+10} Z`;
+  e.innerHTML=`<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><clipPath id="hole"><ellipse cx="${z.cx}" cy="${z.cy}" rx="${z.rx+1}" ry="${z.ry+1}"/></clipPath><path d="${p}" fill="#2a9d8f" clip-path="url(#hole)"/></svg>`;
+}
+// ---------- text helpers
+function typeInto(el,full,p,cursor=true){ // p 0..1 → chars shown
+  const n=Math.round(clamp(p)*full.length);el.textContent=full.slice(0,n);
+  if(cursor){const c=document.createElement('span');c.className='cursor';el.appendChild(c)}
+}
+function wordDot(el,text,p){ // text ending in "." → the period becomes a teal dot, letters type in
+  const body=text.replace(/\.$/,'');const n=Math.round(clamp(p)*body.length);el.textContent=body.slice(0,n);
+  if(n>=body.length){const c=document.createElement('span');c.className='cursor';c.style.width='.2em';c.style.height='.2em';c.style.marginLeft='.04em';el.appendChild(c)}
+}
+// ---------- scene 4 list
+const ITEMS=['Mutual funds','SIPs','Stocks','Gold','Retirement','Tax','Insurance','Budgeting','Scam spotting',"Kids' money",'Corporate workshops','Wealth Conversation series'];
+// ---------- scene 6 cards
+function cardHTML(k){
+  if(k===0)return `<div class="card" style="left:150px;top:0;width:600px;height:600px;border-radius:14px 34px 34px 14px;background:#20486b;box-shadow:inset 26px 0 40px -30px #000">
+   <div style="position:absolute;left:52px;top:84px;width:496px;font-family:Lora;font-style:italic;font-weight:700;font-size:74px;line-height:1.05;color:#f7faf9">Investing for Mummies</div>
+   <div style="position:absolute;left:52px;top:348px;width:120px;height:4px;background:#2a9d8f"></div>
+   <div style="position:absolute;left:52px;top:380px;font-family:Nunito;font-weight:800;font-size:24px;letter-spacing:5px;color:#bde9e4">THE BOOK</div>
+   <div style="position:absolute;left:52px;top:430px;font-family:Nunito;font-weight:600;font-size:30px;color:#f7faf9">Hiral Goel</div>
+   <img src="assets/screens/logo-round.png" style="position:absolute;right:44px;bottom:40px;width:96px;height:96px;object-fit:contain"></div>`;
+  const SP=[['SIP','a fixed amount, every month,<br>on autopilot.'],['NAV','the price of one unit<br>of a fund.'],['Compounding','your returns start<br>earning returns.']];
+  if(k<=3){const [w,d]=SP[k-1];return `<div class="card" style="left:0;top:40px;width:900px;height:520px;background:#fbfdfc">
+   <div style="position:absolute;left:0;top:0;width:12px;height:520px;background:#2a9d8f"></div>
+   <div style="position:absolute;left:64px;top:70px;font-family:Nunito;font-weight:800;font-size:22px;letter-spacing:5px;color:#5a7d8a">JARGON → PLAIN</div>
+   <div style="position:absolute;left:64px;top:118px;font-family:Lora;font-weight:700;font-size:92px;color:#1a3a5c">${w}</div>
+   <div style="position:absolute;left:64px;top:250px;font-family:Nunito;font-weight:600;font-size:40px;line-height:1.25;color:#1a3a5c">= ${d}</div>
+   <div style="position:absolute;left:64px;top:400px;width:560px;height:10px;border-radius:5px;background:#e0f3f0"></div>
+   <div style="position:absolute;left:64px;top:426px;width:420px;height:10px;border-radius:5px;background:#e0f3f0"></div>
+   <div style="position:absolute;left:64px;top:452px;width:500px;height:10px;border-radius:5px;background:#e0f3f0"></div></div>`}
+  const s=ASSETS.screens[k-4];return `<div class="card" style="left:0;top:40px;width:900px;height:520px;background:#0f2238"><img src="assets/screens/${s}"></div>`;
+}
+let CARDS=[];
+// ---------- scene 7
+const STAGES=['Scared.','Curious.','Learning.','Investing.','Confident.'];
+// ---------- scene 8 tiles
+const NS=[2,4,8,16,32,64,128,200],SZ=[300,236,186,140,106,80,60,48];
+let tileEls=[];
+function buildTiles(){const t=$('tiles');for(let i=0;i<200;i++){const d=document.createElement('div');d.className='tile';d.style.display='none';const im=document.createElement('img');im.src='assets/faces/'+ASSETS.faces[i%ASSETS.faces.length];d.appendChild(im);t.appendChild(d);tileEls.push(d)}}
+function layout(k){
+  const s=SZ[k],g=Math.round(s*0.09),N=NS[k],cols=Math.floor((W-40)/(s+g)),rows=Math.floor((H-120)/(s+g));
+  const card=Math.max(150,s*0.95),cardHalf=card/2+g;const cells=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=W/2+(c-(cols-1)/2)*(s+g),y=H/2+(r-(rows-1)/2)*(s+g);
+    if(Math.abs(x-W/2)<cardHalf+s/2&&Math.abs(y-H/2)<cardHalf+s/2)continue;cells.push({x,y,d:Math.hypot(x-W/2,(y-H/2)*0.9)})}
+  cells.sort((a,b)=>a.d-b.d);return {cells:cells.slice(0,N),s,card};
+}
+// ---------- scene 9 halftone
+function halftone(p,fade){const c=$('half'),g=c.getContext('2d');g.fillStyle='#1a3a5c';g.fillRect(0,0,W,H);
+  const cell=24,R=p*1500;for(let y=cell/2;y<H;y+=cell)for(let x=cell/2;x<W;x+=cell){const d=Math.hypot(x-W/2,(y-H/2));
+    const ring=Math.exp(-Math.pow((d-R)/230,2)),base=0.06+0.08*Math.max(0,1-d/1200);const i=clamp(base+ring*0.9)*fade;
+    const sz=4+16*i;g.fillStyle=`rgba(189,233,228,${0.25+0.75*i})`;g.fillRect(x-sz/2,y-sz/2,sz,sz)}}
+// ---------- scene 10 mosaic
+function buildMosaic(){const m=$('mosaic');const cw=330,ch=440,gap=24,cols=5,rows=7;let i=0;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const [kind,f]=ASSETS.mix[i%ASSETS.mix.length];i++;const d=document.createElement('div');d.className='mcard';
+    d.style.left=px((c-(cols-1)/2)*(cw+gap)-cw/2);d.style.top=px((r-(rows-1)/2)*(ch+gap)-ch/2);d.style.width=px(cw);d.style.height=px(ch);
+    const im=document.createElement('img');im.src=`assets/${kind}/${f}`;if(kind==='screens'){im.style.objectFit='cover'}d.appendChild(im);m.appendChild(d)}}
+// ---------- wave
+function wavePath(level,t,amp){let p=`M0,${H} L0,${H*(1-level)}`;for(let x=0;x<=W;x+=12)p+=` L${x},${H*(1-level)+Math.sin(x/110+t*7)*amp+Math.sin(x/47-t*5)*amp*0.4}`;return p+` L${W},${H} Z`}
+// ---------- master
+function seek(t){
+  const b=t/B;const F=t*30;
+  ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','frame0'].forEach(id=>show(id,false));
+  show('wipe',false);show('navyball',false);$('wave').style.display='none';
+  // S1 0-4 beats: 200+ with the liquid filling the 0 on hits
+  if(b<4.6){show('s1',true);const steps=[[1,.28],[2,.52],[3,.76],[4,1]];let lv=0;for(const [bb,v] of steps){if(b>=bb){const prev=steps[steps.indexOf([bb,v])]?0:0;lv=v}}
+    // ease each step over 5 frames from the previous level
+    let prevv=0,cur=0;for(const [bb,v] of steps){if(b>=bb){cur=prevv+(v-prevv)*eo((b-bb)/(5/30/B));}prevv=b>=bb?v:prevv}
+    liquid(b<1?0:cur,t);}
+  // S2 wipe 4-5: teal sweeps across, Hi behind it
+  if(b>=4&&b<5.7){show('wipe',true);const p=(b-4);const w=p<.5?eo(p/.5)*W:W,x=p<.5?0:eo((p-.5)/.5)*W;$('wipe').style.left=px(x);$('wipe').style.width=px(w);
+    if(p>=.5){show('s1',false);show('s2',true);const hi=$('hi');hi.style.transform='scale(1)';
+      }
+    if(b>=5)show('wipe',false);if(p>=1){const k=eio((p-1)/0.7);const sc=1-(1-84/420)*k;$('hi').style.transform=`translate(0,${40*k}px) scale(${sc})`;}}
+  // S3 5.7-12 typewriter
+  if(b>=5.7&&b<12){show('s3',true);const ty=$('typed');const q=b-5.7;
+    const seq=[["Hi, I'm\nHiral Goel.",0,1.6,3.0],["I teach the basics\nof investing.",3.0,4.2,4.9],["And make the\njargon simple.",4.9,6.0,6.3]];
+    ty.textContent='';for(const [txt,a,bt,c] of seq){if(q>=a&&q<c){typeInto(ty,txt,(q-a)/(bt-a));}}}
+  // S4 12-18 list, half a beat each
+  if(b>=12&&b<18){show('s4',true);const k=Math.min(11,Math.floor((b-12)*2));const f=((b-12)*2-k)*B*30;const it=$('item');it.textContent=ITEMS[k];
+    const c=document.createElement('span');c.className='cursor';c.style.width='.22em';c.style.height='.22em';it.appendChild(c);
+    it.style.opacity=clamp(f/3);it.style.transform=`translateY(${(1-eo(f/3))*18}px)`;
+    $('counter').innerHTML=`${ITEMS[k]} &nbsp;<b style="color:#1a3a5c">${String(k+1).padStart(2,'0')}</b> / 12`}
+  // S5 18-20: dot drops, bounces, becomes the navy fill
+  if(b>=18&&b<20){show('s5',true);const q=(b-18);const d=$('drop');const r=24;let y;const x=90+10;
+    const bounce=(u)=>{ // u seconds since release
+      const g=9000;let t0=0,v=0,yy=0,floor=1420-820;let tt=u;let h=floor,vel=0;y=0;
+      // simulate
+      let py=0,pv=0,dt=1/300;for(let s=0;s<tt;s+=dt){pv+=g*dt;py+=pv*dt;if(py>floor){py=floor;pv=-pv*0.45;if(Math.abs(pv)<60)pv=0}}return py};
+    y=820+bounce(q*B);d.style.width=d.style.height=px(r*2);d.style.left=px(x);d.style.top=px(y);
+    if(q>1.25){show('navyball',true);const p=ei((q-1.25)/0.75);const R=r+p*2400;const nb=$('navyball');nb.style.width=nb.style.height=px(R*2);nb.style.left=px(x+r-R);nb.style.top=px(y+r-R);}}
+  // S6 20-30 cards
+  if(b>=20&&b<30){show('s6',true);const q=b-20;typeInto($('plain'),'plain language.',q/0.9,q<1.1);
+    const k=Math.min(9,Math.floor(q));const f=(q-k)*B*30;const cw=$('cardwrap');if(!CARDS[k]){CARDS[k]=cardHTML(k)}
+    if(cw.dataset.k!=String(k)){cw.innerHTML=CARDS[k];cw.dataset.k=String(k)}
+    const sc=0.94+0.06*eo(f/4);cw.style.transform=`scale(${sc})`;cw.style.opacity=clamp(f/3);cw.style.transformOrigin='50% 50%'}
+  // S7 30-40 stages
+  if(b>=30&&b<40){show('s7',true);const q=b-30;const k=Math.min(4,Math.floor(q/2));const f=(q-k*2)*B*30;
+    $('dimlist').innerHTML=STAGES.slice(0,k).map(s=>s).join('<br>');const a=$('active');a.style.top=px(660+k*58+12);wordDot(a,STAGES[k],f/10);
+    if(q>9.4){a.style.opacity=1-eo((q-9.4)/0.6)}else a.style.opacity=1}
+  // S8 40-48 doubling
+  if(b>=40&&b<48.6){show('s8',true);const q=b-40;const k=Math.min(7,Math.floor(q));const f=(q-k)*B*30;const L=layout(k);
+    for(let i=0;i<200;i++){const e=tileEls[i];if(i<L.cells.length){const c=L.cells[i];e.style.display='block';e.style.width=e.style.height=px(L.s);e.style.left=px(c.x-L.s/2);e.style.top=px(c.y-L.s/2);
+      const isNew=i>=(k?NS[k-1]:0);const s=isNew?eo(f/5):1;e.style.transform=`scale(${s})`;e.style.opacity=b>=48?1-eo((b-48)/0.6):1}else e.style.display='none'}
+    const cc=$('ccard');cc.style.width=cc.style.height=px(L.card);$('cnum').textContent=k===7?'200+':String(NS[k]);$('cnum').style.fontSize=px(L.card*0.4);$('cnum').style.marginTop=px(L.card*0.19);
+    cc.style.transform=`translate(-50%,-50%) scale(${1+0.08*Math.exp(-f/3)})`;}
+  // S9 48-52 halftone
+  if(b>=48&&b<52.5){show('s9',true);const q=b-48;halftone(q/4,clamp(q/0.5));
+    const cc=$('ccard');show('s8',true);$('tiles').style.display=b<48.6?'block':'none';cc.style.transform='translate(-50%,-50%)';$('s8').style.background='transparent';$('s8').style.zIndex=2;
+    if(b>=52)cc.style.opacity=1-eo((b-52)/0.5);else cc.style.opacity=1;$('s9').style.zIndex=1}
+  else{$('s8').style.background='var(--navy)';$('s8').style.zIndex='';$('ccard').style.opacity=1}
+  // S10 52-58 mosaic
+  if(b>=52&&b<58){show('s10',true);const q=b-52;const m=$('mosaic');const y=-q*55,sc=1.06-0.06*(q/6);m.style.transform=`translate(0,${y}px) rotate(-13deg) scale(${sc})`;
+    $('s10').style.opacity=clamp(q/0.6);$('mline').textContent=q>1.6?'200+ women · 11 games · corporate workshops · the book':'';$('mline').style.opacity=clamp((q-1.6)/0.4);
+    const mb=$('mbig');if(q>2){wordDot(mb,'The next one is you.',(q-2)/1.2)}else mb.textContent=''}
+  // S11 58-62 sign-off
+  if(b>=58&&b<62.3){show('s11',true);const q=b-58;const pc=$('pcard');pc.style.transform=`translateY(${(1-eo(q/0.6))*120}px)`;pc.style.opacity=clamp(q/0.4);
+    wordDot($('pname'),'Hiral Goel.',(q-0.4)/0.9);$('prole').style.opacity=clamp((q-1.2)/0.3);$('purl').style.opacity=clamp((q-1.5)/0.3)}
+  // S12 62-63.5 wave to the first frame
+  if(b>=62){$('wave').style.display='block';const q=b-62;const l1=eo(q/1.0),l2=q>0.55?eo((q-0.55)/0.95):0;
+    $('wavep').setAttribute('d',wavePath(clamp(l1*1.08),t,34));$('wavep2').setAttribute('d',wavePath(clamp(l2*1.08),t,30));
+    if(q>0.55){show('s1',true);liquid(0,t);$('s1').style.zIndex=4;$('s1').style.clipPath=`path('${wavePath(clamp(l2*1.08),t,30)}')`;$('wave').style.zIndex=3}}
+  else{$('s1').style.zIndex='';$('s1').style.clipPath=''}
+  if(b>=63.2){show('s1',true);liquid(0,t);$('s1').style.clipPath='';$('wave').style.display='none'}
+  window.SEEKED=t;
+}
+document.fonts.load('700 330px Lora').then(()=>document.fonts.load('800 26px Nunito')).then(()=>document.fonts.load('700 italic 74px Lora')).then(()=>{measureZero();buildTiles();buildMosaic();for(let k=0;k<10;k++)CARDS[k]=cardHTML(k);
+  // warm the images
+  const imgs=[...document.images];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{window.READY=true});});
+window.seek=seek;
+</script></body></html>
