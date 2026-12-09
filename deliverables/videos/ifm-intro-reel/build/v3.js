@@ -25,8 +25,8 @@ const DROPS=[0.20,0.44,0.97,1.21,1.46], VALS=[10,25,50,100,150,200];
 const T={bead:1.70,burst:1.94,flood:2.05,shrink:2.19,land:2.44,hop:2.94,hopLand:3.18,toType:3.44,
   l1:[3.50,3.80,3.92],l2:[4.00,4.36,4.44],l3:[4.50,4.84,4.92],out:5.42,
   list:5.93,jump:8.94,apex:9.20,land2:9.45,bounces:[9.45,9.70,9.95,10.20],ledge:10.20,swell:10.44,cards:10.70,
-  plainLand:11.20,CT:[11.46,12.47,12.72,12.97,13.22,13.47,13.72,13.97,14.22,14.47],
-  ST:[14.97,15.80,16.73,17.60,18.23],toWall:18.98,WT:[19.48,19.97,20.48,20.99,21.49,21.74,21.98,22.24],half:22.74,shrinkCard:24.25,mosaic:24.50,
+  plainLand:11.20,CT:[11.46,12.47,12.97,13.47,13.97,14.47],
+  HEAD:14.97,ST:[15.80,16.47,17.11,17.73,18.23],toWall:18.98,WT:[19.48,20.24,20.99,21.74,22.24],half:22.74,shrinkCard:24.25,mosaic:24.50,
   mline:25.00,next:[25.50,25.90,26.01],name:27.39,nameLand:28.01,role:28.52,url:28.78,end:29.30,logo:29.81,total:32.4};
 // ---------------------------------------------------------------- the counter
 let CTR=null;
@@ -102,7 +102,7 @@ function cardHTML(k){
 }
 const CARDS=[];let LAST={x:540,y:1680,r:9};
 // ---------------------------------------------------------------- face wall
-const NS=[2,4,8,16,32,64,128,200];let tileEls=[];
+const NS=[2,4,8,16,32,64,128,200];const CMAP=[0,1,3,4,6,8],WMAP=[0,1,3,5,7];let tileEls=[];
 function buildTiles(){const t=$('tiles');for(let i=0;i<240;i++){const d=document.createElement('div');d.className='tile';d.style.display='none';const im=document.createElement('img');im.src='assets/faces/'+ASSETS.faces[i%ASSETS.faces.length];d.appendChild(im);t.appendChild(d);tileEls.push(d)}}
 function wall(k){const N=NS[k];const cols=Math.max(1,Math.round(Math.sqrt(N*W/H)));const rows=Math.ceil(N/cols);const gap=k<3?10:6;
   const tw=(W-gap*(cols+1))/cols,th=(H-gap*(rows+1))/rows;const cells=[];
@@ -165,18 +165,23 @@ function seek(t){
     else{const u=clamp((t-T.swell)/(T.cards-T.swell));o.r=lerp(14,2700,ei(u));y=lerp(1560,1400,u);o.c=`rgb(${Math.round(lerp(42,26,u))},${Math.round(lerp(157,58,u))},${Math.round(lerp(143,92,u))})`}
     o.y=y;dot(o)}
   // ---- 7. jargon into plain language: book, three spreads, six games, one per hit
-  if(t>=T.cards&&t<T.ST[0]){show('s6',true);typed($('plain'),'plain language',t,T.cards,T.plainLand-0.1);const a=anchor($('plain'));dot(cursorOrPeriod(a,t,T.plainLand));
-    const k=stepAt(T.CT,t);const cw=$('cardwrap'),cap=$('ccap');
+  if(t>=T.cards&&t<T.HEAD){show('s6',true);typed($('plain'),'plain language',t,T.cards,T.plainLand-0.1);const a=anchor($('plain'));dot(cursorOrPeriod(a,t,T.plainLand));
+    const k0=stepAt(T.CT,t);const k=k0<0?-1:CMAP[k0];const cw=$('cardwrap'),cap=$('ccap');
     if(k<0){cw.style.opacity=0;cap.textContent=''}
-    else{const f=(t-T.CT[k])*30;if(!CARDS[k])CARDS[k]=cardHTML(k);if(cw.dataset.k!=String(k)){cw.innerHTML=CARDS[k];cw.dataset.k=String(k)}
-      cw.style.opacity=clamp(f/2);cw.style.transformOrigin='50% 50%';cw.style.transform=`scale(${0.92+0.08*eob(f/6,1.5)})`;cap.textContent=CAPS[k];cap.style.opacity=k&&CAPS[k]===CAPS[k-1]?1:clamp(f/4)}}
-  // ---- 8. every woman goes from scared to confident
-  if(t>=T.ST[0]&&t<T.WT[0]){show('s7',true);const k=stepAt(T.ST,t);const u=t-T.ST[k];
-    $('dimlist').innerHTML=STAGES.slice(0,k).map(s=>s+'.').join('<br>');const a=$('active');a.style.top=px(660+k*58+12);const w=STAGES[k];setText(a,w.slice(0,Math.round(clamp(u/0.18)*w.length)));const an=anchor(a);
-    if(t<T.toWall){a.style.opacity=1;$('dimlist').style.opacity=1;dot(cursorOrPeriod(an,u,0.2))}
-    else{const v=eio((t-T.toWall)/(T.WT[0]-T.toWall));dot({x:lerp(an.x,540,v),y:lerp(an.y,960,v)-120*Math.sin(Math.PI*v),r:lerp(an.r,100,v)});a.style.opacity=1-clamp(v*3);$('dimlist').style.opacity=a.style.opacity}}
+    else{const f=(t-T.CT[k0])*30;if(!CARDS[k])CARDS[k]=cardHTML(k);if(cw.dataset.k!=String(k)){cw.innerHTML=CARDS[k];cw.dataset.k=String(k)}
+      cw.style.opacity=clamp(f/2);cw.style.transformOrigin='50% 50%';cw.style.transform=`scale(${0.92+0.08*eob(f/6,1.5)})`;cap.textContent=CAPS[k];cap.style.opacity=k0&&CAPS[k]===CAPS[CMAP[k0-1]]?1:clamp(f/4)}}
+  // ---- 8. "Every woman goes from" is typed with the dot leading it, then the dot drops onto each stage
+  if(t>=T.HEAD&&t<T.WT[0]){show('s7',true);const ev=$('evh');const H='Every woman\ngoes from';
+    const tt=T.ST[0]-0.18;setText(ev,H.slice(0,Math.round(clamp((t-T.HEAD)/(tt-T.HEAD-0.12))*H.length)));const eh=anchor(ev);
+    if(t<T.ST[0]){$('dimlist').innerHTML='';setText($('active'),'');
+      if(t<tt)dot({x:eh.x+eh.r*2.6,y:eh.y-eh.r*0.2,r:eh.r*1.05,...stretch(0)});else dot({x:eh.x,y:eh.y,r:eh.r,...squash(t-tt,0.45,0.15)})}
+    else{const k=stepAt(T.ST,t);const u=t-T.ST[k];
+    $('dimlist').innerHTML=STAGES.slice(0,k).map(s=>s+'.').join('<br>');const a=$('active');a.style.top=px(700+k*58+12);const w=STAGES[k];setText(a,w.slice(0,Math.round(clamp(u/0.18)*w.length)));const an=anchor(a);
+    if(k===0&&u<0.2){const v=eio(u/0.2);dot({x:lerp(eh.x,an.x,v),y:lerp(eh.y,an.y,v)-90*Math.sin(Math.PI*v),r:lerp(eh.r,an.r,v)})}
+    else if(t<T.toWall){a.style.opacity=1;$('dimlist').style.opacity=1;ev.style.opacity=1;dot(cursorOrPeriod(an,u,0.2))}
+    else{const v=eio((t-T.toWall)/(T.WT[0]-T.toWall));dot({x:lerp(an.x,540,v),y:lerp(an.y,960,v)-120*Math.sin(Math.PI*v),r:lerp(an.r,100,v)});const o=1-clamp(v*3);a.style.opacity=o;$('dimlist').style.opacity=o;ev.style.opacity=o}}}
   // ---- 9. 200 women fill the frame, doubling on the hits
-  if(t>=T.WT[0]&&t<T.mosaic){show('s8',true);const k=Math.max(0,stepAt(T.WT,t));const f=(t-T.WT[k])*30;const L=wall(k);
+  if(t>=T.WT[0]&&t<T.mosaic){show('s8',true);const k1=Math.max(0,stepAt(T.WT,t));const f=(t-T.WT[k1])*30;const k=WMAP[k1];const L=wall(k);
     const cc=$('ccard');const cs=lerp(200,170,k/7);cc.style.width=cc.style.height=px(cs);cc.style.borderRadius=px(lerp(100,34,clamp((t-T.WT[0])/0.15)));$('cnum').style.fontSize=px(cs*0.4);$('cnum').style.marginTop=px(cs*0.2);
     $('cnum').textContent=k===7?'200+':String(NS[k]);
     for(let i=0;i<240;i++){const e=tileEls[i];if(t<T.half+0.5&&i<L.cells.length){const c=L.cells[i];e.style.display='block';e.style.left=px(c.x);e.style.top=px(c.y);e.style.width=px(c.w);e.style.height=px(c.h);
