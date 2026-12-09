@@ -65,7 +65,7 @@ STICKER_AT = (811, 819)  # shot start, frame the sticker lands
 # ---------------------------------------------------------------- media
 LOOKS = {   # faces + Hiral with the group (user, 8 Dec); adults only; one of each near-duplicate
     "lounge": [80, 102, 106, 112, 517],   # 773 ~ 80, 1130 ~ 102: near-duplicates out (9 Dec)
-    "cert": [363, 1155, 1153, 365, 865, 1158, 1161, 362],
+    "cert": [363, 1155, 1153, 365, 865, 1158, 1161, 362, 1217],   # 1217 = Nov batch (9 Dec)
     "board": [3, 167, 192, 809, 855, 91],   # 834 ~ 167 out (9 Dec)
     "red": [1028, 1041, 1114, 1108],
     "green": [645],                       # 1116 / 1056 were near-duplicates of 645
@@ -82,7 +82,9 @@ CLASS = [c for c in ["c12", "c17", "c19", "c22", "c28", "c31"] if os.path.isdir(
 CLIPS = COLOUR + CLASS
 LOOKS["anim"] = COLOUR; LOOKS["classclip"] = CLASS; LOOKS["clip"] = CLIPS
 LOOK_OF = {i: k for k, L in LOOKS.items() if k != "clip" for i in L}
-PHOTOS = [i for k, L in LOOKS.items() if k not in ("clip", "anim", "classclip") for i in L]
+# certificate wall (user, 9 Dec: more certificates): the 4 pop-in cards at 12 s are all graduations
+CERT_WALL = [i for i in [363, 865, 1161, 1153] if i in HAVE]
+PHOTOS = [i for k, L in LOOKS.items() if k not in ("clip", "anim", "classclip") for i in L if i not in CERT_WALL]
 
 def font(sz): return ImageFont.truetype(FONT, sz)
 def ease(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
@@ -139,13 +141,15 @@ for i, (a, b) in enumerate(shots):
     if prev is not None: cands.sort(key=lambda it: -contrast(prev, it))
     pick = random.choice(cands[:3]) if prev is not None else random.choice(cands)
     used.add(pick); prev = pick; plan.append(pick)
-_left = {k: [i for i in L if i not in used] for k, L in LOOKS.items() if k not in ("clip", "anim", "classclip")}
+_left = {k: [i for i in L if i not in used and i not in CERT_WALL] for k, L in LOOKS.items() if k not in ("clip", "anim", "classclip")}
 spare = []                                                       # pop-in cards: never a repeat, and
 while any(_left.values()):                                       # round-robin so one shot's cards
     for k in list(_left):                                        # come from different rooms
         if _left[k]: spare.append(_left[k].pop(0))
-assert sum(len(v) for v in POPS.values()) <= len(spare), "not enough unique photos"
+assert sum(len(v) for k, v in POPS.items() if k != 364) <= len(spare), "not enough unique photos"
 assert len(set(plan)) == len(plan), "repeat in shot plan"
+_all = [x for x in plan if not isinstance(x, str)] + spare[:sum(len(v) for k, v in POPS.items() if k != 364)] + CERT_WALL
+assert len(set(_all)) == len(_all), "a photo would appear twice"
 
 # ---------------------------------------------------------------- "2026": glyphs and stroke order
 DIGIT_W = 410                                 # the reference's digits are tall and narrow (0.43:1)
@@ -252,7 +256,8 @@ pop_cards = {}
 for si, ((a, b), it) in enumerate(zip(shots, plan)):
     n = b - a
     if a in POPS:
-        pop_cards[a] = [(t, box, framed(spare.pop(0), box[2] - box[0], box[3] - box[1], 3 if j % 2 else -3))
+        src = CERT_WALL if a == 364 else spare
+        pop_cards[a] = [(t, box, framed(src.pop(0), box[2] - box[0], box[3] - box[1], 3 if j % 2 else -3))
                         for j, (t, box) in enumerate(POPS[a])]
     for k in range(n):
         f = a + k
