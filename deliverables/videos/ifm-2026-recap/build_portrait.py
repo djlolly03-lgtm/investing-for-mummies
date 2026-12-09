@@ -57,7 +57,7 @@ POPS = {   # shot start -> [(frame it appears, (x0, y0, x1, y1))], as in the ref
           (327, (470, 1000, 1030, 1420)), (336, (50, 1380, 600, 1780))],
     364: [(378, (90, 280, 570, 660)), (380, (500, 700, 1030, 1100)),
           (388, (50, 1120, 560, 1500)), (397, (480, 1440, 1030, 1820))],
-    419: [(426, (200, 720, 880, 1220))],
+    # the lone card at 419 is gone (user, 9 Dec: 14-17 s did not flow)
 }
 GLOW_AT = 453            # Colmar -> bar: blurred, brightened dissolve over 9 frames
 STICKER_AT = (811, 819)  # shot start, frame the sticker lands
@@ -197,6 +197,13 @@ GRID, main = [], [c for c in cells if c[0] >= 0.12]
 assert len(main) <= len(pool), f"{len(main)} visible tiles but only {len(pool)} distinct videos"
 for (cov, x, y), d in zip(main, pool):
     GRID.append((x, y, d, rnd.randint(0, 90)))
+def _near(g, h): return abs(g[0] - h[0]) < TW * 1.6 and abs(g[1] - h[1]) < TH * 1.6
+for _ in range(400):                                   # same-shoot tiles (fx = one red-skirt shoot) apart
+    bad = [i for i, g in enumerate(GRID) if g[2].startswith("fx") and
+           any(j != i and h[2].startswith("fx") and _near(g, h) for j, h in enumerate(GRID))]
+    if not bad: break
+    i = bad[0]; j = rnd.randrange(len(GRID))
+    gi, gj = GRID[i], GRID[j]; GRID[i] = (gi[0], gi[1], gj[2], gi[3]); GRID[j] = (gj[0], gj[1], gi[2], gj[3])
 for cov, x, y in cells[len(main):]:
     far = max(GRID, key=lambda g: (g[0] - x) ** 2 + (g[1] - y) ** 2)
     GRID.append((x, y, far[2], rnd.randint(0, 90)))
@@ -221,9 +228,20 @@ def intro(f):
 
 # ---------------------------------------------------------------- render
 logo = Image.open(LOGO).convert("RGBA"); logo = logo.resize((300, round(logo.height * 300 / logo.width)), Image.LANCZOS)
-def base_frame(it, k, n):
+def base_frame(it, k, n, si=0):
     if isinstance(it, str): return clip_frame(it, k)
-    return zoom(photo_full(it), 1.0 + 0.04 * k / max(n, 1))         # slow push, like handheld footage
+    t = ease(k / max(n - 1, 1))                                     # stills never sit dead: alternate
+    return zoom(photo_full(it), 1.0 + 0.07 * (t if si % 2 == 0 else 1 - t))   # push-in / pull-out
+
+def framed(i, w, h, tilt):
+    """Pop-in card: photo in a white border with a soft shadow, slightly tilted."""
+    bw = 12; ph = card(i, w - 2 * bw, h - 2 * bw)
+    c = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
+    sh = Image.new("L", (w + 60, h + 60), 0); ImageDraw.Draw(sh).rectangle((34, 38, 34 + w, 38 + h), fill=120)
+    c.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(12)))
+    c.paste((255, 255, 255, 255), (30, 30, 30 + w, 30 + h)); c.paste(ph, (30 + bw, 30 + bw))
+    return c.rotate(tilt, resample=Image.BICUBIC, expand=True)
+POP_SCALE = [0.55, 0.88, 1.06, 1.0]                                 # quick overshoot, then settle
 
 p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                       "-i", "pipe:0", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "medium",
@@ -234,17 +252,20 @@ pop_cards = {}
 for si, ((a, b), it) in enumerate(zip(shots, plan)):
     n = b - a
     if a in POPS:
-        pop_cards[a] = [(t, box, card(spare.pop(0), box[2] - box[0], box[3] - box[1])) for t, box in POPS[a]]
+        pop_cards[a] = [(t, box, framed(spare.pop(0), box[2] - box[0], box[3] - box[1], 3 if j % 2 else -3))
+                        for j, (t, box) in enumerate(POPS[a])]
     for k in range(n):
         f = a + k
-        img = base_frame(it, k, n)
-        if a == GLOW_AT and k < 9:                                 # blurred glow dissolve from the last shot
-            pa, pb = shots[si - 1]; prev_img = base_frame(plan[si - 1], pb - pa - 1, pb - pa)
-            t = k / 9
-            mix = Image.blend(prev_img, img, t).filter(ImageFilter.GaussianBlur(18 * (1 - t) + 2 * t))
-            img = ImageEnhance.Brightness(mix).enhance(1.0 + 0.15 * np.sin(np.pi * t))
+        img = base_frame(it, k, n, si)
+        # zoom punch on the beat at 15 s (replaces the blurred glow dissolve, which read as mush)
+        if b == GLOW_AT and k >= n - 4: img = zoom(img, 1.0 + 0.32 * ((k - (n - 4) + 1) / 4) ** 2)
+        if a == GLOW_AT and k < 6: img = zoom(img, 1.0 + 0.32 * (1 - ease((k + 1) / 6)))
         for t, box, c in pop_cards.get(a, []):
-            if f >= t: img.paste(c, (box[0], box[1]))
+            if f < t: continue
+            sc = POP_SCALE[min(f - t, len(POP_SCALE) - 1)]
+            cc = c.resize((max(1, int(c.width * sc)), max(1, int(c.height * sc))), Image.BILINEAR)
+            cx, cy = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+            img.paste(cc, (cx - cc.width // 2, cy - cc.height // 2), cc)
         if a == STICKER_AT[0] and f >= STICKER_AT[1]:
             img.paste(logo, (60, 230), logo)
         p.stdin.write(img.tobytes())
