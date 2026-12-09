@@ -55,8 +55,8 @@ CUTS = [230, 279,   # 230-279: the orbit shot, held 1.6 s (user, 9 Dec)
         660, 673, 686, 702, 714, 728, 740, 754, 769, 784, 798, 811, 825, 839, 851, 867, 881, TOTAL]
 # the four animations the user picked (9 Dec) get fixed slots; snowball and jar get a doubled beat so
 # their animation (5 -> 20 years, empty -> full) plays out
-for c in (492, 616): CUTS.remove(c)
-FORCE = {279: "x_te_stock", 353: "x_ai_mother", 410: "x_ai_tree", 438: "x_nr_twinkle", 478: "x_snowball", 518: "x_te_kbc", 548: "x_gr_hidden", 603: "x_jar_needs", 645: "x_bucket_emerg", 673: "x_ai_monster"}
+for c in (353, 492, 616): CUTS.remove(c)
+FORCE = {279: "x_te_stock", 290: "x_ai_piggy", 342: "x_supermom", 410: "x_ai_tree", 438: "x_nr_twinkle", 478: "x_snowball", 518: "x_te_kbc", 548: "x_gr_hidden", 603: "x_jar_needs", 645: "x_bucket_emerg", 673: "x_ai_monster"}
 POPS = {   # shot start -> [(frame it appears, (x0, y0, x1, y1))], as in the reference
     304: [(318, (500, 260, 1030, 640)), (321, (60, 600, 560, 980)),
           (327, (470, 1000, 1030, 1420)), (336, (50, 1380, 600, 1780))],

@@ -53,7 +53,6 @@ ff("-i", REF, "-vn", "-c:a", "copy", f"{OUT}/ref_audio.m4a")
 ANIM = {"x_ai_tree": (A + "sapling growing into tree with coins.mp4", .75),
         "x_ai_piggy": (A + "Piggy Bank (seedance).mp4", .70),
         "x_ai_monster": (A + "Inflation Monster - IFM branded.mp4", .30),
-        "x_ai_mother": (A + "Mother with more arms.mp4", .75),
         "x_nr_twinkle": (V + "nursery-rhymes/twinkle-twinkle-little-sip-v2.mp4", .45)}
 KEEP_W = {"x_ai_tree": .62, "x_ai_piggy": .66, "x_ai_monster": 1.0, "x_ai_mother": .66}   # cartoon's width, by eye
 def page(k, p, st, keep, t=1.6, speed=""):
@@ -82,6 +81,7 @@ for k, (p, fr) in ANIM.items():
 # the animated part only, sped up to play out inside its slot (user, 9 Dec): (start, end, frames on screen)
 def sp(st, en, n): return f"setpts=(PTS-STARTPTS)*{n / 30 / (en - st):.4f},"
 D = os.path.expanduser("~/Desktop/HG presentation/")
+page("x_supermom", D + "Supermom-icon-Flow-12s-v2.mp4", 0.3, 0.5, 11.5, sp(0.3, 11.8, 22))   # arms appear one by one
 page("x_jar_needs", D + "50pct needs jar.mp4", 0.4, 1.0, 5.8, sp(0.4, 6.2, 28))          # empty -> full
 page("x_bucket_emerg", D + "emergency bucket animation.mp4", 0.3, 1.0, 1.6, sp(0.3, 1.9, 16))  # items drop in
 p = A + "Snowball 20 years.mp4"                                                          # 5 -> 20 years
