@@ -172,25 +172,35 @@ for ch, cx, cy in zip("2026", DIGIT_CX, DIGIT_CYS):
 
 # video thumbnails: a brick grid of small tiles, each one a class clip playing in place
 TILES = sorted(d for d in os.listdir(TD) if os.path.isdir(os.path.join(TD, d)))
-TW, TH, GAP = 150, 200, 8
+TW, TH, GAP = 172, 228, 8
 _tf = {}
 def tile_frames(d):
     if d not in _tf:
         fs = sorted(os.listdir(os.path.join(TD, d)))
         _tf[d] = [grade(Image.open(os.path.join(TD, d, x)).convert("RGB").resize((TW, TH), Image.BILINEAR)) for x in fs]
     return _tf[d]
-y0 = DIGIT_CYS[0] - DIGIT_H // 2 - TH // 2; y1 = DIGIT_CYS[2] + DIGIT_H // 2 + TH // 2
-GRID, rnd, r = [], random.Random(7), 0
+# Every tile that shows inside a digit gets its OWN video (user, 9 Dec: "videos are repeating in
+# the 2026"). Cells are ranked by how much digit they hold; the visible ones take distinct loops,
+# and only slivers (<12% digit) borrow a loop, from the far side of the frame.
+UNION = np.max(np.stack(glyph), axis=0)
+y0 = DIGIT_CYS[0] - DIGIT_H // 2 - 20; y1 = DIGIT_CYS[2] + DIGIT_H // 2 + 20
+cells, r = [], 0
 for y in range(y0, y1, TH + GAP):
     off = -(TW // 2) * (r % 2)
-    for x in range(off - 4, W, TW + GAP):
-        GRID.append((x, y, rnd.choice(TILES), rnd.randint(0, 90)))
+    for x in range(off, W, TW + GAP):
+        cov = UNION[max(y, 0):min(y + TH, H), max(x, 0):min(x + TW, W)].mean()
+        if cov > 0.005: cells.append((cov, x, y))
     r += 1
-# no two neighbours on the same loop: reshuffle a few times
-for _ in range(6):
-    for i in range(1, len(GRID)):
-        if GRID[i][2] == GRID[i - 1][2]:
-            x, y, _d, o = GRID[i]; GRID[i] = (x, y, rnd.choice(TILES), o)
+cells.sort(reverse=True)
+rnd = random.Random(7); pool = TILES[:]; rnd.shuffle(pool)
+GRID, main = [], [c for c in cells if c[0] >= 0.12]
+assert len(main) <= len(pool), f"{len(main)} visible tiles but only {len(pool)} distinct videos"
+for (cov, x, y), d in zip(main, pool):
+    GRID.append((x, y, d, rnd.randint(0, 90)))
+for cov, x, y in cells[len(main):]:
+    far = max(GRID, key=lambda g: (g[0] - x) ** 2 + (g[1] - y) ** 2)
+    GRID.append((x, y, far[2], rnd.randint(0, 90)))
+print(f"tiles: {len(main)} distinct + {len(cells) - len(main)} slivers, from {len(pool)} videos")
 def tilewall(f):
     im = Image.new("RGB", (W, H), (12, 12, 12))
     for x, y, d, o in GRID:
