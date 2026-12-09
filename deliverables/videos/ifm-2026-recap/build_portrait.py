@@ -50,7 +50,8 @@ def step_level(steps, f):
     return prev
 DIGIT_CX = [300, 780, 300, 780]; DIGIT_CYS = [500, 500, 1320, 1320]; DIGIT_H = 760   # "20" over "26"
 # opening cuts slowed (user, 8 Dec): the reference's 5-6 frame flurry is now ~one shot per beat
-CUTS = [230, 245, 262, 279, 290, 304, 342, 353, 364, 401, 410, 419, 431, 438, 453, 462, 478, 492, 506, 518, 533, 548, 575, 589, 603, 616, 631, 645,
+CUTS = [230, 279,   # 230-279: the orbit shot, held 1.6 s (user, 9 Dec)
+         290, 304, 342, 353, 364, 401, 410, 419, 431, 438, 453, 462, 478, 492, 506, 518, 533, 548, 575, 589, 603, 616, 631, 645,
         660, 673, 686, 702, 714, 728, 740, 754, 769, 784, 798, 811, 825, 839, 851, 867, 881, TOTAL]
 POPS = {   # shot start -> [(frame it appears, (x0, y0, x1, y1))], as in the reference
     304: [(318, (500, 260, 1030, 640)), (321, (60, 600, 560, 980)),
@@ -137,7 +138,10 @@ by_len = sorted(range(len(shots)), key=lambda i: -(shots[i][1] - shots[i][0]))
 CERT_SLOTS = [i for i, (a, b) in enumerate(shots) if a < 825][-len(CERTS):]
 clip_slots = (set(by_len[:len(CLIPS) + len(CERTS)]) | {i for i, s in enumerate(shots) if s[0] in POPS}) - set(CERT_SLOTS)
 used, prev, plan = set(), None, []
+OPENER = "x_orbit" if "x_orbit" in CLIPS else None      # Hiral + orbiting logos opens the slideshow
 for i, (a, b) in enumerate(shots):
+    if i == 0 and OPENER:
+        used.add(OPENER); prev = OPENER; plan.append(OPENER); continue
     if i in CERT_SLOTS:
         if i == CERT_SLOTS[-1] and CERT_LAST in CERTS: pick = CERT_LAST
         else:
