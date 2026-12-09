@@ -64,12 +64,12 @@ STICKER_AT = (811, 819)  # shot start, frame the sticker lands
 
 # ---------------------------------------------------------------- media
 LOOKS = {   # faces + Hiral with the group (user, 8 Dec); adults only; one of each near-duplicate
-    "lounge": [80, 773, 102, 106, 1130, 112, 517],
+    "lounge": [80, 102, 106, 112, 517],   # 773 ~ 80, 1130 ~ 102: near-duplicates out (9 Dec)
     "cert": [363, 1155, 1153, 365, 865, 1158, 1161, 362],
-    "board": [3, 167, 192, 809, 834, 855],
-    "red": [1028, 1041, 1114],
-    "green": [645, 1116, 1056],
-    "goa": [253, 1012, 252, 1010],
+    "board": [3, 167, 192, 809, 855, 91],   # 834 ~ 167 out (9 Dec)
+    "red": [1028, 1041, 1114, 1108],
+    "green": [645],                       # 1116 / 1056 were near-duplicates of 645
+    "goa": [253, 252, 1010],               # 1012 ~ 253 out (9 Dec)
     "eo": [337, 501, 503, 869],
     "huddle": [790, 110, 1017],
     "solo": [522, 576, 69],
