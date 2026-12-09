@@ -91,11 +91,7 @@ const ITEMS=['Mutual funds','SIPs','Stocks','Gold','Retirement','Tax','Insurance
 const STAGES=['Scared','Curious','Learning','Investing','Confident'];
 const CAPS=['my book','jargon, decoded','jargon, decoded','jargon, decoded','11 classroom games','11 classroom games','11 classroom games','11 classroom games','11 classroom games','11 classroom games'];
 function cardHTML(k){
-  if(k===0)return `<div class="card" style="left:150px;top:0;width:600px;height:600px;border-radius:14px 34px 34px 14px;background:#20486b;box-shadow:inset 26px 0 40px -30px #000, 0 30px 60px rgba(0,0,0,.35)">
-   <div style="position:absolute;left:52px;top:84px;width:496px;font-family:Lora;font-style:italic;font-weight:700;font-size:74px;line-height:1.05;color:#f7faf9">Investing for Mummies</div>
-   <div style="position:absolute;left:52px;top:348px;width:120px;height:4px;background:#2a9d8f"></div>
-   <div style="position:absolute;left:52px;top:380px;font-family:Nunito;font-weight:800;font-size:24px;letter-spacing:5px;color:#bde9e4">THE BOOK</div>
-   <div style="position:absolute;left:52px;top:430px;font-family:Nunito;font-weight:600;font-size:30px;color:#f7faf9">Hiral Goel</div></div>`;
+  if(k===0)return `<div class="card" style="left:0;top:-60px;width:900px;height:720px;box-shadow:0 30px 60px rgba(0,0,0,.35)"><img src="assets/book_crop.jpg" style="object-position:50% 50%"></div>`;
   const SP=[['SIP','a fixed amount, every month,<br>on autopilot.'],['NAV','the price of one unit<br>of a fund.'],['Compounding','your returns start<br>earning returns.']];
   if(k<=3){const [w,d]=SP[k-1];return `<div class="card" style="left:0;top:40px;width:900px;height:520px;background:#fbfdfc">
    <div style="position:absolute;left:0;top:0;width:12px;height:520px;background:#2a9d8f"></div>
