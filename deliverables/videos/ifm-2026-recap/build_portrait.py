@@ -82,9 +82,12 @@ CLASS = [c for c in ["c12", "c17", "c19", "c22", "c28", "c31"] if os.path.isdir(
 CLIPS = COLOUR + CLASS
 LOOKS["anim"] = COLOUR; LOOKS["classclip"] = CLASS; LOOKS["clip"] = CLIPS
 LOOK_OF = {i: k for k, L in LOOKS.items() if k != "clip" for i in L}
-# certificate wall (user, 9 Dec: more certificates): the 4 pop-in cards at 12 s are all graduations
-CERT_WALL = [i for i in [363, 865, 1161, 1153] if i in HAVE]
-PHOTOS = [i for k, L in LOOKS.items() if k not in ("clip", "anim", "classclip") for i in L if i not in CERT_WALL]
+# certificates close the reel (user, 9 Dec): the last 9 shots before the logo are all graduations,
+# ending on the newest batch (1217, Nov) right before the tree logo
+CERTS = [i for i in LOOKS["cert"] if i in HAVE]
+CERT_LAST = 1217
+CERT_WALL = []
+PHOTOS = [i for k, L in LOOKS.items() if k not in ("clip", "anim", "classclip", "cert") for i in L]
 
 def font(sz): return ImageFont.truetype(FONT, sz)
 def ease(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
@@ -131,9 +134,16 @@ def contrast(a, b):
 shots = [(CUTS[i], CUTS[i + 1]) for i in range(len(CUTS) - 1)]
 # the longest shots (and the ones carrying pop-ins) get the class clips: the reference's are video
 by_len = sorted(range(len(shots)), key=lambda i: -(shots[i][1] - shots[i][0]))
-clip_slots = set(by_len[:len(CLIPS)]) | {i for i, s in enumerate(shots) if s[0] in POPS}
+CERT_SLOTS = [i for i, (a, b) in enumerate(shots) if a < 825][-len(CERTS):]
+clip_slots = (set(by_len[:len(CLIPS) + len(CERTS)]) | {i for i, s in enumerate(shots) if s[0] in POPS}) - set(CERT_SLOTS)
 used, prev, plan = set(), None, []
 for i, (a, b) in enumerate(shots):
+    if i in CERT_SLOTS:
+        if i == CERT_SLOTS[-1] and CERT_LAST in CERTS: pick = CERT_LAST
+        else:
+            cands = [c for c in CERTS if c not in used and c != CERT_LAST]
+            cands.sort(key=lambda it: -contrast(prev, it)); pick = cands[0]
+        used.add(pick); prev = pick; plan.append(pick); continue
     want_clip = i in clip_slots and len([u for u in used if isinstance(u, str)]) < len(CLIPS)
     cands = [it for it in (CLIPS if want_clip else PHOTOS) if it not in used
              and (prev is None or LOOK_OF.get(it) != LOOK_OF.get(prev))]
@@ -146,9 +156,10 @@ spare = []                                                       # pop-in cards:
 while any(_left.values()):                                       # round-robin so one shot's cards
     for k in list(_left):                                        # come from different rooms
         if _left[k]: spare.append(_left[k].pop(0))
-assert sum(len(v) for k, v in POPS.items() if k != 364) <= len(spare), "not enough unique photos"
+assert sum(len(v) for v in POPS.values()) <= len(spare), "not enough unique photos"
 assert len(set(plan)) == len(plan), "repeat in shot plan"
-_all = [x for x in plan if not isinstance(x, str)] + spare[:sum(len(v) for k, v in POPS.items() if k != 364)] + CERT_WALL
+_all = [x for x in plan if not isinstance(x, str)] + spare[:sum(len(v) for v in POPS.values())]
+assert all(c in plan for c in CERTS), "a certificate photo was left out"
 assert len(set(_all)) == len(_all), "a photo would appear twice"
 
 # ---------------------------------------------------------------- "2026": glyphs and stroke order
@@ -256,7 +267,7 @@ pop_cards = {}
 for si, ((a, b), it) in enumerate(zip(shots, plan)):
     n = b - a
     if a in POPS:
-        src = CERT_WALL if a == 364 else spare
+        src = spare
         pop_cards[a] = [(t, box, framed(src.pop(0), box[2] - box[0], box[3] - box[1], 3 if j % 2 else -3))
                         for j, (t, box) in enumerate(POPS[a])]
     for k in range(n):
