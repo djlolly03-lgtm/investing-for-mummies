@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wills & Trusts Workshop – Deck Review Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#234a5e; --navy-dk:#1a3a4c; --sage:#79a89e; --sage-lt:#e3efec; --mint:#eef6f4;
+  --leaf:#5b8f5e; --gold:#d6a23e; --gold-lt:#fbf1dc; --coral:#c8664f; --coral-lt:#f8e4de;
+  --ink:#24343d; --muted:#5f7680; --line:#d7e4e1; --cream:#f8fbfa;
+}
+@page{size:A4;margin:16mm 14mm 18mm 14mm}
+@page cover{margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;color:var(--ink);font-size:10.4pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:'Lora',serif;margin:0}
+
+/* ---------- cover ---------- */
+.cover{page:cover;height:297mm;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.cover-top{background:#fff;padding:13mm 16mm 8mm}
+.cover-top img{height:26mm}
+.cover-band{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dk) 60%,#2f5f63 100%);color:#fff;padding:11mm 16mm 10mm;position:relative}
+.cover-band:after{content:"";position:absolute;left:16mm;bottom:0;width:38mm;height:3px;background:var(--gold)}
+.eyebrow{font-weight:800;letter-spacing:.18em;font-size:8.6pt;text-transform:uppercase;color:var(--sage)}
+.cover-band h1{font-size:27pt;line-height:1.12;margin:3mm 0 4mm;font-style:italic}
+.cover-band p{margin:0;font-size:12pt;color:#dce9e6;max-width:150mm}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;padding:7mm 16mm 0}
+.meta div{background:var(--mint);border-radius:3mm;padding:4mm 4.5mm;border-top:3px solid var(--sage)}
+.meta div.hl{background:var(--gold-lt);border-top-color:var(--gold)}
+.meta b{display:block;font-size:7.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:1mm}
+.meta span{font-weight:800;color:var(--navy);font-size:10.6pt;line-height:1.3}
+.cover-body{padding:7mm 16mm 0;flex:1}
+.cover-body h2{font-size:15pt;color:var(--navy);margin-bottom:4mm}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:3.2mm}
+.rule{display:flex;gap:3.5mm;align-items:flex-start;border:1px solid var(--line);border-radius:3mm;padding:3mm 4mm;background:#fff}
+.rule .n{flex:0 0 8mm;height:8mm;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:10pt}
+.rule b{color:var(--navy);display:block;font-size:10.4pt}
+.rule small{color:var(--muted);font-size:9pt;line-height:1.35;display:block}
+.rule.wide{grid-column:1/-1;background:var(--gold-lt);border-color:#efdcb2}
+.rule.wide .n{background:var(--gold)}
+.cover-foot{padding:6mm 16mm 10mm;display:flex;justify-content:space-between;align-items:flex-end;color:var(--muted);font-size:8.4pt}
+.cover-foot .tag{font-family:'Lora',serif;font-style:italic;color:var(--sage);font-size:10pt}
+
+/* ---------- sections ---------- */
+.sec-head{display:flex;align-items:center;gap:5mm;margin:0 0 4mm;padding-bottom:3mm;border-bottom:2px solid var(--line)}
+.sec-head .day{background:var(--navy);color:#fff;font-weight:900;border-radius:3mm;padding:2.5mm 4mm;font-size:9pt;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.sec-head h2{font-size:19pt;color:var(--navy);font-style:italic}
+.sec-head .who{margin-left:auto;text-align:right;color:var(--muted);font-size:9pt;font-weight:700}
+.sec-head .who b{display:block;color:var(--navy);font-size:11pt}
+.intro{background:var(--cream);border-left:3px solid var(--sage);padding:3mm 4mm;margin-bottom:4mm;color:var(--muted);font-size:9.6pt}
+.day2{page-break-before:always}
+
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:9.7pt}
+thead th{background:var(--navy);color:#fff;text-align:left;font-weight:800;font-size:8.4pt;letter-spacing:.08em;text-transform:uppercase;padding:2.6mm 3mm}
+thead th:first-child{border-top-left-radius:2.5mm}
+thead th:last-child{border-top-right-radius:2.5mm}
+tbody td{padding:2.8mm 3mm;vertical-align:top;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even) td{background:#f6faf9}
+tbody tr{page-break-inside:avoid}
+td.num{width:8mm;color:var(--sage);font-weight:900;font-size:11pt}
+td.slide{width:40mm;font-weight:800;color:var(--navy)}
+td.tagc{width:22mm}
+td ul{margin:1mm 0 0;padding-left:4.2mm}
+td li{margin:.6mm 0}
+.chip{display:inline-block;font-size:7.2pt;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border-radius:10mm;padding:.8mm 2.4mm;white-space:nowrap}
+.c-cut{background:var(--coral-lt);color:#a54a35}
+.c-new{background:#e1efe0;color:#3f7342}
+.c-move{background:#e3ecf3;color:#2c5878}
+.c-merge{background:#ece6f4;color:#5d4a86}
+.c-simp{background:var(--sage-lt);color:#3e7268}
+.c-rework{background:var(--gold-lt);color:#8d6618}
+.c-keep{background:#eef1f2;color:#4f6670}
+.c-fix{background:#fde9cf;color:#995a12}
+.check{display:inline-block;margin-top:1.4mm;background:var(--gold-lt);border:1px dashed var(--gold);border-radius:2mm;padding:.8mm 2.4mm;font-weight:800;font-size:8.6pt;color:#8d6618}
+.say{font-family:'Lora',serif;font-style:italic;color:var(--navy)}
+
+/* ---------- next steps ---------- */
+.next{margin-top:9mm;page-break-inside:avoid}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.card{border:1px solid var(--line);border-radius:3mm;padding:4.5mm 5mm;background:#fff}
+.card h3{font-size:12.5pt;color:var(--navy);margin-bottom:2.5mm}
+.card ol,.card ul{margin:0;padding-left:5mm}
+.card li{margin:1.4mm 0}
+.date-card{background:linear-gradient(135deg,var(--navy),var(--navy-dk));color:#fff;border:none}
+.date-card h3{color:var(--sage)}
+.date-card .big{font-family:'Lora',serif;font-size:24pt;font-style:italic;line-height:1.15;margin:1mm 0 2mm}
+.date-card p{margin:1.5mm 0;color:#dce9e6}
+.legend{display:flex;flex-wrap:wrap;gap:2mm;margin-top:3mm}
+.foot-note{margin-top:7mm;font-size:8.6pt;color:var(--muted);border-top:1px solid var(--line);padding-top:3mm;display:flex;align-items:center;gap:4mm}
+.foot-note img{height:11mm}
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="cover">
+  <div class="cover-top"><img src="logo-alpha.png" alt="Investing for Mummies"></div>
+  <div class="cover-band">
+    <div class="eyebrow">Succession planning workshop · Deck review</div>
+    <h1>Wills &amp; Trusts:<br>changes before the next run-through</h1>
+    <p>Changes agreed in the review on 10 December 2026, slide by slide, for both sessions.</p>
+  </div>
+  <div class="meta">
+    <div><b>Format</b><span>2 sessions<br>~2 hours each</span></div>
+    <div><b>Day 1 · Wills</b><span>Mithuni</span></div>
+    <div><b>Day 2 · Trusts</b><span>Shweta</span></div>
+    <div class="hl"><b>Next review</b><span>Tue 15 Dec<br>11:00 am</span></div>
+  </div>
+  <div class="cover-body">
+    <h2>Rules for every slide</h2>
+    <div class="rules">
+      <div class="rule"><div class="n">1</div><div><b>Plain word first</b><small>Legal word in brackets the first time only, e.g. owner (settlor), without a will (intestate). After that, only the plain word.</small></div></div>
+      <div class="rule"><div class="n">2</div><div><b>Keywords on the slide</b><small>Say the rest out loud. Break long sentences into short bullets. Reading and listening at once loses people.</small></div></div>
+      <div class="rule"><div class="n">3</div><div><b>Number every checklist</b><small>Students take notes and want to leave with "these 5 things to do".</small></div></div>
+      <div class="rule"><div class="n">4</div><div><b>No new jargon</b><small>Every new word brings a question. Ten new words and the session is gone. Focus beats completeness.</small></div></div>
+      <div class="rule"><div class="n">5</div><div><b>Repeat two hooks</b><small>A nominee is <i>not</i> the owner. Without a will, your mother-in-law gets an equal share.</small></div></div>
+      <div class="rule"><div class="n">6</div><div><b>No sales pitch</b><small>Keep the session neutral. If people ask for help afterwards, Mithuni's firm can advise.</small></div></div>
+      <div class="rule wide"><div class="n">7</div><div><b>End with an action</b><small class="say">"Go home tonight and check the nominations on your bank accounts, mutual funds and demat accounts."</small></div></div>
+    </div>
+  </div>
+  <div class="cover-foot">
+    <span>Investing for Mummies · Internal working notes, not for circulation</span>
+    <span class="tag">Nurturing financially confident women</span>
+  </div>
+</section>
+
+<!-- ===================== DAY 1 ===================== -->
+<section>
+  <div class="sec-head">
+    <div class="day">Day 1</div>
+    <h2>Wills</h2>
+    <div class="who"><b>Mithuni</b>Presenter</div>
+  </div>
+  <div class="intro">Overall: the second half (what to do, what goes wrong) is the most useful part, so keep it. The early theory slides need cutting and plainer words.</div>
+  <table>
+    <thead><tr><th>#</th><th>Slide</th><th>Action</th><th>What to change</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="slide">Tools for succession planning</td><td class="tagc"><span class="chip c-cut">Cut</span></td>
+        <td>Keep only <b>wills</b> and <b>private trusts</b>. Remove insurance and nomination. Gift deed, family arrangement and joint ownership move to one "other tools" slide after trusts, one line each.</td></tr>
+      <tr><td class="num">2</td><td class="slide">Nomination</td><td class="tagc"><span class="chip c-move">Move</span></td>
+        <td>Becomes the closing call to action: <span class="say">"Go home and check your nominations."</span></td></tr>
+      <tr><td class="num">3</td><td class="slide">Estate folder</td><td class="tagc"><span class="chip c-new">New slide</span></td>
+        <td>Add a title slide: <b>"Step 1: Create your estate folder"</b>. Move legal documents to the end of the list, where they lead into wills. Delete guardianship letters.</td></tr>
+      <tr><td class="num">4</td><td class="slide">What to do after a death</td><td class="tagc"><span class="chip c-simp">Simplify</span></td>
+        <td>Walk through the map one step at a time. Link "identify assets and loans" back to the estate folder. Explain executor, joint holder and nominee in one line each, then say "more on this later".</td></tr>
+      <tr><td class="num">5</td><td class="slide">Amazon parcel graphic</td><td class="tagc"><span class="chip c-rework">Rework</span></td>
+        <td>Reveal it in 4 builds: the delivery route first, then who's who. <b>Bank</b> = delivery person, <b>nominee</b> = watchman, <b>legal heir</b> = owner.</td></tr>
+      <tr><td class="num">6</td><td class="slide">Nominee, beneficiary, legal heir</td><td class="tagc"><span class="chip c-merge">Merge</span></td>
+        <td>Merge the three "can they overlap?" boxes into one slide: <b>"Yes, they can overlap."</b> Make this the big moment: most people think adding a nominee is enough. It isn't.</td></tr>
+      <tr><td class="num">7</td><td class="slide">Types of succession</td><td class="tagc"><span class="chip c-simp">Reword</span></td>
+        <td>Title them <b>"With a will"</b> and <b>"Without a will"</b>. Under "without a will", branch by religion, styled like the Hindu inheritance chart.</td></tr>
+      <tr><td class="num">8</td><td class="slide">Muslim law</td><td class="tagc"><span class="chip c-keep">Facts only</span></td>
+        <td>State the law and stop: only one-third can be left by will, and a son gets twice a daughter's share. No names or examples of real families, and no comment on current trends.</td></tr>
+      <tr><td class="num">9</td><td class="slide">Hindu law, no will</td><td class="tagc"><span class="chip c-keep">Keep</span></td>
+        <td>Stress that the mother gets an equal share. Add the 2005 change giving daughters equal rights, plus one real or celebrity case.</td></tr>
+      <tr><td class="num">10</td><td class="slide">Letters of administration and succession certificate</td><td class="tagc"><span class="chip c-rework">Rework</span></td>
+        <td>Replace with a flowchart: <b>"A dies without a will: what might you be asked for?"</b>, by asset type. Say it depends on the value and on the bank or authority. With a nominee you may need nothing.
+        <br><span class="check">Mithuni to confirm how the two documents differ</span></td></tr>
+      <tr><td class="num">11</td><td class="slide">Who needs a will</td><td class="tagc"><span class="chip c-new">Add</span></td>
+        <td>Add a statistic or real story of women hurt by a missing will, to create urgency.</td></tr>
+      <tr><td class="num">12</td><td class="slide">What makes a will valid</td><td class="tagc"><span class="chip c-simp">Reword</span></td>
+        <td>Move stamp duty later. Write "the person who makes the will", not "testator".</td></tr>
+      <tr><td class="num">13</td><td class="slide">Types of wills</td><td class="tagc"><span class="chip c-cut">Cut</span></td>
+        <td>Remove joint, mutual, reciprocal and privileged wills. They're rarely recommended and the process is the same.</td></tr>
+      <tr><td class="num">14</td><td class="slide">Clauses in a will</td><td class="tagc"><span class="chip c-fix">Fix</span></td>
+        <td>Change the guardian age from <b>12 to 18</b>. For the clause covering everything else (residuary clause), say "Indian succession law", not "intestate".</td></tr>
+      <tr><td class="num">15</td><td class="slide">Mistakes in a will</td><td class="tagc"><span class="chip c-rework">Rework</span></td>
+        <td>Rename to <b>"Mistakes to avoid in a will"</b>.
+          <ul><li>New intro slide: some mistakes are <b>illegal</b> and some are only <b>suspicious</b> (use a magnifying glass).</li>
+          <li>Split the illegal ones into 3 numbered slides (conditions, people, assets), each with a flowchart.</li>
+          <li>Plain words for the suspicious ones: "not of sound mind", "pressure or fraud".</li></ul></td></tr>
+      <tr><td class="num">16</td><td class="slide">Sanjay Kapoor case</td><td class="tagc"><span class="chip c-keep">Make it fun</span></td>
+        <td>Animate it step by step, because this is the story people remember. Write "as heirs", not "class 1". Label Rani "(mother)" and use Priya Sachdev consistently.</td></tr>
+      <tr><td class="num">17</td><td class="slide">Living will</td><td class="tagc"><span class="chip c-simp">Cut down</span></td>
+        <td>Essentials only: why it's separate from a normal will, keep a copy with your spouse or family, and get one done for your parents.</td></tr>
+      <tr><td class="num">18</td><td class="slide">Family arrangement / TVS dispute</td><td class="tagc"><span class="chip c-move">Move</span></td>
+        <td>Move to the handout or to the one-line "other tools" slide.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== DAY 2 ===================== -->
+<section class="day2">
+  <div class="sec-head">
+    <div class="day">Day 2</div>
+    <h2>Private trusts</h2>
+    <div class="who"><b>Shweta</b>Presenter</div>
+  </div>
+  <div class="intro">Overall: people already know roughly what a will is, but not a trust. Spend the first slides on <b>why</b> and <b>for whom</b> before going into how it works.</div>
+  <table>
+    <thead><tr><th>#</th><th>Slide</th><th>Action</th><th>What to change</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="slide">Agenda</td><td class="tagc"><span class="chip c-cut">Cut</span></td>
+        <td>Drop it. Open with <b>"Is a will enough?"</b> to follow on from Day 1. Add inheritance or estate tax as a reason families are turning to trusts.</td></tr>
+      <tr><td class="num">2</td><td class="slide">What a trust is</td><td class="tagc"><span class="chip c-new">New</span></td>
+        <td>Cover what a trust is, who needs one, why and who can make one, in the same frame as the term-insurance explainer. Say early that a trust is usually for <b>younger people you want to protect</b>, not for yourself.</td></tr>
+      <tr><td class="num">3</td><td class="slide">The three parties</td><td class="tagc"><span class="chip c-simp">Reword</span></td>
+        <td><b>Owner (settlor)</b>, then just "owner". Trustee = <b>manages and distributes</b>. Do the same for every legal word.</td></tr>
+      <tr><td class="num">4</td><td class="slide">Owner as trustee</td><td class="tagc"><span class="chip c-simp">Simplify</span></td>
+        <td>One line: <span class="say">"Possible, but not the most tax-efficient."</span> Skip the tax maths unless asked.</td></tr>
+      <tr><td class="num">5</td><td class="slide">Choosing a trustee</td><td class="tagc"><span class="chip c-new">New slide</span></td>
+        <td>A family member or a professional (bank or CA)? Pros and cons: cost, trust and oversight. This helps people decide.</td></tr>
+      <tr><td class="num">6</td><td class="slide">What makes a trust valid</td><td class="tagc"><span class="chip c-rework">Rework</span></td>
+        <td>Delete the summary slide of 5 headings. Title it <b>"Essentials of a valid trust"</b>, numbered 1 to 5. For each, give the rule as a bullet, then a ✗ and a ✓ example with the key words circled. Use one consistent bank-account example (e.g. HDFC).</td></tr>
+      <tr><td class="num">7</td><td class="slide">Moving assets into the trust</td><td class="tagc"><span class="chip c-merge">Merge</span></td>
+        <td>Merge with the suitcase slide and use a fly-in/fly-out animation for each asset. Property goes in by <b>gift deed only</b>: drop sale and conveyance deeds unless someone asks. Mention stamp duty and registration.
+        <br><span class="check">Recheck the insurance nominee and beneficiary point</span></td></tr>
+      <tr><td class="num">8</td><td class="slide">Steps to set up</td><td class="tagc"><span class="chip c-simp">Simplify</span></td>
+        <td>Keywords only: <b>Plan → Write trust deed → Stamp, sign, register → Open bank account → Run it (filings)</b>.</td></tr>
+      <tr><td class="num">9</td><td class="slide">Example trusts</td><td class="tagc"><span class="chip c-merge">Merge</span></td>
+        <td>One slide, <b>"Situations where a trust helps"</b>: college fund, inheritance tax, a child who needs lifelong support. Don't repeat the process for each. Use images with labelled arrows instead of text. Give inheritance tax a one-line intro with the US and UK rates.</td></tr>
+      <tr><td class="num">10</td><td class="slide">Disabled-son example</td><td class="tagc"><span class="chip c-keep">Use as quiz</span></td>
+        <td>The audience names the owner and the trustee. Then explain why a trust beats a will here:
+          <ul><li>Staggered payouts, not one lump sum</li><li>Protection from people taking advantage</li><li>A yearly increase to cover inflation</li><li>The elder sibling can't dispute it, and the younger one isn't left at a sibling's mercy</li></ul></td></tr>
+      <tr><td class="num">11</td><td class="slide">Types of trust</td><td class="tagc"><span class="chip c-simp">Simplify</span></td>
+        <td>Use bullets. Reuse the pizza for both fixed and discretionary trusts and <b>circle who holds the power</b> (owner or trustee). Say the types can be combined. In a divorce, a fixed share can be claimed but a discretionary one can't.</td></tr>
+      <tr><td class="num">12</td><td class="slide">Optional</td><td class="tagc"><span class="chip c-new">Idea</span></td>
+        <td>A trust built around particular people vs one built around a single asset.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== NEXT STEPS ===================== -->
+<section class="next">
+  <div class="sec-head">
+    <div class="day">Next</div>
+    <h2>Before Tuesday</h2>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>To do</h3>
+      <ol>
+        <li>Revise both decks using this list.</li>
+        <li><b>Mithuni:</b> confirm how a succession certificate differs from letters of administration.</li>
+        <li>Find a statistic or real story of women hurt by a missing will.</li>
+        <li>Find a real case for daughters' equal rights since 2005.</li>
+        <li>Start the handout: estate-folder checklist, a flowchart by asset type, a nominations checklist.</li>
+        <li>Practise the talking points slide by slide. Expect the order to change again as questions come up.</li>
+      </ol>
+    </div>
+    <div class="card date-card">
+      <h3>Next review</h3>
+      <div class="big">Tuesday 15 December<br>11:00 am</div>
+      <p>Bring the revised drafts and walk through them.</p>
+      <p>Shweta is away from 18 December, so changes need to be done before then.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:5mm">
+    <h3>Key to the action tags</h3>
+    <div class="legend">
+      <span class="chip c-cut">Cut</span><span class="chip c-new">New / Add</span><span class="chip c-move">Move</span><span class="chip c-merge">Merge</span><span class="chip c-simp">Simplify / Reword</span><span class="chip c-rework">Rework</span><span class="chip c-fix">Fix</span><span class="chip c-keep">Keep</span>
+    </div>
+  </div>
+  <div class="foot-note"><img src="logo-alpha.png" alt=""><span>Investing for Mummies · Notes from the deck review on 10 December 2026 · Internal, for the presenters only.</span></div>
+</section>
+
+</body>
+</html>

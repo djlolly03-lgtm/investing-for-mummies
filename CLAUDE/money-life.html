@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Money Life — Investing for Mummies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --teal:#2a9d8f; --teal-dk:#1f7d72; --navy:#1a3a5c; --navy-dk:#0f2740;
+  --gold:#c9a84c; --gold-dk:#a8862e; --gold-lt:#f6e7bf; --coral:#e07a3f;
+  --cream:#f7faf9; --mint:#bde9e4; --mint-lt:#e6f4f1; --muted:#4d6f7c; --line:#dfe9e6;
+  --serif:'Lora',Georgia,serif; --sans:'Nunito',system-ui,sans-serif;
+  --shadow:0 8px 24px rgba(26,58,92,.08);
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+html,body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--sans)}
+button,input{font:inherit;color:inherit}
+.pad{padding-left:clamp(16px,2.5vw,40px);padding-right:clamp(16px,2.5vw,40px)}
+nav{position:sticky;top:0;z-index:30;height:66px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:var(--serif);font-weight:700;font-size:20px}
+.brand img{width:38px;height:38px}
+.brand small{display:block;font-family:var(--sans);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dk)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 20px;border-radius:100px;border:2px solid var(--mint);background:#fff;font-weight:900;font-size:16px;color:var(--navy);text-decoration:none;cursor:pointer}
+.btn{min-height:56px;padding:0 28px;border-radius:18px;border:0;background:var(--teal);color:#fff;font-weight:900;font-size:19px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn:disabled{background:#b8cbd0;cursor:not-allowed}
+.btn.navy{background:var(--navy)}
+.btn.soft{background:var(--mint-lt);color:var(--navy)}
+.btn:focus-visible,.pill:focus-visible,.ic:focus-visible,.pin:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.eyebrow{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dk)}
+h1{font-family:var(--serif);font-size:clamp(34px,4.4vw,54px);line-height:1.08;margin:8px 0 0}
+h1 em{color:var(--teal);font-style:italic}
+.lede{margin:10px 0 0;max-width:62ch;font-size:19px;line-height:1.5;color:#33536b}
+.view{display:none;padding-top:26px;padding-bottom:30px}
+.view.on{display:block;animation:fade .35s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.steps{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:900;color:var(--muted);margin-bottom:6px}
+.steps b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--navy);font-size:14px}
+.steps .now b{background:var(--teal);color:#fff}
+.steps .now{color:var(--navy)}
+
+/* ---------- step 1: the sheet ---------- */
+.sheet{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:visible}
+.shead,.srow{display:grid;grid-template-columns:110px minmax(180px,1.6fr) minmax(150px,1.1fr) 130px 150px minmax(150px,1.1fr) 56px;gap:14px;align-items:center;padding:14px 22px}
+.shead{border-bottom:2px solid var(--line);font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:18px}
+.srow{border-bottom:1px solid var(--line);position:relative}
+.srow:last-child{border-bottom:0}
+.ic{width:96px;height:96px;border-radius:22px;border:2px dashed var(--mint);background:var(--cream);display:grid;place-items:center;cursor:pointer;padding:4px}
+.ic img{width:84px;height:84px;object-fit:contain}
+.ic span{font-size:13px;font-weight:900;color:var(--teal-dk);text-align:center;line-height:1.2}
+.ic.set{border-style:solid;border-color:transparent;background:none}
+.in{display:flex;align-items:center;height:56px;border:2px solid var(--line);border-radius:14px;padding:0 12px;background:var(--cream)}
+.in:focus-within{border-color:var(--teal);background:#fff}
+.in span{font-weight:900;color:var(--muted);font-size:18px}
+.in input{border:0;background:none;outline:0;width:100%;min-width:0;font-weight:800;font-size:20px;padding:0 6px}
+.in input::placeholder{color:#b9c9ce;font-weight:600;font-style:italic;font-size:16px}
+.srow.miss .need{border-color:var(--coral);background:#fff4ee}
+.warn{margin-top:12px;font-size:17px;font-weight:800;color:#a4511f;display:none}
+.warn.show{display:block}
+.sub{display:block;margin-top:5px;font-size:14px;font-weight:800;color:var(--gold-dk);min-height:18px}
+.rm{width:48px;height:48px;border-radius:50%;border:0;background:var(--cream);color:var(--muted);font-weight:900;font-size:18px;cursor:pointer}
+.rm:hover{background:#fde7da;color:#a4511f}
+.lbl{display:none;font-size:12.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.palette{position:absolute;z-index:20;left:16px;top:calc(100% - 8px);background:#fff;border-radius:22px;box-shadow:0 20px 44px rgba(15,39,64,.25);padding:14px;display:grid;grid-template-columns:repeat(4,96px);gap:8px}
+.palette button{border:2px solid transparent;background:var(--cream);border-radius:18px;cursor:pointer;padding:6px 4px;font-size:14px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px}
+.palette button:hover,.palette button:focus-visible{border-color:var(--teal);outline:0}
+.palette img{width:66px;height:66px;object-fit:contain}
+.sfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.addrow{min-height:56px;padding:0 24px;border-radius:18px;border:2px dashed var(--teal);background:#fff;color:var(--teal-dk);font-weight:900;font-size:18px;cursor:pointer}
+.tot{display:flex;gap:26px;flex-wrap:wrap;font-size:16px;font-weight:800;color:var(--muted)}
+.tot b{display:block;font-family:var(--serif);font-size:26px;color:var(--navy)}
+.note{margin-top:14px;font-size:15px;color:var(--muted);font-weight:700}
+@media(max-width:1100px){
+  .shead{display:none}
+  .srow{grid-template-columns:96px 1fr 1fr;grid-template-areas:"ic nm nm" "ic co yr" "in sv sv";padding:18px 16px;gap:12px}
+  .srow>.c-ic{grid-area:ic}.srow>.c-nm{grid-area:nm}.srow>.c-co{grid-area:co}.srow>.c-in{grid-area:in}.srow>.c-yr{grid-area:yr}.srow>.c-sv{grid-area:sv}
+  .srow>.c-rm{position:absolute;top:10px;right:10px}
+  .srow .c-nm{padding-right:54px}
+  .lbl{display:block}
+  .palette{grid-template-columns:repeat(4,1fr);right:16px}
+}
+@media(max-width:520px){.srow{grid-template-columns:1fr 1fr;grid-template-areas:"ic nm" "co co" "yr in" "sv sv"}.ic{width:80px;height:80px}.ic img{width:70px;height:70px}}
+
+/* ---------- step 2: the roadmap ---------- */
+.mapwrap{position:relative;margin-top:20px;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(15,39,64,.18);background:#cfeee8}
+.scroller{overflow-x:auto;overflow-y:hidden}
+#world{display:block;width:100%;min-width:1000px;height:auto}
+.pin{cursor:pointer}
+.pin .pop{transform-box:fill-box;transform-origin:50% 100%;opacity:0}
+.pin.in .pop{animation:popin .6s cubic-bezier(.2,1.6,.4,1) forwards}
+.pin.in .breathe{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.4s 1s ease-in-out infinite}
+.pin:hover .card{fill:#fff8e3}
+@keyframes popin{0%{opacity:0;transform:scale(.2) translateY(40px)}100%{opacity:1;transform:scale(1)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.cloud{animation:drift 70s linear infinite}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1800px)}}
+.maphint{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:16px;padding:10px 18px;font-size:17px;font-weight:800;white-space:nowrap;pointer-events:none}
+.maptop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.mapsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.ms{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 22px;box-shadow:var(--shadow)}
+.ms .l{font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ms .v{font-family:var(--serif);font-weight:700;font-size:32px;margin-top:4px}
+.ms.n{background:var(--navy);color:#fff}.ms.n .l{color:var(--mint)}.ms.n .v{color:var(--gold)}
+@media(max-width:760px){.mapsum{grid-template-columns:1fr}.maphint{font-size:14px}}
+
+/* ---------- step 3: one goal ---------- */
+.gtop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center}
+.gtop img{width:170px;height:170px;object-fit:contain;animation:breathe 3.4s ease-in-out infinite}
+.gnav{display:flex;gap:10px}
+.gnav button{width:56px;height:56px;border-radius:50%;border:2px solid var(--mint);background:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.gnav button:disabled{opacity:.35;cursor:default}
+.ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
+@media(max-width:900px){.ggrid{grid-template-columns:1fr}.gtop{grid-template-columns:auto 1fr}.gtop img{width:110px;height:110px}.gnav{grid-column:1/-1}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px 26px;box-shadow:var(--shadow)}
+.panel.dark{background:radial-gradient(120% 140% at 100% 0%,#24507a 0%,var(--navy) 45%,var(--navy-dk) 100%);color:#fff;border:0}
+.panel h2{font-family:var(--serif);font-size:24px;margin:0 0 12px}
+.big{font-family:var(--serif);font-weight:700;font-size:clamp(40px,4.6vw,58px);line-height:1.05}
+.big.gold{color:var(--gold)}
+.row2{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:19px;font-weight:700;color:#33536b;margin-top:8px}
+.arrow{font-size:26px;color:var(--coral);font-weight:900}
+.was{font-family:var(--serif);font-weight:700;font-size:28px;color:#8aa3ab;text-decoration:line-through;text-decoration-color:var(--coral)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:170px;margin-top:18px}
+.bars i{flex:1;background:linear-gradient(var(--gold),#e3c46a);border-radius:6px 6px 2px 2px;min-height:6px;transform-origin:bottom;animation:grow .7s ease-out both}
+.bars i:first-child{background:var(--teal)}
+@keyframes grow{from{transform:scaleY(0)}}
+.bx{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--muted);margin-top:6px}
+.prog{height:26px;border-radius:26px;background:var(--mint-lt);overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#56c2b4);border-radius:26px;transition:width .8s}
+.pl{display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-top:8px;color:var(--muted)}
+.retf{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.retf .in{width:230px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.retf .in input,.retf .in span{color:#fff}
+.retf small{font-size:15px;color:rgba(255,255,255,.75);font-weight:700}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin-top:20px}
+.eq div{border-radius:16px;padding:12px 6px}
+.eq b{display:block;font-family:var(--serif);font-size:24px}
+.eq small{font-size:14px;font-weight:800}
+.eq .op{font-family:var(--serif);font-size:28px;color:var(--gold);padding:0}
+.e1{background:rgba(42,157,143,.25);border:1px solid rgba(189,233,228,.4)}
+.e2{background:rgba(201,168,76,.22);border:1px solid rgba(246,231,191,.45)}
+.e3{background:var(--gold);color:var(--navy-dk)}
+.wait{margin-top:16px;font-size:18px;line-height:1.5;color:rgba(255,255,255,.88)}
+.amt{cursor:pointer;border-bottom:2px dotted currentColor}
+.done{display:inline-block;margin-top:12px;background:var(--mint-lt);color:var(--teal-dk);font-weight:900;border-radius:12px;padding:8px 14px;font-size:17px}
+footer{text-align:center;padding:26px 16px 44px;font-size:15px;color:var(--muted)}
+footer .disc{font-weight:900;color:var(--navy);font-size:16px;margin:0 0 6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.pin .pop{opacity:1}}
+</style>
+</head>
+<body>
+<nav class="pad">
+  <a class="brand" href="/" target="_top"><img src="IFM%20round%20logo%20for%20watermark.png" alt=""/><span>Money Life<small>Investing for Mummies</small></span></a>
+  <a class="pill" href="/" target="_top">← All games</a>
+</nav>
+
+<main class="pad">
+  <!-- STEP 1 -->
+  <section class="view" id="v_plan" aria-labelledby="h_plan">
+    <div class="steps"><span class="now"><b>1</b> Your goals</span> · <span><b>2</b> Your roadmap</span> · <span><b>3</b> Each goal</span></div>
+    <h1 id="h_plan">What are you <em>planning for</em>?</h1>
+    <p class="lede">Add only the goals that matter to you. Pick a picture, say what it costs today, how many years away it is, and what you've already saved. When you're done, we'll draw your money roadmap.</p>
+    <div class="sheet" role="table" aria-label="Your goals">
+      <div class="shead" role="row"><span>Picture</span><span>Goal</span><span>Costs today</span><span>Inflation</span><span>Years away</span><span>Already saved</span><span></span></div>
+      <div id="rows"></div>
+    </div>
+    <div class="sfoot">
+      <button class="addrow" type="button" id="addrow">＋ Add another goal</button>
+      <div class="tot" id="tot"></div>
+      <button class="btn navy" type="button" id="done">Done · show my roadmap →</button>
+    </div>
+    <p class="warn" id="warn" role="alert">Fill in at least one goal: what it costs today and how many years away it is (the boxes in orange).</p>
+    <p class="note">Inflation: prices rise every year. 6% is a reasonable guess for India; change it for any goal if you like. School and college fees often rise faster.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="view" id="v_map" aria-labelledby="h_map">
+    <div class="steps"><span><b>1</b> Your goals</span> · <span class="now"><b>2</b> Your roadmap</span> · <span><b>3</b> Each goal</span></div>
+    <div class="maptop">
+      <div><h1 id="h_map">Your <em>money roadmap</em></h1>
+      <p class="lede">Every goal at the year you need it, and what it will really cost then. Tap any goal to open it.</p></div>
+      <button class="btn soft" type="button" id="edit">✎ Change my goals</button>
+    </div>
+    <div class="mapwrap">
+      <div class="scroller" id="scroller"><svg id="world" viewBox="0 0 1600 640" role="group" aria-label="Your goals along a road through the years"></svg></div>
+      <div class="maphint">Tap a goal to see your plan for it</div>
+    </div>
+    <div class="mapsum" id="mapsum"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="view" id="v_goal" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p class="disc">For education only. This is not investment advice, and no returns are guaranteed.</p>
+  <p>We never name or recommend any fund, stock or product. Tap any amount to see the exact figure.</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var NOW = new Date().getFullYear();
+var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var TYPES = [
+  {k:'college', s:'College',    name:"Child's college"},
+  {k:'home',    s:'Home',       name:'Our home'},
+  {k:'wedding', s:'Wedding',    name:"Child's wedding"},
+  {k:'holiday', s:'Holiday',    name:'Family holiday'},
+  {k:'retire',  s:'Retirement', name:'My retirement'},
+  {k:'car',     s:'Car',        name:'New car'},
+  {k:'other',   s:'Something else', name:''}
+];
+function T(k){ for (var i = 0; i < TYPES.length; i++) if (TYPES[i].k === k) return TYPES[i]; return null; }
+function icon(k){ return 'content/game-assets/mb-icon-' + (k || 'other') + '.webp'; }
+var $ = function(id){ return document.getElementById(id); };
+var NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- numbers ---------- */
+function exact(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+function trim(x, d){ return x.toFixed(d).replace(/\.?0+$/, ''); }
+function short(n){ n = Math.round(n); if (n >= 1e7) return '₹' + trim(n/1e7, 2) + ' crore'; if (n >= 1e5) return '₹' + trim(n/1e5, 2) + ' lakh'; return exact(n); }
+function tiny(n){ if (n >= 1e7) return '₹' + trim(n/1e7, 2) + 'Cr'; if (n >= 1e5) return '₹' + trim(n/1e5, 1) + 'L'; if (n >= 1e3) return '₹' + Math.round(n/1e3) + 'k'; return '₹' + Math.round(n); }
+function words(n){ if (!n) return ''; if (n >= 1e7) return trim(n/1e7, 2) + ' crore'; if (n >= 1e5) return trim(n/1e5, 2) + ' lakh'; if (n >= 1e3) return trim(n/1e3, 1) + ' thousand'; return ''; }
+function amt(n){ return '<span class="amt" tabindex="0" role="button" title="Tap for the exact figure" data-s="' + short(n) + '" data-e="' + exact(n) + '">' + short(n) + '</span>'; }
+function flip(a){ a.textContent = a.textContent === a.dataset.s ? a.dataset.e : a.dataset.s; }
+document.addEventListener('click', function(e){ var a = e.target.closest('.amt'); if (a) flip(a); });
+document.addEventListener('keydown', function(e){ var a = e.target.closest && e.target.closest('.amt'); if (a && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); flip(a); } });
+function num(v){ return +String(v).replace(/[^\d.]/g, '') || 0; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* ---------- state (kept in this browser only, for convenience) ---------- */
+var S = { goals:[], ret:'' , nextId:1 };
+function blank(){ return {id:S.nextId++, k:'', name:'', cost:0, infl:6, years:0, saved:0}; }
+try { var st = JSON.parse(localStorage.getItem('ifm-money-life') || 'null'); if (st && st.goals) S = st; } catch (e) {}
+if (!S.goals.length) S.goals = [blank(), blank(), blank()];
+function save(){ try { localStorage.setItem('ifm-money-life', JSON.stringify(S)); } catch (e) {} }
+function ready(g){ return g.cost > 0 && g.years > 0; }
+function nameOf(g){ return g.name || (T(g.k) && T(g.k).name) || 'My goal'; }
+function maths(g){
+  var n = g.years, i = g.infl/100, r = S.ret === '' ? null : (+S.ret)/100;
+  var fut = g.cost*Math.pow(1 + i, n), o = {fut:fut, n:n, year:NOW + n, r:r};
+  if (r === null){ o.have = g.saved; o.gap = Math.max(0, fut - g.saved); }
+  else {
+    o.have = g.saved*Math.pow(1 + r, n); o.gap = Math.max(0, fut - o.have);
+    var m = r/12, N = n*12;
+    o.sip = o.gap <= 0 ? 0 : m === 0 ? o.gap/N : o.gap*m/(Math.pow(1 + m, N) - 1);
+    o.lump = o.gap/Math.pow(1 + r, n);
+    o.putIn = o.sip*N; o.growth = Math.max(0, o.gap - o.putIn);
+  }
+  o.pct = Math.min(100, o.have/fut*100);
+  return o;
+}
+
+/* ---------- routing ---------- */
+function show(id){
+  ['v_plan','v_map','v_goal'].forEach(function(v){ $(v).classList.toggle('on', v === id); });
+  window.scrollTo(0, 0);
+}
+function route(){
+  var h = CUR, m = h.match(/^#goal-(\d+)$/);
+  var ok = S.goals.filter(ready);
+  if (m && ok.length){ var g = goalById(+m[1]); if (g && ready(g)){ drawGoal(g); show('v_goal'); return; } }
+  if (h === '#map' && ok.length){ drawMap(); show('v_map'); return; }
+  drawRows(); show('v_plan');
+}
+/* Routing is kept in memory, not in the address bar: inside an embedded page (artifact, WordPress iframe) changing location.hash can be blocked. */
+var CUR = '';
+try { CUR = location.hash || ''; } catch (e) {}
+window.addEventListener('hashchange', function(){ try { if (location.hash !== CUR){ CUR = location.hash; route(); } } catch (e) {} });
+function go(h){ CUR = h; try { history.replaceState(null, '', h); } catch (e) {} route(); }
+function goalById(id){ for (var i = 0; i < S.goals.length; i++) if (S.goals[i].id === id) return S.goals[i]; }
+
+/* ---------- step 1 ---------- */
+function rowHTML(g){
+  var t = T(g.k);
+  return '<div class="srow" role="row" data-id="' + g.id + '">' +
+    '<div class="c-ic"><button type="button" class="ic' + (g.k ? ' set' : '') + '" aria-label="' + (g.k ? 'Picture: ' + t.s + '. Change' : 'Pick a picture') + '">' + (g.k ? '<img src="' + icon(g.k) + '" alt=""/>' : '<span>Pick a<br/>picture</span>') + '</button></div>' +
+    '<div class="c-nm"><span class="lbl">Goal</span><div class="in"><input data-f="name" value="' + esc(g.name) + '" placeholder="' + (t && t.name ? esc(t.name) : 'e.g. Ria\'s college') + '" maxlength="40" aria-label="Goal name"/></div><span class="sub"></span></div>' +
+    '<div class="c-co"><span class="lbl">Costs today</span><div class="in"><span>₹</span><input data-f="cost" inputmode="numeric" value="' + (g.cost ? g.cost.toLocaleString('en-IN') : '') + '" placeholder="e.g. 20,00,000" aria-label="Cost today in rupees"/></div><span class="sub" data-w="cost">' + words(g.cost) + '</span></div>' +
+    '<div class="c-in"><span class="lbl">Inflation</span><div class="in"><input data-f="infl" inputmode="decimal" value="' + g.infl + '" aria-label="Inflation per year"/><span>%</span></div><span class="sub"></span></div>' +
+    '<div class="c-yr"><span class="lbl">Years away</span><div class="in"><input data-f="years" inputmode="numeric" value="' + (g.years || '') + '" placeholder="e.g. 10" aria-label="Years away"/><span>yrs</span></div><span class="sub" data-w="years">' + (g.years ? 'in ' + (NOW + g.years) : '') + '</span></div>' +
+    '<div class="c-sv"><span class="lbl">Already saved</span><div class="in"><span>₹</span><input data-f="saved" inputmode="numeric" value="' + (g.saved ? g.saved.toLocaleString('en-IN') : '') + '" placeholder="0" aria-label="Already saved in rupees"/></div><span class="sub" data-w="saved">' + words(g.saved) + '</span></div>' +
+    '<div class="c-rm"><button type="button" class="rm" aria-label="Remove this goal">✕</button></div></div>';
+}
+function drawRows(){ $('rows').innerHTML = S.goals.map(rowHTML).join(''); totals(); }
+function totals(){
+  var ok = S.goals.filter(ready), c = 0, s = 0;
+  ok.forEach(function(g){ c += g.cost; s += g.saved; });
+  $('tot').innerHTML = ok.length ? '<span>Goals ready<b>' + ok.length + '</b></span><span>Cost today<b>' + short(c) + '</b></span><span>Already saved<b>' + short(s) + '</b></span>' : '<span>Fill in what a goal costs today and how many years away it is.</span>';
+  $('done').classList.toggle('navy', !!ok.length);
+}
+$('rows').addEventListener('input', function(e){
+  var f = e.target.dataset.f; if (!f) return;
+  var row = e.target.closest('.srow'), g = goalById(+row.dataset.id), v = e.target.value;
+  if (f === 'name') g.name = v;
+  else if (f === 'infl'){ v = v.replace(/[^\d.]/g, ''); e.target.value = v; g.infl = Math.min(20, +v || 0); }
+  else if (f === 'years'){ v = v.replace(/\D/g, '').slice(0, 2); e.target.value = v; g.years = Math.min(60, +v || 0); row.querySelector('[data-w=years]').textContent = g.years ? 'in ' + (NOW + g.years) : ''; }
+  else { g[f] = num(v); e.target.value = g[f] ? g[f].toLocaleString('en-IN') : ''; row.querySelector('[data-w=' + f + ']').textContent = words(g[f]); }
+  save(); totals();
+});
+$('rows').addEventListener('click', function(e){
+  var row = e.target.closest('.srow'); if (!row) return;
+  var g = goalById(+row.dataset.id);
+  if (e.target.closest('.rm')){ S.goals = S.goals.filter(function(x){ return x !== g; }); if (!S.goals.length) S.goals.push(blank()); save(); drawRows(); return; }
+  if (e.target.closest('.ic')){ openPalette(row, g); return; }
+  var p = e.target.closest('.palette button');
+  if (p){
+    g.k = p.dataset.k; save();
+    var t = T(g.k);
+    row.outerHTML = rowHTML(g);
+    var nr = document.querySelector('.srow[data-id="' + g.id + '"]');
+    if (!g.name && t.name) nr.querySelector('[data-f=name]').placeholder = t.name;
+    nr.querySelector(g.name ? '[data-f=cost]' : '[data-f=name]').focus();
+  }
+});
+function openPalette(row, g){
+  closePalette();
+  var d = document.createElement('div'); d.className = 'palette'; d.setAttribute('role', 'listbox');
+  d.innerHTML = TYPES.map(function(t){ return '<button type="button" data-k="' + t.k + '" role="option"><img src="' + icon(t.k) + '" alt=""/>' + t.s + '</button>'; }).join('');
+  row.appendChild(d); d.querySelector('button').focus();
+}
+function closePalette(){ var p = document.querySelector('.palette'); if (p) p.remove(); }
+document.addEventListener('click', function(e){ if (!e.target.closest('.palette') && !e.target.closest('.ic')) closePalette(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePalette(); });
+$('addrow').addEventListener('click', function(){ var g = blank(); S.goals.push(g); save(); drawRows(); openPalette(document.querySelector('.srow[data-id="' + g.id + '"]'), g); });
+$('done').addEventListener('click', function(){
+  var ok = S.goals.filter(ready);
+  document.querySelectorAll('.srow').forEach(function(r){ var g = goalById(+r.dataset.id), bad = !ready(g) && (g.k || g.name || g.cost || g.years || g.saved);
+    r.classList.toggle('miss', !!bad || !ok.length);
+    r.querySelector('[data-f=cost]').parentNode.classList.toggle('need', !g.cost);
+    r.querySelector('[data-f=years]').parentNode.classList.toggle('need', !g.years); });
+  if (!ok.length){ $('warn').classList.add('show'); var f = document.querySelector('.srow .need input'); if (f) f.focus(); return; }
+  $('warn').classList.remove('show');
+  S.goals.forEach(function(g){ if (ready(g) && !g.k) g.k = 'other'; });
+  save(); go('#map');
+});
+$('edit').addEventListener('click', function(){ go('#plan'); });
+
+/* ---------- step 2: roadmap ---------- */
+function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
+var X0 = 150, X1 = 1460;
+function ry(x){ return 420 + 52*Math.sin((x - X0)/(X1 - X0)*Math.PI*2.1 + .5); }
+function drawMap(){
+  var ok = S.goals.filter(ready).sort(function(a, b){ return a.years - b.years || a.id - b.id; });
+  var span = Math.max(5, Math.ceil((ok[ok.length - 1].years + 1)/5)*5);
+  var ax = function(y){ return X0 + y/span*(X1 - X0); };
+  var w = $('world'); w.innerHTML = '';
+  var defs = el('defs', {}, w), sky = el('linearGradient', {id:'sky', x1:0, y1:0, x2:0, y2:1}, defs);
+  el('stop', {offset:0, 'stop-color':'#bfe6f1'}, sky); el('stop', {offset:1, 'stop-color':'#e9f6ef'}, sky);
+  el('rect', {x:0, y:0, width:1600, height:640, fill:'url(#sky)'}, w);
+  el('circle', {cx:1420, cy:90, r:48, fill:'#f6e7bf'}, w); el('circle', {cx:1420, cy:90, r:66, fill:'#f6e7bf', opacity:.35}, w);
+  [[120,70,1],[650,50,.8],[1080,110,1.1]].forEach(function(c, i){
+    var g = el('g', {'class':'cloud', style:'animation-delay:-' + (i*23) + 's'}, w), gg = el('g', {transform:'translate(' + c[0] + ' ' + c[1] + ') scale(' + c[2] + ')', opacity:.9}, g);
+    el('ellipse', {cx:0, cy:0, rx:52, ry:18, fill:'#fff'}, gg); el('ellipse', {cx:-18, cy:-12, rx:24, ry:18, fill:'#fff'}, gg); el('ellipse', {cx:16, cy:-16, rx:28, ry:22, fill:'#fff'}, gg);
+  });
+  el('path', {d:'M0 240 Q200 160 420 220 T860 200 T1300 210 T1600 180 V640 H0Z', fill:'#a9dccf'}, w);
+  el('path', {d:'M0 280 Q260 220 520 260 T1040 250 T1600 240 V640 H0Z', fill:'#8fd0b8'}, w);
+  el('rect', {x:0, y:290, width:1600, height:350, fill:'#b9e3c4'}, w);
+  var d = '';
+  for (var x = 40; x <= 1570; x += 8) d += (x === 40 ? 'M' : 'L') + x + ' ' + ry(x).toFixed(1);
+  el('path', {d:d, fill:'none', stroke:'#c9b98f', 'stroke-width':62, 'stroke-linecap':'round'}, w);
+  el('path', {d:d, fill:'none', stroke:'#efe3c2', 'stroke-width':52, 'stroke-linecap':'round'}, w);
+  el('path', {d:d, fill:'none', stroke:'#fff', 'stroke-width':3.5, 'stroke-dasharray':'18 16', opacity:.9}, w);
+  [[60,330],[430,320],[560,600],[900,320],[1010,610],[1340,600],[1560,320],[220,610],[780,620]].forEach(function(t){
+    var g = el('g', {transform:'translate(' + t[0] + ' ' + t[1] + ')'}, w);
+    el('rect', {x:-3, y:-18, width:6, height:18, fill:'#8d5a3b'}, g); el('circle', {cx:0, cy:-30, r:17, fill:'#4f9a6a'}, g); el('circle', {cx:-8, cy:-36, r:10, fill:'#63b07d'}, g);
+  });
+  /* year posts */
+  var step = span > 30 ? 10 : 5;
+  for (var y = step; y <= span; y += step){
+    var px = ax(y), py = ry(px) + 38, p = el('g', {transform:'translate(' + px.toFixed(1) + ' ' + py.toFixed(1) + ')'}, w);
+    el('rect', {x:-2, y:0, width:4, height:18, fill:'#8d5a3b'}, p);
+    el('rect', {x:-30, y:-4, width:60, height:24, rx:7, fill:'#fff', stroke:'#c9b98f'}, p);
+    var tx = el('text', {x:0, y:13.5, 'text-anchor':'middle', 'font-size':16, 'font-weight':900, fill:'#1a3a5c', 'font-family':'Nunito,sans-serif'}, p); tx.textContent = NOW + y;
+  }
+  /* today */
+  var sx = ax(0), sy = ry(sx);
+  el('circle', {cx:sx, cy:sy, r:16, fill:'#2a9d8f', stroke:'#fff', 'stroke-width':5}, w);
+  var t0 = el('text', {x:sx, y:sy + 52, 'text-anchor':'middle', 'font-size':18, 'font-weight':900, fill:'#1f7d72', 'font-family':'Nunito,sans-serif'}, w); t0.textContent = 'Today · ' + NOW;
+  /* goals */
+  ok.forEach(function(g, i){
+    var o = maths(g), x = ax(g.years), yy = ry(x), up = i % 2 === 0;
+    var base = up ? yy - 40 : yy + 150;
+    var G = el('g', {'class':'pin', 'data-id':g.id, tabindex:0, role:'link', 'aria-label':nameOf(g) + ', in ' + o.year + ', costs ' + short(o.fut) + '. Open.'}, w);
+    if (!up) el('line', {x1:x, y1:yy + 28, x2:x, y2:base - 6, stroke:'#c9b98f', 'stroke-width':4, 'stroke-dasharray':'2 7', 'stroke-linecap':'round'}, G);
+    el('circle', {cx:x, cy:yy, r:9, fill:'#c9a84c', stroke:'#fff', 'stroke-width':3}, G);
+    var pop = el('g', {'class':'pop', style:'animation-delay:' + (REDUCE ? 0 : .35 + i*.45) + 's'}, G);
+    el('ellipse', {cx:x, cy:base, rx:66, ry:14, fill:'rgba(26,58,92,.13)'}, pop);
+    var br = el('g', {'class':'breathe'}, pop);
+    var im = el('image', {href:icon(g.k), x:x - 75, y:base - 146, width:150, height:150}, br);
+    im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', icon(g.k));
+    /* label card */
+    var nm = nameOf(g); if (nm.length > 18) nm = nm.slice(0, 17) + '…';
+    var cy = up ? base - 236 : base + 22, cw = Math.max(170, nm.length*12 + 40);
+    el('rect', {'class':'card', x:x - cw/2, y:cy, width:cw, height:84, rx:16, fill:'#fff', stroke:'#dfe9e6', 'stroke-width':2}, pop);
+    var a = el('text', {x:x, y:cy + 28, 'text-anchor':'middle', 'font-size':19, 'font-weight':900, fill:'#1a3a5c', 'font-family':'Nunito,sans-serif'}, pop); a.textContent = nm;
+    var b = el('text', {x:x, y:cy + 52, 'text-anchor':'middle', 'font-size':15, 'font-weight':800, fill:'#4d6f7c', 'font-family':'Nunito,sans-serif'}, pop); b.textContent = 'in ' + o.year;
+    var c = el('text', {x:x, y:cy + 75, 'text-anchor':'middle', 'font-size':19, 'font-weight':900, fill:'#a8862e', 'font-family':'Lora,serif'}, pop); c.textContent = tiny(o.fut);
+    setTimeout(function(){ G.classList.add('in'); }, 30);
+  });
+  var tc = 0, ts = 0; ok.forEach(function(g){ tc += maths(g).fut; ts += g.saved; });
+  $('mapsum').innerHTML = '<div class="ms"><div class="l">Goals on your road</div><div class="v">' + ok.length + '</div></div>' +
+    '<div class="ms n"><div class="l">All of them, when you need them</div><div class="v">' + amt(tc) + '</div></div>' +
+    '<div class="ms"><div class="l">Already saved</div><div class="v">' + amt(ts) + '</div></div>';
+  $('scroller').scrollLeft = 0;
+}
+$('world').addEventListener('click', function(e){ var p = e.target.closest('.pin'); if (p) go('#goal-' + p.dataset.id); });
+$('world').addEventListener('keydown', function(e){ var p = e.target.closest && e.target.closest('.pin'); if (p && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); go('#goal-' + p.dataset.id); } });
+
+/* ---------- step 3: one goal ---------- */
+function drawGoal(g){
+  var ok = S.goals.filter(ready).sort(function(a, b){ return a.years - b.years || a.id - b.id; });
+  var idx = ok.indexOf(g), o = maths(g), v = $('v_goal');
+  var bars = '', N = Math.min(o.n, 30), stepY = o.n/N;
+  for (var k = 0; k <= N; k++){ var y = Math.round(k*stepY), val = g.cost*Math.pow(1 + g.infl/100, y); bars += '<i style="height:' + (val/o.fut*100).toFixed(1) + '%;animation-delay:' + (k*0.03).toFixed(2) + 's" title="' + (NOW + y) + ': ' + short(val) + '"></i>'; }
+  var plan;
+  if (o.r === null){
+    plan = '<h2>How do you get there?</h2><p class="wait">Type a yearly return below to see the monthly amount (SIP) that would get you there.</p>' + retField();
+  } else if (o.gap <= 0){
+    plan = '<h2>How do you get there?</h2>' + retField() + '<div class="big gold" style="margin-top:14px">You\'re covered</div><p class="wait">If your ' + short(g.saved) + ' grows at ' + S.ret + '% a year, it becomes ' + amt(o.have) + ' by ' + o.year + '. That\'s enough for this goal.</p>';
+  } else {
+    plan = '<h2>How do you get there?</h2>' + retField() +
+      '<div class="eyebrow" style="color:var(--mint);margin-top:18px">Save every month</div><div class="big gold">' + amt(o.sip) + '</div>' +
+      '<p class="wait" style="margin-top:6px">for ' + (o.n*12) + ' months, or ' + amt(o.lump) + ' once, today.</p>' +
+      '<div class="eq"><div class="e1"><b>' + tiny(o.putIn) + '</b><small>you put in</small></div><span class="op">+</span><div class="e2"><b>' + tiny(o.growth) + '</b><small>growth adds</small></div><span class="op">=</span><div class="e3"><b>' + tiny(o.gap) + '</b><small>still needed</small></div></div>';
+  }
+  v.innerHTML =
+    '<div class="steps"><span><b>1</b> Your goals</span> · <span><b>2</b> Your roadmap</span> · <span class="now"><b>3</b> ' + esc(nameOf(g)) + '</span></div>' +
+    '<div class="gtop"><img src="' + icon(g.k) + '" alt=""/><div><button class="pill" type="button" id="back">← Back to my roadmap</button><h1>' + esc(nameOf(g)) + '</h1><p class="lede" style="margin-top:6px">In ' + o.n + (o.n === 1 ? ' year' : ' years') + ', in ' + o.year + '. Goal ' + (idx + 1) + ' of ' + ok.length + '.</p></div>' +
+    '<div class="gnav"><button type="button" id="prev" aria-label="Previous goal"' + (idx <= 0 ? ' disabled' : '') + '>←</button><button type="button" id="next" aria-label="Next goal"' + (idx >= ok.length - 1 ? ' disabled' : '') + '>→</button></div></div>' +
+    '<div class="ggrid">' +
+      '<div class="panel"><h2>What it will really cost</h2><div class="row2"><span class="was">' + short(g.cost) + '</span><span class="arrow">→</span><span class="big" style="color:var(--gold-dk)">' + amt(o.fut) + '</span></div>' +
+      '<div class="row2">Today\'s price, then the price in ' + o.year + ', if prices rise ' + g.infl + '% a year.</div>' +
+      '<div class="bars" aria-hidden="true">' + bars + '</div><div class="bx"><span>Today</span><span>' + o.year + '</span></div></div>' +
+      '<div class="panel"><h2>How far you\'ve got</h2><div class="row2" style="margin-top:0">Already saved: <b style="font-size:24px;color:var(--navy)">' + amt(g.saved) + '</b></div>' +
+      '<div class="prog" role="progressbar" aria-valuenow="' + Math.round(o.pct) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + Math.max(o.pct, .5).toFixed(1) + '%"></i></div>' +
+      '<div class="pl"><span>' + Math.floor(o.pct) + '% of the way</span><span>Goal ' + tiny(o.fut) + '</span></div>' +
+      '<p class="row2">' + (o.r === null ? 'Counting only what you\'ve saved, with no growth.' : 'If your savings grow ' + S.ret + '% a year, they become ' + amt(o.have) + ' by ' + o.year + '.') + '</p>' +
+      (o.gap > 0 ? '<p class="row2">Still to find: <b style="color:var(--coral);font-size:24px">' + amt(o.gap) + '</b></p>' : '<span class="done">✓ This goal is covered</span>') + '</div>' +
+      '<div class="panel dark" style="grid-column:1/-1">' + plan + '</div>' +
+    '</div>';
+  $('back').addEventListener('click', function(){ go('#map'); });
+  if (idx > 0) $('prev').addEventListener('click', function(){ go('#goal-' + ok[idx - 1].id); });
+  if (idx < ok.length - 1) $('next').addEventListener('click', function(){ go('#goal-' + ok[idx + 1].id); });
+  var r = $('ret');
+  r.addEventListener('change', function(){ var x = r.value.replace(/[^\d.]/g, ''); S.ret = x === '' ? '' : String(Math.min(30, +x)); save(); drawGoal(g); var nr = $('ret'); nr.focus(); });
+  r.addEventListener('keydown', function(e){ if (e.key === 'Enter') r.blur(); });
+}
+function retField(){
+  return '<div class="retf"><span style="font-weight:800;font-size:18px">If my savings grow by</span><div class="in"><input id="ret" inputmode="decimal" value="' + esc(S.ret) + '" placeholder="10" aria-describedby="retnote" aria-label="Yearly return in percent"/><span>% a year</span></div><small id="retnote">10 is just an example, not a suggestion.</small></div>';
+}
+
+route();
+})();
+</script>
+</body>
+</html>
