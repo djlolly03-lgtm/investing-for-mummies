@@ -15,7 +15,9 @@ export PATH="/opt/homebrew/bin:$PATH"
 
 ROOT="/Users/lollyg/Documents/investing for Mummies"
 SRC="$ROOT/CLAUDE"
-SNAP="/private/tmp/claude-501/-Users-lollyg-Documents-investing-for-Mummies/b76a4ce8-96d2-4b94-bf24-3cbf06b0f33c/scratchpad/snap"
+# Was hard-coded to one session's scratchpad, which is cleared between sessions —
+# the script then failed with "No such file or directory" (11 Dec 2026).
+SNAP="${IFM_SNAP_DIR:-$TMPDIR/ifm-snapshot-deploy}"
 BASE="https://ifm-deploy.vercel.app"
 
 rm -rf "$SNAP"; mkdir -p "$SNAP"
