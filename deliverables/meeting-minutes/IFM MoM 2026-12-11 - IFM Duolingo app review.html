@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IFM MoM · 11 Dec 2026 · IFM Duolingo app review</title>
+<style>
+:root{
+  --navy:#1a3a5c; --navy-lt:#264d78; --teal:#2a9d8f; --teal-deep:#1f7a70;
+  --muted:#5a7d8a; --cream:#f7faf9; --mint:#bde9e4; --mint-lt:#e0f3f0;
+  --gold:#c9a84c; --gold-lt:#f5f0e0; --line:#dfe9e7; --danger:#c0392b;
+}
+@page{size:A4;margin:11mm 12mm 12mm}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Nunito","Avenir Next",system-ui,sans-serif;color:var(--navy);font-size:9.3pt;line-height:1.4;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:Lora,Georgia,serif;margin:0}
+
+/* ── header band ── */
+.band{border-radius:14px;padding:7mm 8mm 6.5mm;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--navy-lt) 50%,var(--navy) 100%)}
+.band::after{content:"";position:absolute;right:-18mm;top:-22mm;width:70mm;height:70mm;border-radius:50%;
+  background:rgba(255,255,255,.06)}
+.band-top{display:flex;align-items:center;gap:5mm}
+.logo{background:#fff;border-radius:50%;width:22mm;height:22mm;display:flex;align-items:center;justify-content:center;flex:none}
+.logo img{width:20mm;height:20mm;object-fit:contain}
+.eyebrow{font-size:7.6pt;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--mint)}
+.band h1{font-size:22pt;line-height:1.1;font-weight:700;margin-top:1.2mm}
+.band .sub{font-size:10pt;color:#dcefee;margin-top:1mm}
+.rule{width:28mm;height:1.2mm;background:var(--gold);border-radius:1mm;margin:5mm 0 4mm}
+.meta{display:grid;grid-template-columns:repeat(4,auto);gap:2mm 9mm;font-size:8.6pt}
+.meta b{display:block;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
+
+/* ── sections ── */
+section{margin-top:4.6mm;break-inside:auto}
+.sec-h{display:flex;align-items:baseline;gap:3mm;border-bottom:1.5px solid var(--line);padding-bottom:1.5mm;margin-bottom:3mm;break-after:avoid}
+.sec-h .n{font-family:Lora,serif;font-weight:700;color:var(--gold);font-size:13pt}
+.sec-h h2{font-size:13.5pt}
+
+.summary{font-family:Lora,Georgia,serif;font-size:11.2pt;line-height:1.35;font-weight:600;
+  border-left:1.4mm solid var(--gold);padding:.5mm 0 .5mm 5mm;margin:4.5mm 0 0}
+.summary span{color:var(--teal-deep)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:3mm 4mm;break-inside:avoid}
+.card h3{font-size:10.4pt;margin-bottom:1.6mm}
+.card.mint{background:var(--mint-lt);border-color:#cde9e4}
+.card.gold{background:var(--gold-lt);border-color:#ece2c4}
+ul{margin:0;padding-left:4.4mm}
+li{margin:.6mm 0}
+li::marker{color:var(--teal)}
+
+/* flow strip */
+.flow{display:flex;align-items:stretch;gap:1.6mm;margin:1mm 0 3.5mm}
+.flow div{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:2.4mm 2mm;text-align:center;font-size:8.2pt;font-weight:700;position:relative}
+.flow div small{display:block;font-weight:400;color:var(--muted);font-size:7.4pt;margin-top:.6mm}
+.flow i{align-self:center;color:var(--teal);font-style:normal;font-weight:700}
+
+/* decisions */
+.dec{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.dec .d{border-radius:12px;padding:3.4mm 3.8mm;background:#fff;border:1px solid var(--line);border-top:1.4mm solid var(--teal);break-inside:avoid}
+.dec .d:nth-child(3n+2){border-top-color:var(--gold)}
+.dec .d:nth-child(3n+3){border-top-color:var(--navy-lt)}
+.dec .d .t{display:block;font-family:Lora,serif;font-size:10.2pt;margin-bottom:1mm}
+.dec .d p{margin:0;font-size:8.7pt;color:#33536f}
+
+/* table */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:8.8pt;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:700;font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;padding:2.4mm 3mm}
+td{padding:1.8mm 3mm;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--cream)}
+tr{break-inside:avoid}
+.id{font-weight:700;color:var(--teal-deep);white-space:nowrap}
+.pill{display:inline-block;border-radius:10px;padding:.4mm 2.4mm;font-weight:700;font-size:8pt;background:var(--mint-lt);color:var(--teal-deep);white-space:nowrap}
+.pill.g{background:var(--gold-lt);color:#8a6d1f}
+.due{white-space:nowrap;font-weight:700}
+.guess{color:#8a6d1f;font-size:7.8pt;font-style:italic}
+
+.q{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.q .card p{margin:0;font-size:8.5pt;color:#33536f}
+.q .card .who{margin-top:1.6mm;font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+.next{margin-top:4mm;border-radius:14px;padding:4mm 6mm;color:#fff;display:flex;gap:6mm;align-items:center;break-inside:avoid;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-lt) 100%)}
+.next .big{font-family:Lora,serif;font-size:15pt;font-weight:700;line-height:1.15}
+.next .eyebrow{margin-bottom:1mm}
+.next p{margin:0;font-size:9pt;color:#dcefee}
+.next .when{flex:none;background:var(--gold);color:var(--navy);border-radius:12px;padding:3mm 4.5mm;text-align:center;font-weight:800;line-height:1.2}
+.next .when small{display:block;font-weight:700;font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase}
+
+.foot{margin-top:3mm;font-size:7.6pt;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:2mm}
+.pb{break-before:page}
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="band-top">
+    <div class="logo"><img src="assets/logo-round-clear.png" alt="Investing for Mummies"></div>
+    <div>
+      <div class="eyebrow">Minutes of Meeting · Investing for Mummies</div>
+      <h1>IFM Duolingo: v1 app review</h1>
+      <div class="sub">First look at the prototype, plus an outside product view from Varun</div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="meta">
+    <div><b>Date</b>Friday 11 Dec 2026</div>
+    <div><b>Where</b>IFM office + video call</div>
+    <div><b>Present</b>Aditya (AG) · Hiral (HG) · Narendra · Sakshi</div>
+    <div><b>Remote</b>Varun</div>
+  </div>
+</div>
+
+<p class="summary">The structure works. Now make it a <span>phone app</span> with <span>real IFM content</span> and <span>one game wired in</span>. Then check it again early in the week.</p>
+
+<!-- 1 -->
+<section>
+  <div class="sec-h"><span class="n">01</span><h2>What Narendra showed</h2></div>
+  <div class="flow">
+    <div>Sign up<small>quick sign-up</small></div><i>›</i>
+    <div>Modules<small>e.g. Investing, Stocks, Budgeting</small></div><i>›</i>
+    <div>Sub-modules<small>chapters inside each</small></div><i>›</i>
+    <div>Video<small>timer, no skipping ahead</small></div><i>›</i>
+    <div>Quiz<small>opens after the video</small></div>
+  </div>
+  <div class="cols">
+    <div class="card mint">
+      <h3>What worked</h3>
+      <ul>
+        <li>Broadly the <b>structure is right</b>: module → chapters → video → quiz.</li>
+        <li>It proved the core idea: videos load, questions follow, and progress is gated.</li>
+        <li>Real names (Investing, Stocks, Budgeting, Compound interest) made it <b>far easier to follow</b>.</li>
+        <li>Playback speed already works through the YouTube player settings.</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <h3>What to change</h3>
+      <ul>
+        <li>No placeholder names ("ngrok"). Use <b>real IFM topics</b> everywhere.</li>
+        <li>Not every module has 6 chapters. Modules can have anywhere from 1 to many.</li>
+        <li>Allow <b>rewind and resume</b>: learners go back to revise. Whether to allow skipping ahead is still open.</li>
+        <li>The look feels <b>"childish"</b>. Park it: design comes later.</li>
+        <li>Option: host videos on YouTube as <b>unlisted</b>, so only the app can open them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="sec-h"><span class="n">02</span><h2>Decisions</h2></div>
+  <div class="dec">
+    <div class="d"><b class="t">Phone app, not web</b><p>Learners use phones, not laptops, and nobody remembers a website. The next demo is shown on a phone.</p></div>
+    <div class="d"><b class="t">Real content, rough is fine</b><p>Use the ~16 hours of recorded IFM classes. Poor video quality is fine for now. It must feel like the real product.</p></div>
+    <div class="d"><b class="t">One module end to end</b><p>About 5 chapters plus one game (Wheel of Gold). The game's result must <b>feed back into the app</b>.</p></div>
+    <div class="d"><b class="t">Short, beginner chapters</b><p>1–2 minutes each, never long sessions. Basics first, not the intermediate depth of the in-person course.</p></div>
+    <div class="d"><b class="t">One customer first</b><p>IFM women who can't attend in person. Consumer only. Corporates stay in person. Past students get access too.</p></div>
+    <div class="d"><b class="t">Check before building more</b><p>See if a ready-made LMS covers this. Our own games may mean we have to build it ourselves.</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="pb" style="margin-top:0">
+  <div class="sec-h"><span class="n">03</span><h2>Action items</h2></div>
+  <table>
+    <tr><th style="width:9%">Board</th><th>Action</th><th style="width:13%">Owner</th><th style="width:12%">Due</th></tr>
+    <tr><td class="id">#80</td><td><b>Duolingo v1 as a phone app.</b> Real module names, real class videos, rewind allowed. One module end to end: about 5 chapters plus Wheel of Gold, with the game's result sent back to the app.</td><td><span class="pill">Narendra</span></td><td class="due">Tue 15 Dec</td></tr>
+    <tr><td class="id">#81</td><td><b>Research ready-made LMS options:</b> do any run as a phone app <i>and</i> allow our own games?</td><td><span class="pill">Varun</span><div class="guess">owner to confirm</div></td><td class="due">Mon 14 Dec</td></tr>
+    <tr><td class="id">#82</td><td><b>Break 3 topics into chapters on paper</b> (e.g. inflation, stocks, gold): 1–2 min each, beginner level, marking where a game fits. Plan only, no filming yet.</td><td><span class="pill">Hiral</span></td><td class="due">Fri 18 Dec<div class="guess">date to confirm</div></td></tr>
+    <tr><td class="id">#83</td><td>Send <b>Wheel of Gold</b> to Narendra.</td><td><span class="pill">AG</span><div class="guess">owner to confirm</div></td><td class="due">Fri 11 Dec</td></tr>
+    <tr><td class="id">#84</td><td>Create the WhatsApp group <b>"IFM Duolingo"</b> (5 people).</td><td><span class="pill">Sakshi</span></td><td class="due">Fri 11 Dec</td></tr>
+    <tr><td class="id">#85</td><td>Next review, <b>in person, demo on a phone</b>. After every update from now on, so we never spend weeks heading in the wrong direction.</td><td><span class="pill">AG</span></td><td class="due">Mon 14 / Tue 15 Dec</td></tr>
+  </table>
+</section>
+
+<!-- 4 -->
+<section style="margin-top:4mm">
+  <div class="sec-h"><span class="n">04</span><h2>Games in the app</h2></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Three kinds</h3>
+      <ul>
+        <li><b>Quiz-style</b> (e.g. Rule of 72): a few timed questions, played to clear a stage.</li>
+        <li><b>Optional sims</b> (e.g. Stock Rush PRO): played against bots when no one else is online. Could require a target return to pass.</li>
+        <li><b>Simulations</b> (e.g. Hidden Treasures, what your salon or Swiggy spend becomes as an SIP): <b>taking part counts as passing</b>.</li>
+      </ul>
+    </div>
+    <div class="card mint">
+      <h3>Agreed principle</h3>
+      <ul>
+        <li>The learning is in the <b>explanation after each answer</b>, right or wrong, like the Wheel of Gold format.</li>
+        <li>Mandatory vs optional is a one-line switch for Narendra. Don't let it block the build.</li>
+        <li>Live class games (one person plays, the room watches) are a different category from in-app games.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <div class="sec-h"><span class="n">05</span><h2>Open questions (parked, not blocking v1)</h2></div>
+  <div class="q">
+    <div class="card gold"><h3>Pricing</h3><p>Whole course (~₹999) or pay per module? Some people only want one topic (e.g. mutual funds). The app can do both: modules priced singly, plus a bundle.</p><div class="who">Hiral to think it over</div></div>
+    <div class="card gold"><h3>Unlocking</h3><p>Step by step like Duolingo, or everything open from day one? Varun: decide early, because buying one module doesn't fit a step-by-step path.</p><div class="who">Raised by Varun</div></div>
+    <div class="card gold"><h3>Video style</h3><p>Today's class videos are long and Hiral isn't facing the camera. Mix Hiral talking to camera with AI visual explainers. Reshoot once the chapter plan exists.</p><div class="who">Hiral</div></div>
+  </div>
+</section>
+
+<div class="next">
+  <div style="flex:1">
+    <div class="eyebrow">Next meeting</div>
+    <div class="big">See one full module, on a phone</div>
+    <p>Bring: the v1 app (#80), LMS findings (#81) and the first chapter plans (#82, if ready).</p>
+  </div>
+  <div class="when"><small>Mon or Tue</small>14 / 15 Dec</div>
+</div>
+
+<div class="foot">
+  <span>Investing for Mummies · Minutes · 11 Dec 2026</span>
+  <span>Actions tracked on the IFM Momentum Board, Open Topics #80–#85</span>
+</div>
+
+</body>
+</html>

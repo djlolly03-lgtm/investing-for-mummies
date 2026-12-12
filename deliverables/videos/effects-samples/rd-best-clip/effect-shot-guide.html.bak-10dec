@@ -1,0 +1,356 @@
+<title>Effect Shot Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a cutting-room catalogue. Sticky toolbar over a grid of compare cards (Ours | Original as two equal frames);
+   tapping a card opens a full comparison sheet. A second view holds the shoot briefs. */
+:root{
+  --paper:#f3f4f7; --panel:#ffffff; --sunk:#eceef3; --ink:#141b2d; --mute:#5b6477; --line:#dfe2ea;
+  --accent:#b5862a; --accent-ink:#7a5713; --navy:#1b2a4a;
+  --good:#1d7f55; --good-bg:#e3f3ea; --warn:#a86a12; --warn-bg:#fbefd9; --bad:#b83a26; --bad-bg:#f9e3de;
+  --cool:#2160b5; --cool-bg:#e3edfa; --null:#6b7283; --null-bg:#eceef2;
+  --display:"Bricolage Grotesque","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f131c; --panel:#171c28; --sunk:#1d2331; --ink:#e8ebf2; --mute:#9aa3b6; --line:#2a3143;
+  --accent:#e0b45a; --accent-ink:#f0cd84; --navy:#c9d4ee;
+  --good:#5cc994; --good-bg:#14301f; --warn:#e8b155; --warn-bg:#33270f; --bad:#f08670; --bad-bg:#3a1d17;
+  --cool:#7fb0ff; --cool-bg:#16253d; --null:#a3aabb; --null-bg:#232a39; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f131c; --panel:#171c28; --sunk:#1d2331; --ink:#e8ebf2; --mute:#9aa3b6; --line:#2a3143;
+  --accent:#e0b45a; --accent-ink:#f0cd84; --navy:#c9d4ee;
+  --good:#5cc994; --good-bg:#14301f; --warn:#e8b155; --warn-bg:#33270f; --bad:#f08670; --bad-bg:#3a1d17;
+  --cool:#7fb0ff; --cool-bg:#16253d; --null:#a3aabb; --null-bg:#232a39; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--panel)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+header.top{padding-block:28px 0}
+.eyebrow{font:600 12px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent-ink)}
+header.top h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin-top:6px}
+.lede{color:var(--mute);max-width:68ch;margin:10px 0 0}
+.views{display:flex;gap:4px;margin-top:18px;border-bottom:1px solid var(--line)}
+.views a{padding:10px 14px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.views a[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+
+/* summary strip: each tile is a status filter */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding-block:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;display:grid;gap:2px}
+.tile b{font:700 24px var(--display);font-variant-numeric:tabular-nums}
+.tile span{font-size:12.5px;color:var(--mute)}
+.tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tile.good b{color:var(--good)}.tile.warn b{color:var(--warn)}.tile.bad b{color:var(--bad)}.tile.cool b{color:var(--cool)}.tile.null b{color:var(--null)}
+
+/* toolbar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--panel);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:10px}
+.search{flex:1 1 240px;min-width:0;display:flex;align-items:center;gap:8px;background:var(--sunk);border-radius:999px;padding:0 14px}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 15px var(--body);padding:10px 0}
+.search input:focus{outline:none}.search:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.seg{display:flex;gap:2px;background:var(--sunk);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:500;font-size:13.5px;color:var(--mute);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.lbl{font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+select.setup{font:500 13.5px var(--body);color:var(--ink);background:var(--sunk);border:0;border-radius:999px;padding:8px 12px;max-width:220px}
+.count{font-size:13px;color:var(--mute);margin-left:auto}
+
+/* grid of cards */
+main{padding-block:18px 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:10px;align-content:start;min-width:0;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--mute)}
+.card.foot{border-color:var(--cool);box-shadow:inset 0 0 0 1px var(--cool)}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fr{position:relative;border-radius:8px;overflow:hidden;background:var(--sunk);aspect-ratio:9/16;max-width:100%}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.fr .tag{position:absolute;left:6px;bottom:6px;font:600 10.5px var(--body);letter-spacing:.07em;text-transform:uppercase;background:rgba(10,14,22,.72);color:#fff;padding:3px 7px;border-radius:5px}
+.fr .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-size:12px;color:var(--mute)}
+.head{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.no{font:600 12.5px var(--mono);background:var(--navy);color:var(--panel);border-radius:6px;padding:2px 7px;flex:none;margin-top:2px}
+.head h3{font-size:17px;line-height:1.25;flex:1;min-width:0;overflow-wrap:anywhere}
+.score{flex:none;font:700 15px var(--display);font-variant-numeric:tabular-nums;border-radius:999px;padding:2px 10px;min-width:44px;text-align:center}
+.s-good{background:var(--good-bg);color:var(--good)}.s-warn{background:var(--warn-bg);color:var(--warn)}.s-bad{background:var(--bad-bg);color:var(--bad)}.s-null{background:var(--null-bg);color:var(--null)}.s-ifm{background:var(--cool-bg);color:var(--cool)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--sunk);color:var(--mute)}
+.chip.cool{background:var(--cool-bg);color:var(--cool)}.chip.null{background:var(--null-bg);color:var(--null)}
+.verdict{font-size:13.5px;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.ok{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.tri{width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor}
+
+/* list view */
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.list{width:100%;border-collapse:collapse;font-size:14px}
+.list th{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.list tr:last-child td{border-bottom:0}
+.list tr.row{cursor:pointer}.list tr.row:hover td{background:var(--sunk)}
+.list .nm{font-weight:600;white-space:nowrap}
+.list .vd{color:var(--mute);min-width:28ch;max-width:52ch}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+
+/* comparison sheet */
+dialog#sheet{border:0;padding:0;margin:auto;width:min(1040px,100%);max-width:100%;max-height:100%;height:100%;background:var(--paper);color:var(--ink)}
+@media (min-width:760px){dialog#sheet{height:auto;max-height:calc(100% - 40px);border-radius:16px}}
+dialog#sheet::backdrop{background:rgba(6,9,16,.72)}
+.sh-top{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+@media (min-width:760px){.sh-top{padding-top:12px}}
+.sh-top h2{font-size:21px;flex:1;min-width:0;overflow-wrap:anywhere}
+.sh-body{padding:16px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));display:grid;gap:16px}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;width:100%;margin:0 auto}
+.stage figure{margin:0;display:grid;gap:6px;min-width:0}
+.stage video,.stage .nov{width:100%;aspect-ratio:9/16;max-width:100%;background:#000;border-radius:10px;display:block;object-fit:contain}
+.stage .nov{display:grid;place-items:center;font-size:13px;padding:14px;text-align:center;background:var(--sunk);color:var(--mute)}
+.stage figcaption{font:600 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center}
+.replay{justify-self:center}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.col{display:grid;gap:16px;align-content:start;min-width:0}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.box h4{margin:0;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.box p{margin:0}
+.box ul,.box ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.bars{display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:84px 1fr 34px;align-items:center;gap:10px;font-size:13px}
+.bars i{display:block;height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.bars i b{display:block;height:100%;border-radius:99px;background:var(--ink)}
+.bars .ov b{background:var(--accent)}
+.prompt{font:13px/1.55 var(--mono);background:var(--sunk);border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:240px;overflow:auto}
+.vrow{display:flex;flex-wrap:wrap;gap:6px}
+.vrow button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px;font:500 12.5px var(--mono);cursor:pointer}
+.vrow button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.brief{border-color:var(--cool);background:var(--cool-bg)}
+.brief h4{color:var(--cool)}
+.note{font-size:13.5px;color:var(--mute)}
+a{color:var(--cool)}
+
+/* shoot briefs view (moved from the old page as-is) */
+#shootview section{margin-top:28px}
+#shootview h2{font-size:24px}
+#shootview .lede{margin-top:6px}
+#shootview .shootset,#shootview .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
+#shootview .shootset section,#shootview .shot{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+#shootview .shootset section{border-color:var(--cool)}
+#shootview h3{font-size:17px}
+#shootview p{margin:0;font-size:14px}
+#shootview .for,#shootview .src,#shootview .n{font-size:12.5px;color:var(--mute)}
+#shootview .chips{display:flex;flex-wrap:wrap;gap:5px}
+#shootview a.chip{font-size:12px;background:var(--sunk);color:var(--ink);padding:2px 8px;border-radius:999px;text-decoration:none;font-weight:500}
+#shootview ol.rules{display:grid;gap:10px;max-width:75ch;padding-left:22px}
+#shootview .sh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Investing for Mummies · effects library</div>
+  <h1>Effect Shot Guide</h1>
+  <p class="lede">Every effect we can build, next to the creator reel it copies. Compare the two, copy the prompt, or see what to film. The score is how close ours looks to the original, judged side by side on 28 Nov.</p>
+  <nav class="views" aria-label="Views"><a href="#effects" id="v-effects" aria-current="page">Effects</a><a href="#shoot" id="v-shoot">What to film</a></nav>
+</div></header>
+
+<div id="effectsview">
+  <div class="wrap"><div class="summary" id="summary" role="group" aria-label="Filter by status"></div></div>
+  <div class="bar"><div class="wrap">
+    <label class="search"><span class="lbl" aria-hidden="true">Find</span><input id="q" type="search" placeholder="Name, number, word, shot…" autocomplete="off" aria-label="Search effects"></label>
+    <select id="setup" class="setup" aria-label="Filter by shot setup"><option value="">Any shot setup</option></select>
+    <div class="seg" role="group" aria-label="Sort"><button type="button" data-sort="num" aria-pressed="true">Number</button><button type="button" data-sort="hi" aria-pressed="false">Best first</button><button type="button" data-sort="lo" aria-pressed="false">Worst first</button></div>
+    <div class="seg" role="group" aria-label="Layout"><button type="button" data-view="grid" aria-pressed="true">Cards</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
+    <span class="count num" id="count" aria-live="polite"></span>
+  </div></div>
+  <main class="wrap"><div id="out"><p class="empty">Loading the effects…</p></div></main>
+</div>
+
+<div id="shootview" hidden><main class="wrap" id="shootbody"><p class="empty">Loading the shoot briefs…</p></main></div>
+
+<dialog id="sheet" aria-labelledby="sh-title">
+  <div class="sh-top"><span class="no" id="sh-no"></span><h2 id="sh-title"></h2><span class="score" id="sh-score"></span><button type="button" class="btn" id="sh-close">Close</button></div>
+  <div class="sh-body">
+    <div class="stage">
+      <figure><video id="vo" playsinline controls preload="metadata"></video><figcaption>Ours · <span id="vo-v"></span></figcaption></figure>
+      <figure><video id="vr" playsinline muted controls preload="none"></video><div class="nov" id="vr-none" hidden></div><figcaption>Original</figcaption></figure>
+    </div>
+    <button type="button" class="btn replay" id="replay"><span class="tri" aria-hidden="true"></span>Play both again</button>
+    <div class="cols">
+      <div class="col">
+        <section class="box"><h4>How close is it</h4><p id="sh-verdict"></p><div class="bars" id="sh-bars"></div></section>
+        <section class="box" id="b-gaps"><h4>What's different</h4><ul id="sh-gaps"></ul></section>
+        <section class="box" id="b-fixes"><h4>How to close the gap</h4><ol id="sh-fixes"></ol></section>
+      </div>
+      <div class="col">
+        <section class="box"><h4>Prompt</h4><pre class="prompt" id="sh-cmd"></pre><div class="acts"><button type="button" class="btn primary" id="cp-cmd">Copy prompt</button><button type="button" class="btn" id="cp-json">Copy JSON</button></div></section>
+        <section class="box brief" id="b-brief" hidden><h4>What Hiral needs to film</h4><p id="sh-brief"></p></section>
+        <section class="box"><h4>Best shot</h4><p id="sh-shot"></p><p class="note" id="sh-why"></p><div id="sh-notes" style="display:grid;gap:6px"></div></section>
+        <section class="box" id="b-vers"><h4>Versions</h4><div class="vrow" id="sh-vers"></div></section>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+let ALL = [], state = {status:'all', setup:'', sort:'num', view:'grid', q:''};
+try { const v = localStorage.getItem('esg-view'); if (v === 'list' || v === 'grid') state.view = v; } catch (_) {}
+
+const band = r => r.ifm_original ? 'ifm' : (!r.built ? 'unbuilt' : (r.score == null ? 'unv' : r.score >= 8 ? 'good' : r.score >= 7 ? 'warn' : 'bad'));
+const scoreCls = r => ({good:'s-good', warn:'s-warn', bad:'s-bad', ifm:'s-ifm'})[band(r)] || 's-null';
+const scoreTxt = r => r.ifm_original ? 'IFM' : (r.score == null ? (r.built ? '?' : '–') : r.score.toFixed(1));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STATUS = [
+  ['all','All effects', r => true, ''],
+  ['good','Close match · 8+', r => band(r)==='good', 'good'],
+  ['warn','Near · 7 to 7.9', r => band(r)==='warn', 'warn'],
+  ['bad','Needs work · under 7', r => band(r)==='bad', 'bad'],
+  ['foot','Needs new footage', r => r.needs_footage, 'cool'],
+  ['unv','Not scored yet', r => band(r)==='unv' || band(r)==='unbuilt', 'null'],
+  ['ifm','Our own effects', r => band(r)==='ifm', 'cool'],
+];
+
+function summary() {
+  $('#summary').innerHTML = STATUS.map(([k,l,f,c]) => `<button type="button" class="tile ${c}" data-st="${k}" aria-pressed="${state.status===k}"><b>${ALL.filter(f).length}</b><span>${l}</span></button>`).join('');
+}
+function filtered() {
+  const st = STATUS.find(s => s[0]===state.status)[2];
+  const t = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const a = ALL.filter(r => st(r) && (!state.setup || r.shot===state.setup) && t.every(w => r._tx.includes(w)));
+  if (state.sort !== 'num') a.sort((x,y) => { const p=x.score, q=y.score; if (p==null&&q==null) return x._i-y._i; if (p==null) return 1; if (q==null) return -1; return state.sort==='hi' ? q-p||x._i-y._i : p-q||x._i-y._i; });
+  return a;
+}
+function frames(r) {
+  const o = r.ours_poster ? `<img src="${r.ours_poster}" alt="" loading="lazy">` : `<span class="none">Not built yet</span>`;
+  const g = r.orig_poster ? `<img src="${r.orig_poster}" alt="" loading="lazy">` : `<span class="none">${r.ifm_original ? 'Our own effect, no original' : 'Original not on file'}</span>`;
+  return `<div class="frames"><div class="fr">${o}<span class="tag">Ours</span></div><div class="fr">${g}<span class="tag">Original</span></div></div>`;
+}
+function chips(r) {
+  const c = [];
+  if (r.needs_footage) c.push('<span class="chip cool">Needs new footage</span>');
+  if (band(r)==='unv') c.push('<span class="chip null">No original to score against</span>');
+  if (r.added) c.push(`<span class="chip">New · ${esc(r.added)} Nov</span>`);
+  return c.join('');
+}
+function render() {
+  const a = filtered();
+  $('#count').textContent = `${a.length} of ${ALL.length}`;
+  document.querySelectorAll('#summary .tile').forEach(b => b.setAttribute('aria-pressed', b.dataset.st===state.status));
+  if (!a.length) { $('#out').innerHTML = '<p class="empty">No effects match. Clear the search or pick another filter.</p>'; return; }
+  if (state.view === 'grid') {
+    $('#out').innerHTML = `<div class="grid">${a.map(r => `
+      <article class="card${r.needs_footage?' foot':''}" data-no="${r.no}" tabindex="0" aria-label="${esc(r.no+' '+r.name)}, open the comparison">
+        ${frames(r)}
+        <div class="head"><span class="no">${esc(r.no)}</span><h3>${esc(r.name)}</h3><span class="score ${scoreCls(r)}" title="Match to the original">${scoreTxt(r)}</span></div>
+        <div class="meta"><span>${esc(r.shot_name || 'No shot setup')}</span>${r.scored_version?`<span class="num">· ${esc(r.scored_version)}</span>`:''}</div>
+        ${r.verdict ? `<p class="verdict">${esc(r.verdict)}</p>` : ''}
+        ${chips(r) ? `<div class="meta">${chips(r)}</div>` : ''}
+        <div class="acts"><button type="button" class="btn" data-act="open"><span class="tri" aria-hidden="true"></span>Compare</button>${r.command?`<button type="button" class="btn" data-act="copy">Copy prompt</button>`:''}</div>
+      </article>`).join('')}</div>`;
+  } else {
+    $('#out').innerHTML = `<div class="tablebox"><table class="list"><thead><tr><th>#</th><th>Effect</th><th>Score</th><th>Match</th><th>Shot setup</th><th>Status</th><th>Verdict</th><th></th></tr></thead><tbody>${a.map(r => `
+      <tr class="row" data-no="${r.no}" tabindex="0"><td><span class="no">${esc(r.no)}</span></td><td class="nm">${esc(r.name)}</td>
+      <td><span class="score ${scoreCls(r)}">${scoreTxt(r)}</span></td><td class="num">${esc((r.parts||{}).match ?? '')}</td>
+      <td>${esc(r.shot_name)}</td><td>${r.needs_footage?'<span class="chip cool">Needs footage</span>':''}</td>
+      <td class="vd">${esc(r.verdict)}</td><td>${r.command?`<button type="button" class="btn" data-act="copy">Copy prompt</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+}
+
+/* copy with fallback */
+async function copy(text, btn) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
+    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
+    document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (_) {} t.remove();
+  }
+  if (btn) { const l = btn.textContent; btn.textContent = ok ? 'Copied' : 'Copy blocked: select the text'; btn.classList.toggle('ok', ok); setTimeout(() => { btn.textContent = l; btn.classList.remove('ok'); }, 1500); }
+}
+
+/* comparison sheet: ours plays once; the original loops its moment until ours ends */
+const blobs = {}; const blob = u => blobs[u] || (blobs[u] = fetch(u).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b)));
+const vo = $('#vo'), vr = $('#vr'); let cur = null, win = null, tok = 0;
+vr.addEventListener('timeupdate', () => { if (win && vr.currentTime >= win.e - 0.04) vr.currentTime = win.s; });
+vo.addEventListener('ended', () => vr.pause());
+function playBoth() {
+  try { vo.currentTime = 0; } catch (_) {}
+  vo.play().catch(() => {});
+  if (win && vr.getAttribute('src')) { try { vr.currentTime = win.s; } catch (_) {} vr.play().catch(() => {}); }
+}
+function setOurs(src, v) { vo.src = src; $('#vo-v').textContent = v || ''; document.querySelectorAll('#sh-vers button').forEach(b => b.setAttribute('aria-pressed', b.dataset.src === src)); }
+function open(no, writeHash) {
+  const r = ALL.find(x => x.no === no); if (!r) return; cur = r;
+  $('#sh-no').textContent = r.no; $('#sh-title').textContent = r.name;
+  const sc = $('#sh-score'); sc.className = 'score ' + scoreCls(r); sc.textContent = scoreTxt(r);
+  win = null; const t = ++tok; vr.pause(); vr.removeAttribute('src'); vr.load();
+  if (r.orig) {
+    vr.hidden = false; $('#vr-none').hidden = true; win = {s: r.orig.s, e: r.orig.e};
+    blob(r.orig.pack).then(u => { if (t !== tok) return; vr.addEventListener('loadedmetadata', () => { vr.currentTime = win.s; if (!vo.paused) vr.play().catch(() => {}); }, {once:true}); vr.src = u; }).catch(() => {});
+  } else { vr.hidden = true; const n = $('#vr-none'); n.hidden = false; n.textContent = r.ifm_original ? 'This is our own effect. There is no original to compare with.' : 'No original clip on file for this effect.'; }
+  $('#sh-verdict').textContent = r.verdict || (r.ifm_original ? 'Our own effect, so there is nothing to match.' : 'Not scored side by side yet: the original reel is not on file.');
+  const P = r.parts || {}; const rows = [['Match','match'],['Looks','looks'],['Technical','technical'],['Overall','overall']].filter(([,k]) => P[k] && P[k] !== '?');
+  $('#sh-bars').innerHTML = rows.map(([l,k]) => `<div class="${k==='overall'?'ov':''}"><span>${l}</span><i><b style="width:${Math.max(0,Math.min(10,parseFloat(P[k])))*10}%"></b></i><span class="num">${esc(P[k])}</span></div>`).join('');
+  $('#b-gaps').hidden = !r.gaps.length; $('#sh-gaps').innerHTML = r.gaps.map(g => `<li>${esc(g)}</li>`).join('');
+  $('#b-fixes').hidden = !r.fixes.length; $('#sh-fixes').innerHTML = r.fixes.map(g => `<li>${esc(g)}</li>`).join('');
+  $('#sh-cmd').textContent = r.command || 'No prompt for this effect yet.'; $('#cp-cmd').hidden = !r.command; $('#cp-json').hidden = !r.json;
+  $('#b-brief').hidden = !r.shoot_brief; $('#sh-brief').textContent = r.shoot_brief;
+  $('#sh-shot').textContent = r.best_shot || r.shot_name; $('#sh-why').textContent = r.why;
+  $('#sh-notes').innerHTML = (r.notes || []).filter(Boolean).map(n => `<p class="note">${esc(n)}</p>`).join('') + (r.reference ? `<p class="note"><a href="${esc(r.reference)}" target="_blank" rel="noopener">Open the original reel</a></p>` : '');
+  $('#b-vers').hidden = !r.versions.length;
+  $('#sh-vers').innerHTML = r.versions.map(v => `<button type="button" data-src="${esc(v.src)}">${esc(v.label)}</button>`).join('');
+  setOurs(r.ours, r.scored_version || (r.ours.match(/-(v\d+)\.mp4/) || [])[1]);
+  if (!$('#sheet').open) $('#sheet').showModal();
+  $('#sheet').scrollTop = 0;
+  if (writeHash !== false && location.hash !== '#n' + r.no) history.replaceState(null, '', '#n' + r.no);
+  playBoth();
+}
+$('#sheet').addEventListener('close', () => { [vo, vr].forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); }); win = null; tok++; if (/^#n/.test(location.hash)) history.replaceState(null, '', '#effects'); });
+$('#sh-close').addEventListener('click', () => $('#sheet').close());
+$('#sheet').addEventListener('click', e => { if (e.target === $('#sheet')) $('#sheet').close(); });
+$('#replay').addEventListener('click', playBoth);
+$('#cp-cmd').addEventListener('click', e => copy(cur.command, e.currentTarget));
+$('#cp-json').addEventListener('click', e => copy(cur.json, e.currentTarget));
+$('#sh-vers').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setOurs(b.dataset.src, b.textContent.split(' ·')[0]); playBoth(); });
+
+/* grid / list interactions */
+$('#out').addEventListener('click', e => {
+  const host = e.target.closest('[data-no]'); if (!host) return;
+  const r = ALL.find(x => x.no === host.dataset.no);
+  const act = e.target.closest('[data-act]');
+  if (act && act.dataset.act === 'copy') { copy(r.command, act); return; }
+  open(r.no);
+});
+$('#out').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-no]')) { e.preventDefault(); open(e.target.dataset.no); } });
+$('#summary').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; state.status = (state.status === b.dataset.st && b.dataset.st !== 'all') ? 'all' : b.dataset.st; render(); });
+$('#q').addEventListener('input', e => { state.q = e.target.value.trim(); render(); });
+$('#setup').addEventListener('change', e => { state.setup = e.target.value; render(); });
+document.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => { state.sort = b.dataset.sort; document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { state.view = b.dataset.view; try { localStorage.setItem('esg-view', state.view); } catch (_) {} document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+
+/* views and deep links: #effects, #shoot, #n<number> */
+function route() {
+  const h = location.hash, shoot = h === '#shoot';
+  $('#effectsview').hidden = shoot; $('#shootview').hidden = !shoot;
+  $('#v-effects').setAttribute('aria-current', shoot ? 'false' : 'page'); $('#v-shoot').setAttribute('aria-current', shoot ? 'page' : 'false');
+  if (/^#n\w+/.test(h) && ALL.length) open(h.slice(2), false);
+}
+window.addEventListener('hashchange', route);
+$('#shootview').addEventListener('click', e => { const a = e.target.closest('a[href^="#n"]'); if (!a) return; e.preventDefault(); history.replaceState(null, '', '#effects'); route(); open(a.getAttribute('href').slice(2)); });
+
+Promise.all([fetch('effects.json').then(r => r.json()), fetch('shoot.html').then(r => r.ok ? r.text() : '').catch(() => '')]).then(([data, shoot]) => {
+  ALL = data.map((r, i) => Object.assign(r, {_i: i, _tx: [r.no, r.name, r.shot_name, r.verdict, r.why, r.best_shot, r.command, ...(r.notes || [])].join(' ').toLowerCase()}));
+  const setups = [...new Map(ALL.filter(r => r.shot).map(r => [r.shot, r.shot_name || r.shot])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  $('#setup').insertAdjacentHTML('beforeend', setups.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join(''));
+  document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x.dataset.view === state.view));
+  summary(); render();
+  $('#shootbody').innerHTML = shoot || '<p class="empty">The shoot briefs could not be loaded.</p>';
+  route();
+}).catch(() => { $('#out').innerHTML = '<p class="empty">The effects list could not be loaded. Reload the page to try again.</p>'; });
+})();
+</script>

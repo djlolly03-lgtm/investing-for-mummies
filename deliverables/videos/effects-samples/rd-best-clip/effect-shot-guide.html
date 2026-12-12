@@ -213,6 +213,7 @@ const STATUS = [
   ['warn','Near · 7 to 7.9', r => band(r)==='warn', 'warn'],
   ['bad','Needs work · under 7', r => band(r)==='bad', 'bad'],
   ['foot','Needs new footage', r => r.needs_footage, 'cool'],
+  ['act','Needs her action', r => r.action, 'cool'],
   ['unv','Not scored yet', r => band(r)==='unv' || band(r)==='unbuilt', 'null'],
   ['ifm','Our own effects', r => band(r)==='ifm', 'cool'],
 ];
@@ -235,6 +236,7 @@ function frames(r) {
 function chips(r) {
   const c = [];
   if (r.needs_footage) c.push('<span class="chip cool">Needs new footage</span>');
+  if (r.action) c.push('<span class="chip cool">Needs her action</span>');
   if (band(r)==='unv') c.push('<span class="chip null">No original to score against</span>');
   if (r.added) c.push(`<span class="chip">New · ${esc(r.added)} Nov</span>`);
   return c.join('');
