@@ -63,6 +63,15 @@
         "cd /tmp && npx --yes serve -l 8796 --no-clipboard /private/tmp/claude-501/s/776547182315/scratchpad/pub"
       ],
       "port": 8796
+    },
+    {
+      "name": "infinity-website",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/lollyg/Developer/infinity/infinity-website && exec /usr/bin/python3 -m http.server 8770 --bind 127.0.0.1"
+      ],
+      "port": 8770
     }
   ]
 }

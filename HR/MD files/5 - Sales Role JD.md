@@ -9,8 +9,8 @@ invested and are slightly embarrassed about it.*
 
 ## The job
 
-**Fill the batch. 15–17 seats, every month.** That's the number, and it's visible — we run one batch,
-so there's nowhere to hide and nothing to argue about.
+**Fill the room.** The role is built around thirty women a month. We run one batch today; the second
+opens when there's demand to fill it, and creating that demand is the job.
 
 But here's what makes the role interesting. **You will be the only person in this business who speaks
 to the people who don't come.** Instagram tells us who's looking. Operations knows everyone who paid.

@@ -1,0 +1,199 @@
+<meta charset="utf-8">
+<title>IFM — Candidate Assessment: Shweta Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a3a5c; --navy-lt:#264d78; --teal:#2a9d8f; --teal-deep:#1f7a70;
+  --muted:#5a7d8a; --cream:#f7faf9; --mint:#bde9e4; --mint-lt:#e0f3f0;
+  --gold:#c9a84c; --gold-lt:#f5f0e0; --danger:#c0392b; --red-lt:#fdf0ee;
+  --line:#dfe9e7; --r-sec:16px; --r-card:14px; --r-pill:10px;
+}
+@page{ size:A4; margin:14mm 0 12mm; }
+@page:first{ margin-top:0; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;color:var(--navy);
+  font-family:"Nunito","Avenir Next",system-ui,sans-serif;
+  font-size:9.5pt;line-height:1.5;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+p{margin:0 0 2.8mm}
+strong,b{font-weight:700}
+em{font-style:italic}
+
+.sheet{width:210mm;position:relative}
+.body{padding:0 16mm}
+
+/* header */
+.hd{padding:9mm 16mm 8.5mm;color:#fff;position:relative;overflow:hidden;margin-bottom:6mm;
+  background:linear-gradient(135deg, var(--teal) 0%, var(--navy-lt) 52%, var(--navy) 100%)}
+.hd::after{content:"";position:absolute;right:-38mm;bottom:-42mm;width:120mm;height:120mm;
+  background:url('assets/ifm-logo-round.png') center/contain no-repeat;opacity:.06}
+.hd-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+.hd-logo{background:#fff;border-radius:12px;padding:2.6mm 3.8mm}
+.hd-logo img{height:9mm;width:auto;display:block}
+.hd-meta{text-align:right;font-size:7.8pt;line-height:1.7;color:#cfe6e3}
+.hd-meta b{color:#fff}
+.hd .eyebrow{font-size:7.2pt;letter-spacing:.3em;text-transform:uppercase;color:#8fd8cd;
+  font-weight:700;margin:7mm 0 0;position:relative;z-index:2}
+.hd h1{font-family:Lora,Georgia,serif;font-size:23pt;font-weight:700;margin:2.4mm 0 0;
+  letter-spacing:-.01em;position:relative;z-index:2}
+.hd .sub{font-size:10pt;color:#dbe7ee;font-weight:300;margin:2.4mm 0 0;position:relative;z-index:2}
+
+h2{font-family:Lora,Georgia,serif;font-size:14pt;font-weight:700;color:var(--navy);margin:0 0 3mm}
+h3{font-family:Lora,Georgia,serif;font-size:11.4pt;font-weight:600;color:var(--teal-deep);
+  margin:5.5mm 0 2.4mm}
+
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm;margin:0 0 5mm;break-inside:avoid}
+.gl{background:var(--cream);border:.25mm solid var(--line);border-radius:var(--r-card);padding:3.4mm}
+.gl .k{font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-deep);
+  font-weight:700;display:block;margin-bottom:1.4mm}
+.gl .v{font-size:9.6pt;font-weight:700;color:var(--navy);line-height:1.3}
+.gl .s{font-size:8pt;color:var(--muted);margin-top:.6mm;display:block;line-height:1.4}
+
+/* verdict */
+.verdict{break-inside:avoid;background:var(--mint-lt);border-left:1.4mm solid var(--teal);
+  border-radius:0 var(--r-card) var(--r-card) 0;padding:4.4mm 5.6mm;margin:0 0 5mm}
+.verdict .big{font-family:Lora,Georgia,serif;font-size:12.4pt;line-height:1.36;font-weight:700;
+  margin-bottom:2.4mm}
+.verdict p:last-child{margin-bottom:0}
+
+/* two columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:0 0 4mm}
+.col h4{margin:0 0 2.6mm;font-size:9.6pt;font-weight:800;letter-spacing:.02em}
+.col.for h4{color:#1e7a46}
+.col.against h4{color:var(--danger)}
+.item{break-inside:avoid;border-radius:10px;padding:3mm 3.8mm;margin-bottom:2.2mm}
+.col.for .item{background:#edf8f1;border:.25mm solid #c9e8d5}
+.col.against .item{background:var(--red-lt);border:.25mm solid #f2cfc9}
+.item b{display:block;font-size:9pt;color:var(--navy);margin-bottom:.8mm}
+.item p{margin:0;font-size:8.4pt;line-height:1.45;color:#4a6572}
+
+/* timeline */
+.tl{width:100%;border-collapse:collapse;margin:0 0 4mm;break-inside:avoid}
+.tl th{background:var(--navy);color:#fff;text-align:left;font-size:7.4pt;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:700;padding:2.4mm 3.6mm}
+.tl td{padding:2.2mm 3.6mm;border-bottom:.25mm solid var(--line);font-size:8.6pt;vertical-align:top}
+.tl tr:nth-child(even) td{background:var(--cream)}
+.tl td:first-child{font-weight:700;color:var(--navy);width:46mm}
+.tl td:nth-child(2){width:30mm;color:var(--muted)}
+.tl td:last-child{color:#4a6572}
+
+/* ask */
+.ask{break-inside:avoid;background:#fff;border:.5mm solid var(--teal);border-radius:var(--r-sec);padding:4.6mm 5.6mm;
+  margin:0 0 4mm;box-shadow:0 2mm 7mm rgba(42,157,143,.09)}
+.ask .hdr{font-family:Lora,Georgia,serif;font-size:11.8pt;font-weight:700;color:var(--teal-deep);
+  margin:0 0 2.6mm}
+.ask ol{margin:0;padding-left:5.4mm}
+.ask li{font-size:9pt;line-height:1.5;margin-bottom:2mm}
+.ask li::marker{font-weight:800;color:var(--teal)}
+.ask .q{background:var(--navy);color:#fff;border-radius:var(--r-pill);padding:3mm 4.2mm;
+  font-size:9.4pt;font-weight:600;margin:2.6mm 0 0;line-height:1.45}
+.ask .q b{color:var(--mint)}
+
+.note{break-inside:avoid;background:var(--gold-lt);border-left:1.4mm solid var(--gold);
+  border-radius:0 var(--r-card) var(--r-card) 0;padding:3.4mm 5mm;margin:0 0 4mm}
+.note .k{font-size:7.2pt;letter-spacing:.24em;text-transform:uppercase;color:#8a6d1f;
+  font-weight:700;display:block;margin-bottom:1.6mm}
+.note p:last-child{margin-bottom:0}
+
+.foot{border-top:.25mm solid var(--line);margin:4mm 16mm 0;padding-top:2.6mm;display:flex;
+  justify-content:space-between;align-items:center;font-size:7.6pt;color:var(--muted);
+  break-inside:avoid}
+.foot img{height:6.4mm;width:auto;opacity:.8}
+</style>
+
+<div class="sheet">
+  <div class="hd">
+    <div class="hd-top">
+      <div class="hd-logo"><img src="assets/ifm-logo-wide.png" alt="Investing for Mummies"></div>
+      <div class="hd-meta">
+        <b>CV review · 14 Dec 2026</b><br>
+        Role: Enrolment &amp; Growth Executive<br>
+        Via: Roshni, HR &mdash; Thane
+      </div>
+    </div>
+    <p class="eyebrow">Candidate assessment &middot; internal</p>
+    <h1>Tabassum</h1>
+    <p class="sub">Inside sales &amp; customer care &middot; 29 &middot; English, Hindi, Kannada</p>
+  </div>
+
+  <div class="body">
+    <div class="glance">
+      <div class="gl"><span class="k">Sold on the phone</span><span class="v">Yes</span>
+        <span class="s">Demat accounts, credit cards &mdash; outbound</span></div>
+      <div class="gl"><span class="k">Worked</span><span class="v">6 months</span>
+        <span class="s">out of the last five years</span></div>
+      <div class="gl"><span class="k">Level</span><span class="v">IC</span>
+        <span class="s">Never managed &mdash; no step down</span></div>
+      <div class="gl"><span class="k">Education</span><span class="v">B.A.</span>
+        <span class="s">PUC / SSLC &mdash; Karnataka</span></div>
+    </div>
+
+    <div class="verdict">
+      <p class="big">She has actually done the job &mdash; but she has barely worked since 2022.</p>
+      <p>Where Shweta had an unbroken record and no consumer selling, Tabassum is the reverse:
+      <strong>real B2C outbound phone sales of a financial product</strong>, and a five-year record
+      with a six-month job in it. <strong>Phone screen her before anything else.</strong> It settles
+      most of this in ten minutes, and the whole role is phone work anyway.</p>
+    </div>
+
+    <table class="tl">
+      <tr><th>Where</th><th>When</th><th>What</th></tr>
+      <tr><td>eSyests Ennovations</td><td>Jan &ndash; Aug 2025</td><td>Sales Coordinator. Supported the sales team, inquiries and follow-ups, quotations and records. Six months.</td></tr>
+      <tr><td style="color:var(--danger)">&mdash; no record &mdash;</td><td style="color:var(--danger)">Jan 2022 &ndash; Jan 2025</td><td style="color:var(--danger)"><b>Three years unexplained.</b> And again Aug 2025 to now &mdash; a further 16 months.</td></tr>
+      <tr><td>5Paisa Capital</td><td>May 2020 &ndash; Jan 2022</td><td>Customer Care Executive (Sales). <b>Sold Demat and trading accounts on outbound calls.</b> Claims she hit targets.</td></tr>
+      <tr><td>Teleperformance</td><td>Mar 2019 &ndash; Apr 2020</td><td>Inside Sales, Kotak credit cards. Generated leads, promoted the product, processed applications.</td></tr>
+    </table>
+
+    <div class="cols">
+      <div class="col for">
+        <h4>&#10003; The case for</h4>
+        <div class="item"><b>She has sold to consumers, on the phone</b>
+          <p>Demat accounts and credit cards, outbound, to individuals spending their own money. <b>This is the exact gap that ruled out the last candidate.</b></p></div>
+        <div class="item"><b>Financial products, retail customers</b>
+          <p>5Paisa is retail broking. She has spoken to people who wanted to start investing and didn't know how &mdash; our customer, at a different income level.</p></div>
+        <div class="item"><b>She claims a target</b>
+          <p>"Achieved sales targets." No figure, but she's claiming a number rather than disowning one. Worth pressing for the actual number.</p></div>
+        <div class="item"><b>Individual contributor throughout</b>
+          <p>Never managed a team, so no step down in scope &mdash; and this profile normally sits inside our band.</p></div>
+      </div>
+      <div class="col against">
+        <h4>&#10007; The case against</h4>
+        <div class="item"><b>Six months worked in five years</b>
+          <p>Three years missing from Jan 2022, then six months, then sixteen more months missing. May be entirely legitimate &mdash; but it is the first thing to establish.</p></div>
+        <div class="item"><b>Wrong register, possibly</b>
+          <p>Credit-card and Demat dialling is high-volume and script-driven. Our customer is "amongst the wealthiest women" deciding on &#8377;21,000 and sixteen hours. <b>Shweta couldn't do the volume; Tabassum may not do the warmth.</b></p></div>
+        <div class="item"><b>Last role was coordination again</b>
+          <p>"Sales Coordinator" &mdash; supporting a sales team, not carrying it. And it ended after six months with oddly precise dates.</p></div>
+        <div class="item"><b>No numbers, and a thin CV</b>
+          <p>One page, no figures anywhere, CRM listed without naming which. Written English is correct but plain &mdash; worth testing, since half this job is written.</p></div>
+      </div>
+    </div>
+
+    <div class="ask">
+      <p class="hdr">Phone screen &mdash; ten minutes, before anything else</p>
+      <ol>
+        <li><b>"Walk me through the last five years."</b> Open, no judgement. Just listen to the answer.</li>
+        <li><b>"At 5Paisa, what was your target &mdash; and did you hit it?"</b> The question that would have saved an hour yesterday.</li>
+        <li><b>"How many calls a day were you making?"</b> Gets at the register without asking directly.</li>
+        <li><b>"Why did eSyests end after six months?"</b></li>
+        <li><b>Salary expectation</b> &mdash; our band is &#8377;25,000&ndash;40,000.</li>
+      </ol>
+      <div class="q">"You've sold Demat accounts and credit cards on the phone. Our customer is a wealthy
+        South Bombay woman deciding whether to give us sixteen hours of her life.
+        <b>What's different about that call?"</b></div>
+    </div>
+
+    <div class="note">
+      <span class="k">How to read the answer</span>
+      <p>If she talks about <strong>listening, pace, and not pitching</strong> &mdash; she understands the
+      customer and is worth bringing in. If she describes <strong>a better script</strong>, she doesn't.<br>
+      <strong>And the sourcing worked.</strong> Roshni's call-centre network is the right pool for this role &mdash;
+      people who have sold to individuals on the phone, which LinkedIn will not surface. Keep it open.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Candidate assessment &middot; Tabassum &middot; Investing for Mummies &middot; internal</span>
+    <img src="assets/ifm-logo-wide.png" alt=""></div>
+</div>

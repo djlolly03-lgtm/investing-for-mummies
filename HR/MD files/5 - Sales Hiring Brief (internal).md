@@ -7,17 +7,25 @@ and what we learned the hard way. **2 December 2026.**
 
 ## The number, and the bands
 
-> **Fill the batch. One batch, 15–17 seats.**
-> It sells in the month before it runs — January's seats are sold in December.
+> **The role is built against 30 women a month — two batches of 15.**
+> Seats sell in the month before the batch runs: January's are sold in December.
 
-**Our best batch has ever sold out at 10 to 12.** A full 15–17 is above anything we've achieved, so
-agree the bands before anyone starts, not in the month they're missed:
+**Today we run one batch.** Frame it to candidates as: the second batch opens when there's demand to
+fill it, and generating that demand is the job. **Do not describe it as a precondition** — it's the
+outcome we're hiring for.
+
+**Be honest about the starting point.** Our best batch has ever sold out at 10 to 12, and ~200 women
+have been through the room in total. Thirty a month is well beyond anything we've done. **Agree the
+bands before anyone starts, not in the month they're missed:**
 
 | | |
 |---|---|
-| **15+** | Clear pass |
-| **12–14** | A conversation |
-| **Under 12** | It hasn't worked |
+| **A full first batch** | A good month |
+| **A second batch opening** | The win — what the role exists for |
+| **Consistently under 10** | It isn't working; look at it together |
+
+**Why 30 and not 15:** hiring against the batch we already fill sets the ceiling at where we are.
+The role only pays for itself if it grows the room.
 
 ---
 

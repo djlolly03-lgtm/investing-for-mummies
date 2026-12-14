@@ -1,0 +1,197 @@
+<meta charset="utf-8">
+<title>IFM — Candidate Assessment: Shweta Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a3a5c; --navy-lt:#264d78; --teal:#2a9d8f; --teal-deep:#1f7a70;
+  --muted:#5a7d8a; --cream:#f7faf9; --mint:#bde9e4; --mint-lt:#e0f3f0;
+  --gold:#c9a84c; --gold-lt:#f5f0e0; --danger:#c0392b; --red-lt:#fdf0ee;
+  --line:#dfe9e7; --r-sec:16px; --r-card:14px; --r-pill:10px;
+}
+@page{ size:A4; margin:14mm 0 12mm; }
+@page:first{ margin-top:0; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;color:var(--navy);
+  font-family:"Nunito","Avenir Next",system-ui,sans-serif;
+  font-size:9.5pt;line-height:1.5;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+p{margin:0 0 2.8mm}
+strong,b{font-weight:700}
+em{font-style:italic}
+
+.sheet{width:210mm;position:relative}
+.body{padding:0 16mm}
+
+/* header */
+.hd{padding:9mm 16mm 8.5mm;color:#fff;position:relative;overflow:hidden;margin-bottom:6mm;
+  background:linear-gradient(135deg, var(--teal) 0%, var(--navy-lt) 52%, var(--navy) 100%)}
+.hd::after{content:"";position:absolute;right:-38mm;bottom:-42mm;width:120mm;height:120mm;
+  background:url('assets/ifm-logo-round.png') center/contain no-repeat;opacity:.06}
+.hd-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+.hd-logo{background:#fff;border-radius:12px;padding:2.6mm 3.8mm}
+.hd-logo img{height:9mm;width:auto;display:block}
+.hd-meta{text-align:right;font-size:7.8pt;line-height:1.7;color:#cfe6e3}
+.hd-meta b{color:#fff}
+.hd .eyebrow{font-size:7.2pt;letter-spacing:.3em;text-transform:uppercase;color:#8fd8cd;
+  font-weight:700;margin:7mm 0 0;position:relative;z-index:2}
+.hd h1{font-family:Lora,Georgia,serif;font-size:23pt;font-weight:700;margin:2.4mm 0 0;
+  letter-spacing:-.01em;position:relative;z-index:2}
+.hd .sub{font-size:10pt;color:#dbe7ee;font-weight:300;margin:2.4mm 0 0;position:relative;z-index:2}
+
+h2{font-family:Lora,Georgia,serif;font-size:14pt;font-weight:700;color:var(--navy);margin:0 0 3mm}
+h3{font-family:Lora,Georgia,serif;font-size:11.4pt;font-weight:600;color:var(--teal-deep);
+  margin:5.5mm 0 2.4mm}
+
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm;margin:0 0 5mm;break-inside:avoid}
+.gl{background:var(--cream);border:.25mm solid var(--line);border-radius:var(--r-card);padding:3.4mm}
+.gl .k{font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-deep);
+  font-weight:700;display:block;margin-bottom:1.4mm}
+.gl .v{font-size:9.6pt;font-weight:700;color:var(--navy);line-height:1.3}
+.gl .s{font-size:8pt;color:var(--muted);margin-top:.6mm;display:block;line-height:1.4}
+
+/* verdict */
+.verdict{break-inside:avoid;background:var(--mint-lt);border-left:1.4mm solid var(--teal);
+  border-radius:0 var(--r-card) var(--r-card) 0;padding:4.4mm 5.6mm;margin:0 0 5mm}
+.verdict .big{font-family:Lora,Georgia,serif;font-size:12.4pt;line-height:1.36;font-weight:700;
+  margin-bottom:2.4mm}
+.verdict p:last-child{margin-bottom:0}
+
+/* two columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:0 0 4mm}
+.col h4{margin:0 0 2.6mm;font-size:9.6pt;font-weight:800;letter-spacing:.02em}
+.col.for h4{color:#1e7a46}
+.col.against h4{color:var(--danger)}
+.item{break-inside:avoid;border-radius:10px;padding:3mm 3.8mm;margin-bottom:2.2mm}
+.col.for .item{background:#edf8f1;border:.25mm solid #c9e8d5}
+.col.against .item{background:var(--red-lt);border:.25mm solid #f2cfc9}
+.item b{display:block;font-size:9pt;color:var(--navy);margin-bottom:.8mm}
+.item p{margin:0;font-size:8.4pt;line-height:1.45;color:#4a6572}
+
+/* timeline */
+.tl{width:100%;border-collapse:collapse;margin:0 0 4mm;break-inside:avoid}
+.tl th{background:var(--navy);color:#fff;text-align:left;font-size:7.4pt;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:700;padding:2.4mm 3.6mm}
+.tl td{padding:2.2mm 3.6mm;border-bottom:.25mm solid var(--line);font-size:8.6pt;vertical-align:top}
+.tl tr:nth-child(even) td{background:var(--cream)}
+.tl td:first-child{font-weight:700;color:var(--navy);width:46mm}
+.tl td:nth-child(2){width:30mm;color:var(--muted)}
+.tl td:last-child{color:#4a6572}
+
+/* ask */
+.ask{break-inside:avoid;background:#fff;border:.5mm solid var(--teal);border-radius:var(--r-sec);padding:4.6mm 5.6mm;
+  margin:0 0 4mm;box-shadow:0 2mm 7mm rgba(42,157,143,.09)}
+.ask .hdr{font-family:Lora,Georgia,serif;font-size:11.8pt;font-weight:700;color:var(--teal-deep);
+  margin:0 0 2.6mm}
+.ask ol{margin:0;padding-left:5.4mm}
+.ask li{font-size:9pt;line-height:1.5;margin-bottom:2mm}
+.ask li::marker{font-weight:800;color:var(--teal)}
+.ask .q{background:var(--navy);color:#fff;border-radius:var(--r-pill);padding:3mm 4.2mm;
+  font-size:9.4pt;font-weight:600;margin:2.6mm 0 0;line-height:1.45}
+.ask .q b{color:var(--mint)}
+
+.note{break-inside:avoid;background:var(--gold-lt);border-left:1.4mm solid var(--gold);
+  border-radius:0 var(--r-card) var(--r-card) 0;padding:3.4mm 5mm;margin:0 0 4mm}
+.note .k{font-size:7.2pt;letter-spacing:.24em;text-transform:uppercase;color:#8a6d1f;
+  font-weight:700;display:block;margin-bottom:1.6mm}
+.note p:last-child{margin-bottom:0}
+
+.foot{border-top:.25mm solid var(--line);margin:4mm 16mm 0;padding-top:2.6mm;display:flex;
+  justify-content:space-between;align-items:center;font-size:7.6pt;color:var(--muted);
+  break-inside:avoid}
+.foot img{height:6.4mm;width:auto;opacity:.8}
+</style>
+
+<div class="sheet">
+  <div class="hd">
+    <div class="hd-top">
+      <div class="hd-logo"><img src="assets/ifm-logo-wide.png" alt="Investing for Mummies"></div>
+      <div class="hd-meta">
+        <b>Interview: today, 14 Dec 2026</b><br>
+        Role: Enrolment &amp; Growth Executive<br>
+        Band: ₹25,000 – ₹40,000 / month
+      </div>
+    </div>
+    <p class="eyebrow">Candidate assessment · internal</p>
+    <h1>Shweta Singh</h1>
+    <p class="sub">Sales Team Lead, Shivaami · Thane · 8 years' experience</p>
+  </div>
+
+  <div class="body">
+    <div class="glance">
+      <div class="gl"><span class="k">Experience</span><span class="v">8 years</span>
+        <span class="s">Jun 2018 → today, no gaps</span></div>
+      <div class="gl"><span class="k">Current</span><span class="v">Team Lead</span>
+        <span class="s">Shivaami, 11 months, reports to COO</span></div>
+      <div class="gl"><span class="k">Languages</span><span class="v">3</span>
+        <span class="s">English, Hindi, Marathi</span></div>
+      <div class="gl"><span class="k">Education</span><span class="v">In progress</span>
+        <span class="s">Final exams May 2027</span></div>
+    </div>
+
+    <div class="verdict">
+      <p class="big">Stronger on paper than our last hire — but the risk is the opposite one.</p>
+      <p>Wendy's problem was reliability. Shweta's record is solid there: eight unbroken years and a
+      genuine call-centre pedigree. <strong>The open question is whether she can sell to an individual.</strong>
+      Everything she has sold so far has been software licences to IT buyers.</p>
+    </div>
+
+    <table class="tl">
+      <tr><th>Where</th><th>When</th><th>What</th></tr>
+      <tr><td>Shivaami / Axima</td><td>Jan 2026 – now</td><td>Sales Team Lead. Microsoft, Check Point and Zoho portfolios. Reports to the COO.</td></tr>
+      <tr><td>Hexaware (McAfee)</td><td>Aug 2022 – Dec 2025</td><td>Team Coach. Led and mentored 12+ service reps; acting Team Lead from Oct 2023.</td></tr>
+      <tr><td>Radon Assurance</td><td>Aug 2019 – May 2022</td><td>Business Development Manager. Retention and upselling.</td></tr>
+      <tr><td>Teleperformance</td><td>Jun 2018 – Jun 2019</td><td>Senior CSE, Barclays UK process. Escalations and floor support.</td></tr>
+    </table>
+
+    <div class="cols">
+      <div class="col for">
+        <h4>✓ The case for</h4>
+        <div class="item"><b>She's already had the training we were going to buy</b>
+          <p>Teleperformance and Hexaware. She has lived dispositions, KPIs, escalations and floor support — the two days at the Thane call centre we were arranging, she doesn't need.</p></div>
+        <div class="item"><b>Three years coaching 12+ reps</b>
+          <p>She can write the objection bank rather than needing it handed to her. That inverts the exact dependency that sank the last hire.</p></div>
+        <div class="item"><b>She sells Zoho today</b>
+          <p>Shivaami is a Google / Microsoft / Zoho reseller. We run Zoho Bigin. The "the CRM can't do that" problem may simply not arise.</p></div>
+        <div class="item"><b>Eight years, no gaps, local</b>
+          <p>Continuous since 2018, Thane-based, Marathi and Hindi as well as English. LinkedIn matches the CV exactly — no inflation.</p></div>
+      </div>
+      <div class="col against">
+        <h4>✕ The case against</h4>
+        <div class="item"><b>She has never sold to a consumer</b>
+          <p>Microsoft and Check Point licences go to IT buyers on procurement cycles. Persuading a 38-year-old woman to spend ₹21,000 on herself is a different muscle. <b>The main risk.</b></p></div>
+        <div class="item"><b>Service and coaching, not hunting</b>
+          <p>Teleperformance was inbound. Hexaware was coaching. Radon was retention. Shivaami is managing a team. Little sign of finding people who didn't come to her — a third of this job.</p></div>
+        <div class="item"><b>No numbers anywhere</b>
+          <p>Eight years in sales and not one quota, attainment or revenue figure across two pages. Conspicuous on a sales CV.</p></div>
+        <div class="item"><b>A step down in scope</b>
+          <p>Team Lead reporting to a COO → a team of one, making her own dials. Also: 11 months in the current job, and a team lead at eight years may sit above our band.</p></div>
+      </div>
+    </div>
+
+    <div class="ask">
+      <p class="hdr">What to settle today</p>
+      <ol>
+        <li><b>Why leave after eleven months?</b> Listen for whether it's a push or a pull.</li>
+        <li><b>Salary expectation</b> — before she likes us, not after.</li>
+        <li><b>Run the mock call.</b> You're a 38-year-old mum, two kids, husband handles the money, ₹21,000 feels like a lot and Nariman Point is far. This settles the whole question.</li>
+        <li><b>Ask for one number</b> from any job she's had. If none comes, that tells you something.</li>
+        <li><b>Graduation finals are May 2027.</b> Not a filter — just understand how it sits alongside the job.</li>
+      </ol>
+      <div class="q">"You've sold licences to IT managers. Now sell me — a 38-year-old mum — a ₹21,000 course
+        for myself. <b>What changes?</b>"</div>
+    </div>
+
+    <div class="note">
+      <span class="k">Two notes</span>
+      <p><strong>Skip the resourcefulness test.</strong> Given she sells Zoho for a living, she'll pass it.
+      Spend the time on the mock call instead.<br>
+      <strong>Socials:</strong> LinkedIn found and consistent with the CV. Everything else under that name is
+      a different person — a news anchor, a company secretary, a recruiter. Common name; read nothing into it.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Candidate assessment · Shweta Singh · Investing for Mummies · internal</span>
+    <img src="assets/ifm-logo-wide.png" alt=""></div>
+</div>
