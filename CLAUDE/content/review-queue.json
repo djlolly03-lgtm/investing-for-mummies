@@ -1,8 +1,56 @@
 {
- "generated_by": "daily-content-processor 2026-12-08",
- "note": "8 Dec run: 15 roots, 243 folders, 2,859 media files, 0 listing errors — 22 new files since the 4 Dec scan, 0 gone; 44 files in 8 Content Library folders had no row (22 new plus 22 that had sat there since 24 Nov–3 Dec). All 44 are now catalogued as 15 rows (IFM-1224..1238). Nothing is left uncatalogued except the known Aakara — June 2026 mirror. Items 1–6 are new today; the rest are carried.",
- "count": 42,
+ "generated_by": "daily-content-processor 2026-12-15",
+ "note": "15 Dec run: 15 roots, 253 folders, 2,988 media files, 0 listing errors (single pass) — 66 new files since the 11 Dec scan, 0 gone, plus 30 from 9–10 Dec that the 11 Dec run never staged. 96 files across 10 Content Library folders are now catalogued as 26 rows (IFM-1239..1264); the only ones left without a row are deliberate: 8 superseded Year End Recap versions, 3 superseded Nagpur reel versions and one reference sheet. All 10 folders mirrored to IFM Content Archive/From Sakshi. Items 1–8 are new today; the rest are carried.",
+ "count": 50,
  "items": [
+  {
+   "source": "Preview clips owed — 26 new Video rows from 15 Dec (IFM-1239..1264) are invisible in the Library, on top of 8 Dec's 15 and 1 Dec's 15",
+   "title": "Every row staged on 15 Dec is video, so the V1 Library count did not move; they show in the hub only. Worth doing first, all small finished reels: IFM-1239 Year End Recap (28 MB), IFM-1240 intro reel v7 (15 MB), IFM-1241 US Fed (42 MB), IFM-1243 Christmas sale trap (43 MB), IFM-1252 What happens in a batch (29 MB), IFM-1250 Mumbai to Nagpur (42 MB). Then the eleven 18 Nov class moments IFM-1253..1263 (21–144 MB each). Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "US Fed reel (IFM-1241) shows figures this run did not verify",
+   "title": "On-screen cards say 'FED HIKE · 9 DEC 2026 · UPPER LIMIT 4.25% (+0.25%)' and a headline 'Sensex tumbles over 650 points' for 10 Dec. Marked Hero / social-ready as a finished reel, but the numbers are as shown, not checked against the Fed statement. The Christmas reel (IFM-1243) likewise quotes 'over 70% of online carts' (avg 70.22%). Real-data rule (8 Nov) applies before posting.",
+   "folder_url": "https://drive.google.com/drive/folders/1KFIht2o9P6YYhsrOlSyhojjBc4nxqbqk",
+   "status": "needs_review"
+  },
+  {
+   "source": "Office vox pop (IFM-1248 reel, IFM-1249 raw interviews) — consent not recorded, and the reel is not link-shared",
+   "title": "'Content Library/Infinity Q&A' holds 8 raw interviews of office staff (4.5 GB) and a 27-second cut, IFM_fun_reel_v1, ending '@investingformummies'. These are not IFM students; nothing records that they agreed to appear on IFM's Instagram, so social is blank on both rows. The 8 interviews are one folder row because none has been watched — split per person once transcribed. IFM_fun_reel_v1.mp4 and IFM_Mumbai_to_Nagpur_reel_v4.mp4 (IFM-1250) are not shared by link, so their Drive links open only for accounts with access; share them if the team should open them from the hub.",
+   "folder_url": "https://drive.google.com/drive/folders/1Yq-cOFn3Rz040nIMOUzUxlaI9KsTUMkX",
+   "status": "needs_review"
+  },
+  {
+   "source": "Mumbai to Nagpur reel v4 (IFM-1250) — check against the no-EO-in-marketing rule before posting",
+   "title": "The frames seen say only 'Nagpur' ('NAGPUR, YOU WERE AMAZING!'), but the cut was sampled every 6 seconds, not watched. It lives in the folder 'Nagpur EO' and is built from the EO Nagpur clips. v1–v3 sit beside it and were not catalogued.",
+   "folder_url": "https://drive.google.com/drive/folders/1-mrNfA4x3H7o89Q-R89VVTGHOfAs5L5Z",
+   "status": "needs_review"
+  },
+  {
+   "source": "Three more topic folders have raw takes and no finished reel yet: Santa Rally, Secret Santa, Bosch",
+   "title": "IFM-1245 Santa Rally (6 takes, 1.33 GB), IFM-1246 Secret Santa (4 takes), IFM-1247 Bosch (6 takes, uploaded 15 Dec). One folder row each; topics are from the folder names only — what the Bosch angle is, is unknown. When a finished reel lands the next run catalogues it as its own row.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "Hiral Media Kit — ten new rank-3 entries to glance at (15 Dec)",
+   "title": "Portrait: IFM-1242 (cream top, office chair), 1244 (peach shirt-dress), 1245 (cream knit, maroon stripe), 1246 (cream turtleneck), 1247 (green kurta, pink cuffs). Teaching: IFM-1253 (Growth and Comfort slide), 1259 (Types of Insurance), 1260 (Strong Health Plan), 1263 (Asset Classes). Candid: IFM-1254 (seated with laptop). All rank 3 (hidden by default): video frames, identity by eye. Nothing new reached rank 1 or 2, and no Drive Media Kit copies were made (no Hero portrait/teaching still).",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "Who is the woman in the white shirt at the 18 Nov session? (IFM-1256)",
+   "title": "She sits at the far end of the boardroom table in 8 of the 48 clips, sometimes speaking. Catalogued as a participant; if she is a guest speaker or team member the row should say so.",
+   "folder_url": "https://drive.google.com/drive/folders/1Rf7Akg0yOpKli7g3UY6dL4eHFX5grmgN",
+   "status": "needs_review"
+  },
+  {
+   "source": "The 11 Dec run scanned but staged nothing — 30 files from 9–10 Dec were caught up on 15 Dec",
+   "title": "The Friday 11 Dec scan saw Christmas shopping, Santa Rally, Secret Santa, Us Feed and Year End Videos (30 files) and wrote no rows, no queue and no commit. All are catalogued now (IFM-1239..1246). If a run finds files and stages nothing it should say why; this one left no trace.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
   {
    "source": "Preview clips owed — 15 new Video rows from 8 Dec (IFM-1224..1238) are invisible in the Library, on top of 1 Dec's 15",
    "title": "8 Dec staged 15 rows, all video, so the V1 Library count did not move (1,152 → 1,152); they show in the hub only. Worth doing first: IFM-1224, the finished Repo-rate / FD reel (34 MB, Hero, social-ready), then the EO Nagpur talk clips IFM-1235 and IFM-1237 (77–94 MB). The six raw-take folder rows (IFM-1225..1230) need a clip from one take each; IFM-1230 is a 900 MB single take, so cut from the first minutes. The 1 Dec backlog (IFM-1207..1223, minus the two photos) is still owed. Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",
