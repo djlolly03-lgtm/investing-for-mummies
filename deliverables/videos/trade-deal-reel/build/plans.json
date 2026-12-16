@@ -1,0 +1,83 @@
+{
+ "simple": [
+  {
+   "fx": "headline-wall",
+   "start": 0.1,
+   "end": 3.6,
+   "count": 9,
+   "gap": 0.15,
+   "total": "SIMPLE",
+   "label": " version, coming up",
+   "text": "Reciprocal tariffs recalibrated in bilateral pact::Business|Non-tariff barriers eased under new framework::Economy|Duty concessions notified for key sectors::Policy|Rules of origin tightened for exporters::Trade|Trade deficit set to narrow, say analysts::Markets"
+  }
+ ],
+ "better": [
+  {
+   "fx": "backdrop-word",
+   "start": 0.9,
+   "end": 2.37,
+   "text": "REALLY?",
+   "color": "#f6c63c",
+   "font": "bold"
+  }
+ ],
+ "power": [
+  {
+   "fx": "liquid-glass-graph",
+   "start": 0.7,
+   "end": 3.87,
+   "text": "Buying power, US$",
+   "from": "0",
+   "to": "500B",
+   "color": "#f6c63c"
+  }
+ ],
+ "edge": [
+  {
+   "fx": "checklist",
+   "start": 0.3,
+   "end": 3.13,
+   "title": "Tariff into America",
+   "text": "India::17%|Bangladesh::18%|Vietnam::20%"
+  }
+ ],
+ "noteveryone": [
+  {
+   "fx": "red-collage",
+   "start": 0.05,
+   "end": 3.23,
+   "text": "EVERYONE?",
+   "color": "#f6c63c",
+   "lines": "SOME WIN.|SOME LOSE.|SAME DEAL.",
+   "tag": "INVESTING FOR MUMMIES"
+  }
+ ],
+ "investor": [
+  {
+   "fx": "cover-star",
+   "start": 0.7,
+   "end": 2.83,
+   "text": "INVESTOR",
+   "color": "#f6c63c",
+   "issue": "INVESTING FOR MUMMIES  \u00b7  THE TRADE DEAL ISSUE",
+   "lines": "Trade|deal,|decoded"
+  }
+ ],
+ "headlines": [
+  {
+   "fx": "match-cut",
+   "start": 0.1,
+   "end": 2.2,
+   "text": "headlines",
+   "color": "#1c3a63"
+  }
+ ],
+ "interesting": [
+  {
+   "fx": "dot-reveal",
+   "start": 0.0,
+   "end": 1.1,
+   "color": "#f6c63c"
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="tl.js"></script>
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:P;src:url(PlayfairI.ttf);font-weight:400 900;font-style:italic}
+@font-face{font-family:A;src:url(Anton.ttf)}
+@font-face{font-family:L;src:url(Lora.ttf);font-weight:400 700}
+@font-face{font-family:C;src:url(caveat-latin.woff2);font-weight:400 700}
+:root{--cream:#f4ead6;--blush:#eab9b2;--teal:#1d5a61;--teal2:#123e44;--gold:#e3a53a;--ink:#23292b;--red:#b5463a;--thread:#fffaf0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:M,sans-serif}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+/* a fabric patch: woven ground, a running stitch just inside the edge, a soft shadow so it sits ON the picture */
+.patch{position:absolute;background-image:url(weave.png);background-size:256px;background-blend-mode:multiply;background-color:#eae8dc;
+  border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.34),0 2px 4px rgba(0,0,0,.3),inset 0 0 0 1px rgba(0,0,0,.08);color:#1c3a63;white-space:nowrap;
+  font-weight:800;transform-origin:50% 50%}
+.patch::after{content:"";position:absolute;inset:7px;border:3px dashed var(--st,#1c3a63);border-radius:10px;opacity:.9;pointer-events:none}
+.patch.teal{background-color:#1c3a63;color:#fff;--st:#eae8dc}
+.patch.gold{background-color:#f6c63c;color:#16191f;--st:#fff6df}
+.patch.blush{background-color:#f4f1e4;color:#1c3a63;--st:#1c3a63}
+.patch.red{background-color:#142b4b;color:#f6c63c;--st:#f6c63c}
+/* captions: the format of the earlier IFM reels (white Montserrat 800 on a soft dark box, gold key words) */
+.cap{position:absolute;left:50%;top:1350px;white-space:nowrap;font-weight:800;font-size:84px;color:#fff;letter-spacing:-.3px;
+  padding:8px 24px 10px;border-radius:18px;text-shadow:0 3px 10px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.9);background:rgba(18,22,30,.5)}
+.cap b{color:#f6c63c;font-weight:800}
+.cap u{text-decoration:none;background:#f6c63c;color:#16191f;text-shadow:none;padding:0 12px 2px;border-radius:10px;margin:0 -2px}
+svg{position:absolute;overflow:visible}
+.hand{font-family:C;font-weight:700;color:#fffaf0;text-shadow:0 2px 8px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.8)}
+</style></head><body><div id="st"></div>
+<script>
+const TL=window.TL, st=document.getElementById('st');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const pr=(f,f0,d)=>cl((f-f0)/d);
+const pop=(f,f0,d=7)=>f<f0?0:eb(pr(f,f0,d));
+/* patch(html, cx, cy, {cls, size, rot, f, at, pad, out}) : pops in at frame `at`, sewn flat with a tiny settle in rotation */
+function patch(html,cx,cy,o={}){const f=o.f??99,at=o.at??0; if(f<at) return ''; const p=pop(f,at,o.d??7); const rot=(o.rot??0)+(1-cl(pr(f,at,9)))*(o.spin??-7);
+  const op=cl((f-at+1)/2)*(o.out!=null?1-pr(f,o.out,4):1);
+  return `<div class="patch ${o.cls||''}" style="left:${cx}px;top:${cy}px;font-size:${o.size||40}px;padding:${o.pad||'16px 30px 17px'};opacity:${op};transform:translate(-50%,-50%) rotate(${rot}deg) scale(${.55+.45*p});${o.css||''}">${html}</div>`}
+/* a running stitch that sews itself from x0 to x1 */
+function stitch(x0,y0,x1,y1,p,col='#fffaf0',w=5){const len=Math.hypot(x1-x0,y1-y0),n=Math.floor(len/26*cl(p));let s='';const ux=(x1-x0)/len,uy=(y1-y0)/len;
+  for(let i=0;i<n;i++){const a=i*26,b=a+15;s+=`<line x1="${x0+ux*a}" y1="${y0+uy*a}" x2="${x0+ux*b}" y2="${y0+uy*b}"/>`}
+  return `<svg width="1080" height="1920" style="left:0;top:0"><g stroke="${col}" stroke-width="${w}" stroke-linecap="round" style="filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))">${s}</g></svg>`}
+const flagUS=`<svg width="66" height="44" style="position:relative;display:inline-block;vertical-align:-8px;margin-right:12px"><rect width="66" height="44" rx="5" fill="#f7f1e6"/>${[0,2,4,6].map(i=>`<rect y="${i*6.3}" width="66" height="6.3" fill="#b5463a"/>`).join('')}<rect width="30" height="25" fill="#27456e"/>${[[6,6],[15,6],[24,6],[10.5,12.5],[19.5,12.5],[6,19],[15,19],[24,19]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.7" fill="#fff"/>`).join('')}</svg>`;
+const flagIN=`<svg width="66" height="44" style="position:relative;display:inline-block;vertical-align:-8px;margin-right:12px"><rect width="66" height="44" rx="5" fill="#f7f1e6"/><rect width="66" height="14.6" fill="#e58a2b"/><rect y="29.4" width="66" height="14.6" fill="#2f7d3b"/><circle cx="33" cy="22" r="5.2" fill="none" stroke="#27456e" stroke-width="1.8"/></svg>`;
+const tick=`<svg width="50" height="50" style="position:relative;display:inline-block;vertical-align:-11px;margin-right:14px"><circle cx="25" cy="25" r="23" fill="#2f7d3b"/><path d="M13 26 l8 8 l16-18" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const qm=`<svg width="50" height="50" style="position:relative;display:inline-block;vertical-align:-11px;margin-right:14px"><circle cx="25" cy="25" r="23" fill="#142b4b"/><text x="25" y="37" text-anchor="middle" font-family="M" font-weight="900" font-size="34" fill="#fffaf0">?</text></svg>`;
+const big=(svg,z)=>`<span style="zoom:${z};display:inline-block">${svg}</span>`;
+const slam=(f,at,d=5)=>f<at?0:(2.4-1.4*eo(pr(f,at,d)));
+const A=(t,fs,col,extra='')=>`<span style="font-family:A;font-weight:400;font-size:${fs}px;line-height:1;letter-spacing:2px;color:${col};${extra}">${t}</span>`;
+const sm=(t,s=24)=>`<div style="font-size:${s}px;font-weight:700;letter-spacing:2.5px;opacity:.82;margin-bottom:5px">${t}</div>`;
+
+function confetti(f,at,cx,cy){ const k=f-at; if(k<0||k>44) return ''; let h=''; const col=['#f6c63c','#1c3a63','#eae8dc','#2a9d8f','#f6c63c','#ffffff'];
+  for(let i=0;i<70;i++){ const r=(n)=>{const x=Math.sin(i*127.1+n*311.7)*43758.5453;return x-Math.floor(x)}; const ang=-Math.PI/2+(r(1)-.5)*2.6, sp=22+r(2)*36, t=k;
+    const x=cx+Math.cos(ang)*sp*t*(1-t/110), y=cy+Math.sin(ang)*sp*t*(1-t/110)+0.62*t*t, w=18+r(3)*20, hh=10+r(4)*12;
+    h+=`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;background:${col[i%6]};border-radius:${i%3?2:9}px;opacity:${cl((44-k)/10)};transform:rotate(${r(5)*360+k*(r(6)-.5)*40}deg) scaleY(${Math.cos(k*.5+i)});box-shadow:0 2px 3px rgba(0,0,0,.25)"></div>`}
+  return h}
+let CUR=null;
+const wf=(w,n=0)=>{const m=TL.words.filter(x=>x[1]>=CUR.f0&&x[1]<CUR.f1&&x[0].toLowerCase().replace(/[^\w%$-]/g,'')===w); return m[n]?m[n][1]-CUR.f0:9999};
+const flagBD=`<svg width="66" height="44" style="position:relative;display:inline-block;vertical-align:-8px"><rect width="66" height="44" rx="5" fill="#1f6b4f"/><circle cx="30" cy="22" r="12" fill="#d8423c"/></svg>`;
+const flagVN=`<svg width="66" height="44" style="position:relative;display:inline-block;vertical-align:-8px"><rect width="66" height="44" rx="5" fill="#d8423c"/><path d="M33 9 l4 11 h11 l-9 7 l3.5 11 l-9.500 -7 l-9.500 7 l3.500 -11 l-9 -7 h11z" fill="#f6c63c"/></svg>`;
+/* a newsprint scrap that flies in from the side, then gets swept off */
+function scrap(t,x,y,rot,f,at,out,i){ if(f<at) return ''; const p=eo(pr(f,at,7)), q=f>=out?eo(pr(f,out,8)):0; const dir=i%2?1:-1;
+  const X=x+dir*(1-p)*700+dir*q*900, Y=y-q*260, R=rot+dir*(1-p)*25+dir*q*50;
+  return `<div class="abs" style="left:${X}px;top:${Y}px;transform:translate(-50%,-50%) rotate(${R}deg);background:#f3efe2;color:#16191f;font-family:A;font-size:58px;letter-spacing:2px;line-height:1;padding:14px 26px 12px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4);border-bottom:5px solid #16191f;opacity:${1-q*.6}">${t}</div>`}
+/* ---------------- scenes: f = frames since the shot began, c = cue frames, n = shot length ---------------- */
+const S={};
+const kicker=(f,txt='INDIA–US TRADE DEAL')=>patch(txt,540,1205,{f,at:0,cls:'teal',size:34,spin:0,d:1,pad:'13px 26px 14px',css:'letter-spacing:2px'});
+S.hook=(f,c)=>{const k=pr(f,1,5), sc=3.0-2.0*eo(k)+(k>=1?.05*Math.sin((f-6)/1.5)*Math.exp(-(f-6)/4):0);
+  return `<div class="patch gold" style="left:540px;top:1100px;padding:16px 40px 14px;text-align:center;opacity:${cl(k*2)};transform:translate(-50%,-50%) rotate(-4deg) scale(${sc})">
+    <div style="font-family:A;font-size:128px;line-height:1;letter-spacing:1px;font-weight:400">$500 BILLION DEAL</div></div>`.replace('font-size:128px','font-size:112px')+patch('explained with a <span style="background:#1c3a63;color:#f6c63c;padding:2px 14px 4px;border-radius:10px">T-SHIRT</span>',540,1248,{f,at:9,cls:'',size:54,rot:2,pad:'18px 30px 20px'})};
+const BW=(f,t,at,x,y,fs,col)=>{ if(f<at) return ''; const k=pr(f,at,4), sc=2.6-1.6*eo(k);
+    return `<div class="abs" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${sc}) rotate(-3deg);opacity:${cl(k*2.5)};font-family:A;font-size:${fs}px;line-height:1;color:${col};white-space:nowrap;letter-spacing:2px;-webkit-text-stroke:5px #142b4b;paint-order:stroke fill;text-shadow:0 10px 0 #142b4b,0 20px 36px rgba(0,0,0,.6)">${t}</div>`};
+S.trolley=(f,c)=>BW(f,'BARGAINING',c.b,540,390,168,'#eae8dc')+BW(f,'CHIP?',c.c,540,610,300,'#f6c63c');
+S.exactly=(f,c)=>'';
+S.knock=(f,c)=>'';
+S.knock_mask=(f,c)=>{const L=[['INDIA–US',c.w1,250,300],['TRADE',c.w2,640,440],['DEAL',c.w3,1090,480]];
+  return `<div class="abs" style="inset:0;background:#000"></div>`+L.map(([t,at,y,fs])=>f<at?'':`<div class="abs" style="left:0;width:1080px;top:${y}px;text-align:center;font-family:A;font-size:${fs}px;line-height:1;color:#fff;transform:scale(${1+.06*(1-eo(pr(f,at,5)))})">${t}</div>`).join('')};
+S.tried=(f,c)=>'';
+S.tshirt=(f,c)=>patch('KEEP AN EYE ON THIS T-SHIRT',540,850,{f,at:c.mag+4,cls:'gold',size:36,rot:-2,pad:'13px 26px 14px',css:'letter-spacing:1px'});
+S.simple=(f,c)=>{const a=wf('understand'), b=wf('simple');
+  return [['TARIFFS',230,800,-8],['RECIPROCAL',770,860,6],['BILATERAL',270,1000,5],['TRADE DEFICIT',730,1060,-5],['EXPORT DUTY',500,1200,3]].map(([t,x,y,r],i)=>scrap(t,x,y,r,f,a+i*5,b-2+i,i)).join('')
+    +patch(tick+'IN PLAIN WORDS',540,1150,{f,at:b+6,cls:'gold',size:62,rot:-2,pad:'20px 36px 22px'})};
+S.wants=(f,c)=>{ const second=f>=c.in-2; const at=second?c.in-2:c.us; if(f<at) return ''; const p=pop(f,at,7);
+  const hit=second?c.lower:c.more, on=f>=hit, sc=slam(f,hit), k=f-hit;
+  let right='';
+  if(!second&&on){ for(let i=0;i<5;i++){const b=pop(f,hit+3+i*4,5); if(b) right+=`<div class="abs" style="right:${70}px;bottom:${22+i*34}px;width:${92-i*4}px;height:30px;border-radius:6px;background:${['#f6c63c','#eae8dc','#2a9d8f','#f6c63c','#eae8dc'][i]};border:3px dashed rgba(20,43,75,.55);transform:scale(${b}) rotate(${(i%2?3:-3)}deg)"></div>`}
+    right+=`<div class="abs" style="right:176px;bottom:${40+10*Math.sin(f/2.5)}px;font-family:A;font-size:110px;line-height:1;color:#f6c63c">↑</div>`}
+  if(second&&on){ const h=170-110*eo(pr(f,hit+2,14)); right=`<div class="abs" style="right:84px;bottom:24px;width:64px;height:${h}px;border-radius:10px;background:#f6c63c;border:3px dashed rgba(20,43,75,.55)"></div>
+     <div class="abs" style="right:168px;top:${34+10*Math.sin(f/2.5)}px;font-family:A;font-size:110px;line-height:1;color:#f6c63c">↓</div>`}
+  const word=on?`<span style="display:inline-block;transform:scale(${sc});transform-origin:0 60%">${A(second?'TARIFFS':'MORE',second?120:150,second?'#fff':'#f6c63c')}</span>`:A('WANTS…',84,'#cfd9e8');
+  return `<div class="patch teal" style="left:540px;top:1178px;width:900px;height:230px;border-radius:22px;opacity:${cl(p*2)};transform:translate(-50%,-50%) rotate(${second?1.5:-1.5}deg) scale(${.6+.4*p})">
+     <div class="abs" style="left:44px;top:58px">${big(second?flagIN:flagUS,2.5)}</div><div class="abs" style="left:250px;top:${on?(second?52:36):70}px">${word}</div>${right}</div>`};
+S.negotiated=(f,c)=>'';
+S.ship=(f,c)=>{ if(f<c.stamp) return ''; const k=pr(f,c.stamp,5), s=3.2-2.2*eo(k)+(k>=1?.05*Math.sin((f-c.stamp-5)/1.6)*Math.exp(-(f-c.stamp-5)/4):0);
+  return `<div class="patch gold" style="left:540px;top:400px;padding:22px 44px 20px;text-align:center;opacity:${cl(k*2)};transform:translate(-50%,-50%) rotate(-5deg) scale(${s})">
+    <div style="font-family:A;font-size:190px;line-height:.98;letter-spacing:1px">$500</div><div style="font-family:A;font-size:104px;line-height:1;letter-spacing:4px">BILLION</div></div>`
+    +patch('of American goods',540,645,{f,at:c.sub,cls:'',size:42,rot:2})};
+S.fiveyears=(f,c)=>'';
+S.better=(f,c)=>{const a0=wf('america')-2, a=wf('better'), q=wf('right'); if(f<a0) return ''; const p=pop(f,a0,7), ang=-13*eo(pr(f,a,12))+1.5*Math.sin(f/5)*cl(pr(f,a+12,5));
+  return `<div class="abs" style="left:540px;top:1215px;width:0;height:0;transform:scale(${p})">
+     <div class="abs" style="left:-48px;top:0;width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent;border-bottom:84px solid #f6c63c;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))"></div>
+     <div class="abs" style="left:-360px;top:-22px;width:720px;height:22px;border-radius:11px;background:#1c3a63;box-shadow:0 6px 12px rgba(0,0,0,.4);transform:rotate(${ang}deg);transform-origin:50% 50%">
+        <div class="patch" style="left:70px;top:-66px;padding:12px 14px;transform:translate(-50%,-50%) rotate(${-ang}deg)">${big(flagUS,1.7)}</div>
+        <div class="patch" style="left:650px;top:-66px;padding:12px 14px;transform:translate(-50%,-50%) rotate(${-ang}deg)">${big(flagIN,1.7)}</div></div></div>`
+    +(f<q?'':`<div class="abs" style="left:540px;top:1020px;transform:translate(-50%,-50%) scale(${slam(f,q)});font-family:A;font-size:170px;line-height:1;color:#f6c63c;-webkit-text-stroke:5px #142b4b;paint-order:stroke fill;text-shadow:0 8px 0 #142b4b">?</div>`)};
+S.clever=(f,c)=>patch(`<svg width="120" height="140" style="position:relative;display:block"><g fill="none" stroke="#16191f" stroke-width="7" stroke-linecap="round"><path d="M60 14 a40 40 0 0 1 22 73 v14 h-44 v-14 a40 40 0 0 1 22 -73z" fill="#fffbe8"/><path d="M42 114 h36 M47 128 h26"/><path d="M48 62 l12 14 l12 -14"/></g></svg>`,540,1180,{f,at:c.u,cls:'gold',size:20,rot:-6,spin:-20,pad:'18px 30px 16px'})+(f<c.u+3?'':[[-150,-70],[150,-70],[-185,10],[185,10]].map(([x,y],i)=>`<div class="abs" style="left:${540+x*(0.7+0.3*eo(pr(f,c.u+3,6)))-22}px;top:${1180+y}px;width:44px;height:9px;border-radius:5px;background:#f6c63c;box-shadow:0 2px 4px rgba(0,0,0,.4);transform:rotate(${Math.atan2(y+40,x)*57.3}deg);opacity:${1-pr(f,c.u+14,8)}"></div>`).join(''));
+S.listintro=(f,c)=>'';
+S.list=(f,c)=>patch("INDIA'S SHOPPING LIST",540,200,{f,at:0,cls:'gold',size:40,spin:0,d:1,rot:-2})
+  +[['OIL',c.oil,1500],['AIRCRAFT',c.air,1180],['ENGINES',c.eng,880],['CHIPS',c.chip,560]].map(([t,at,y],i)=>patch(t,770,y,{f,at,cls:i%2?'':'teal',size:56,rot:i%2?2:-2,pad:'18px 34px 19px'})).join('');
+S.anyway=(f,c)=>patch(tick+'ALREADY NEEDED',540,1195,{f,at:c.tag,cls:'',size:54,rot:-2,pad:'18px 32px 19px'});
+S.power=(f,c)=>{const a=wf('purchasing')-1, b=wf('better')-8; if(f<a) return '';
+  if(f<b) return `<div class="patch teal" style="left:540px;top:1190px;padding:22px 44px 22px;opacity:${1-pr(f,b-4,4)};transform:translate(-50%,-50%) rotate(-2deg) scale(${slam(f,a)})">${A('PURCHASING POWER',118,'#f6c63c')}</div>`;
+  return `<div class="patch gold" style="left:540px;top:1190px;padding:22px 44px 22px;transform:translate(-50%,-50%) rotate(2deg) scale(${slam(f,b)})">${A('= A BETTER DEAL',118,'#16191f')}</div>`};
+S['return']=(f,c)=>patch(`<svg width="150" height="110" style="position:relative;display:block"><g fill="none" stroke="#f6c63c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34 h112 M100 10 l28 24 l-28 24"/><path d="M136 78 h-112 M50 54 l-28 24 l28 24"/></g></svg>`,540,1185,{f,at:c.tag,cls:'teal',size:20,rot:-3,spin:-90,d:9,pad:'22px 34px 20px'});
+S.wall=(f,c)=>patch('THE TARIFF WALL',540,330,{f,at:c.tag,cls:'red',size:52,rot:-2})
+  +(f<c.tag+8?'':`<svg width="1080" height="1920" style="left:0;top:0;opacity:${pr(f,c.tag+8,5)}"><g stroke="#fffaf0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" style="filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))" transform="translate(0,${14*Math.sin(f/4)})"><path d="M540 430 V560"/><path d="M495 520 L540 566 L585 520"/></g></svg>`);
+S.thennow=(f,c)=>'';
+S.thennow_under=(f,c)=>{const a=f<c.n25; const at=a?c.n17:c.n25; if(f<at) return ''; const k=pr(f,at,6);
+  return `<div class="abs" style="left:0;width:1080px;top:170px;text-align:center;font-family:A;font-size:600px;line-height:1;letter-spacing:-6px;color:${a?'#f6c63c':'#eae8dc'};opacity:${.92*cl(k*1.5)};transform:scale(${1.18-.18*eo(k)})">${a?'17':'25'}<span style="font-size:330px">%</span>
+     ${a?'':`<div class="abs" style="left:150px;top:300px;width:${780*eo(pr(f,at+5,6))}px;height:22px;background:#f6c63c;transform:rotate(-8deg);transform-origin:0 50%;box-shadow:0 3px 6px rgba(0,0,0,.4)"></div>`}</div>`};
+S.thennow_tag=(f,c)=>{const a=f<c.n25; const at=a?c.n17:c.n25; return patch(a?'EXPECTED':'WAS PROPOSED',540,1290,{f,at:at+3,cls:a?'gold':'red',size:66,pad:'18px 36px 20px',rot:a?-2:2})};
+S.competitors=(f,c)=>'';
+S.race=(f,c)=>{const lab=(n,p,x,at,cls,rot)=>patch(`<div style="font-size:31px;letter-spacing:1px">${n}</div><div style="font-family:A;font-size:92px;line-height:1.02;font-weight:400">${p}</div>`,x,1420,{f,at,cls,rot,pad:'14px 20px 12px',css:'text-align:center;min-width:300px'});
+  return lab('BANGLADESH','18%',186,c.bd,'teal',-2)+lab('VIETNAM','20%',894,c.vn,'blush',2)+lab('INDIA','17%',540,c.ind,'gold',0)};
+S.edge=(f,c)=>{const a=wf('competitive')-3; if(f<a) return '';
+  const B=[[300,150,flagBD,'18%','#1c3a63','#fff',6],[540,230,flagIN,'17%','#f6c63c','#16191f',0],[780,100,flagVN,'20%','#1c3a63','#fff',11]];
+  return B.map(([x,hh,fl,pc,bg,fg,d],i)=>{const u=eo(pr(f,a+d,11)), h=hh*u; if(u<=0) return '';
+    return `<div class="patch" style="left:${x}px;top:${1325-h}px;width:230px;height:${h}px;background-color:${bg};border-radius:12px 12px 0 0;transform:translate(-50%,0)"><div class="abs" style="left:0;bottom:8px;width:230px;text-align:center;font-family:A;font-size:${Math.min(80,h*.62)}px;line-height:1;color:${fg}">${pc}</div></div>
+            <div class="patch" style="left:${x}px;top:${1325-h-58}px;padding:9px 11px;opacity:${cl(u*2)};transform:translate(-50%,-50%) scale(${.6+.4*u})">${big(fl,1.25)}</div>`}).join('')};
+S.sewing=(f,c)=>[['MORE ORDERS',c.o,'gold',-3],['MORE BUSINESS',c.b,'',2],['MORE JOBS',c.j,'teal',-2]].map(([t,at,cls,rot],i)=>patch(t,540,280+i*150,{f,at,cls,size:66,rot,pad:'18px 36px 20px'})).join('');
+S.twist=(f,c)=>patch('THE TWIST',540,1260,{f,at:c.snip-1,cls:'gold',size:120,rot:-4,spin:-180,d:9,pad:'16px 50px 18px',css:'font-family:A;font-weight:400;letter-spacing:3px'});
+S.remember=(f,c)=>'';
+S.dutyfree=(f,c)=>{ if(f<c.stamp) return ''; const k=pr(f,c.stamp,5), s=2.6-1.6*eo(k);
+  return `<div class="patch red" style="left:540px;top:1140px;padding:18px 54px 16px;text-align:center;opacity:${cl(k*2)};transform:translate(-50%,-50%) rotate(-6deg) scale(${s})"><div style="font-family:A;font-size:190px;line-height:.95;letter-spacing:3px;font-weight:400">0%</div><div style="font-family:A;font-weight:400;font-size:70px;letter-spacing:6px;line-height:1">TARIFF</div></div>`};
+S.cotton=(f,c)=>patch('IF IT IS MADE WITH',540,250,{f,at:c.tag,cls:'',size:34,rot:-2,pad:'12px 24px 13px',css:'letter-spacing:2px'})+patch('AMERICAN COTTON',540,345,{f,at:c.tag+5,cls:'teal',size:56,rot:1.5});
+const bigtick=(sc)=>`<svg width="84" height="84" style="position:absolute;right:26px;top:50%;margin-top:-42px;transform:scale(${sc})"><circle cx="42" cy="42" r="40" fill="#2f9e57"/><path d="M22 43 l14 14 l27-29" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function score(f,rows,inAt){ const p=pop(f,inAt,7); if(!p) return '';
+  return `<div class="patch teal" style="left:540px;top:1150px;width:900px;height:330px;border-radius:24px;transform:translate(-50%,-50%) rotate(-1deg) scale(${.6+.4*p})">
+    <div class="abs" style="left:0;top:22px;width:900px;text-align:center">${A('WHO WINS?',58,'#f6c63c','letter-spacing:5px')}</div>`+
+    rows.map(([fl,t,at,vis],i)=>f<vis?'':`<div class="abs" style="left:34px;top:${104+i*108}px;width:832px;height:94px;border-radius:16px;background:${f>=at?'#eae8dc':'rgba(234,232,220,.16)'};transform:scale(${f>=at?1+.06*Math.sin(cl(pr(f,at,8))*Math.PI):1})">
+       <div class="abs" style="left:22px;top:13px">${big(fl,1.5)}</div><div class="abs" style="left:150px;top:17px;font-weight:900;font-size:48px;color:${f>=at?'#1c3a63':'#cfd9e8'}">${t}</div>${f>=at?bigtick(eb(pr(f,at,7))):''}</div>`).join('')+`</div>`}
+S.great1=(f,c)=>score(f,[[flagIN,'Garment makers',c.t1,0],[flagUS,'Cotton farmers',9999,9999]],5)+confetti(f,c.t1+2,810,1100);
+S.great2=(f,c)=>score(f,[[flagIN,'Garment makers',-99,-99],[flagUS,'Cotton farmers',c.t2,3]],-99)+confetti(f,c.t2+2,810,1210);
+S.farmer=(f,c)=>{ const W=(t,at,x,y,fs,col)=>{ if(f<at) return ''; const k=pr(f,at,4), sc=2.6-1.6*eo(k);
+    return `<div class="abs" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${sc}) rotate(-3deg);opacity:${cl(k*2.5)};font-family:A;font-size:${fs}px;line-height:1;color:${col};white-space:nowrap;letter-spacing:2px;-webkit-text-stroke:5px #142b4b;paint-order:stroke fill;text-shadow:0 10px 0 #142b4b,0 20px 36px rgba(0,0,0,.6)">${t}</div>`};
+  return patch('BUT WHAT ABOUT…',540,228,{f,at:3,cls:'',size:44,rot:-2})+W('INDIAN',c.w1,300,360,150,'#eae8dc')+W('COTTON',c.w2,768,352,150,'#eae8dc')+W('FARMER?',c.w3,540,572,272,'#f6c63c')};
+S.interesting=(f,c)=>'';
+S.bothwin=(f,c)=>patch(big(flagIN,1.2)+'WINS',300,1195,{f,at:c.tag,cls:'',size:64,rot:-3,pad:'18px 30px 20px'})+patch(big(flagUS,1.2)+'WINS',780,1195,{f,at:c.tag+8,cls:'',size:64,rot:3,pad:'18px 30px 20px'});
+S.noteveryone=(f,c)=>patch('BUT NOT EVERYONE',540,1195,{f,at:c.tag,cls:'red',size:70,rot:-2,pad:'20px 40px 22px'});
+S.investor=(f,c)=>'';
+S.headlines=(f,c)=>{const a=wf('headlines')-10; return [['WHO LOSES?',c.q1,1090,-3,'red',118],['WHO WINS?',c.q2,1262,2,'gold',118],['WHO PROFITS?',c.q3,1434,-2,'',118]].map(([t,at,y,rot,cls,fs])=>{ if(f<at) return ''; const sc=slam(f,at);
+   return `<div class="patch ${cls}" style="left:540px;top:${y}px;padding:14px 46px 16px;opacity:${cl(pr(f,at,2))};transform:translate(-50%,-50%) rotate(${rot}deg) scale(${sc})">${A(t,fs,'inherit')}</div>`}).join('')};
+S.signoff=(f,c,n)=>{ if(f<c.card) return ''; const ni=eo(pr(f,c.card,8)), no=1-eo(pr(f,n-8,8));
+  return `<div class="abs" style="left:190px;top:${1322+(1-ni)*40}px;width:700px;height:146px;opacity:${ni*no};background:linear-gradient(180deg,#234a7c,#1c3a63);border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.4);border-top:5px solid #c9a84c;text-align:center;padding-top:16px">
+      <div style="font-family:L;font-weight:600;font-size:60px;color:#fff;line-height:1.1">Hiral Goel</div>
+      <div style="font-weight:600;font-size:26px;color:#dbe5f2;margin-top:4px">Founder, Investing for Mummies</div></div>`};
+S.follow=(f,c)=>patch('<span style="font-size:54px;font-weight:900;vertical-align:-3px;margin-right:10px">+</span>Follow',540,1205,{f,at:c.tag,cls:'gold',size:50,rot:-2,pad:'14px 40px 16px'});
+S.end=(f)=>{const a=eb(pr(f,2,12)), b=eo(pr(f,12,9)), c2=eo(pr(f,18,9));
+  return `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(90% 60% at 50% 42%,#ffffff 0%,#eefaf7 55%,#d8f0eb 100%)"></div>
+   <img class="abs" src="logo.png" style="left:270px;top:560px;width:540px;transform:scale(${a||.001})">
+   <div class="abs" style="left:0;top:1150px;width:1080px;text-align:center;opacity:${b};transform:translateY(${(1-b)*24}px)"><span style="background:#1c3a63;color:#fff;font-weight:800;font-size:38px;padding:13px 32px;border-radius:40px">@investingformummies</span></div>
+   <div class="abs" style="left:0;top:1252px;width:1080px;text-align:center;opacity:${c2};transform:translateY(${(1-c2)*24}px)"><span style="background:#f6c63c;color:#16191f;font-weight:800;font-size:30px;padding:10px 26px;border-radius:40px">Join our next batch</span></div>`};
+
+const HLW=new Set('purchasing power bargaining chip competitive edge duty-free twist investor $500 billion 17% 25%'.split(' '));
+function capHTML(F){const c=TL.caps.find(c=>c.f0<=F&&F<c.f1); if(!c) return ''; const sh=TL.shots.find(s=>s.f0<=F&&F<s.f1);
+  const SUP={list:0,race:0,knock:0,farmer:0,trolley:'b',ship:'stamp',sewing:'o',cotton:'tag',thennow:'n17',twist:'snip',headlines:'q1'};
+  if(sh&&sh.id in SUP){const q=SUP[sh.id]; if(F-sh.f0>=(q?sh.cues[q]-3:0)) return ''}
+  const s0=TL.shots.find(s=>s.f0<=c.f0&&c.f0<s.f1); if(s0&&s0!==sh&&s0.id in SUP) return '';
+  const k=pr(F,c.f0,3), sc=.9+.1*eo(k);
+  const html=c.html.replace(/<b>([^<]+)<\/b>/g,(m,w)=>HLW.has(w.toLowerCase().replace(/[^\w$%\-]/g,''))?`<u>${w}</u>`:m).replace(/<\/u> <u>/g,' ');
+  const CAPY={power:1010,edge:1385,noteveryone:1475}; const cy=sh&&CAPY[sh.id]?`top:${CAPY[sh.id]}px;`:"";
+  return `<div class="cap" style="${cy}transform:translateX(-50%) scale(${sc});opacity:${.4+.6*k}">${html}</div>`}
+window.SEEK=(F,mode)=>{ let h='';
+  if(F>=TL.end.f0){ st.innerHTML=mode==='over'?S.end(F-TL.end.f0):''; return }
+  const sh=TL.shots.find(s=>s.f0<=F&&F<s.f1); const f=F-sh.f0; CUR=sh;
+  if(mode==='under'){ h=S[sh.id+'_under']?S[sh.id+'_under'](f,sh.cues):'' }
+  else if(mode==='mask'){ h=S[sh.id+'_mask']?S[sh.id+'_mask'](f,sh.cues):'' }
+  else { const FXS={simple:1,better:1,power:1,edge:1,noteveryone:1,investor:1,interesting:1};
+    h=(S[sh.id]&&!FXS[sh.id]?S[sh.id](f,sh.cues,sh.f1-sh.f0):'')+(S[sh.id+'_tag']?S[sh.id+'_tag'](f,sh.cues):'')+capHTML(F) }
+  st.innerHTML=h; const el=st.querySelector('.cap'); if(el&&el.offsetWidth>1010) el.style.fontSize=Math.floor(84*1010/el.offsetWidth)+'px' };
+document.fonts.load('800 40px M').then(()=>Promise.all([document.fonts.load('italic 700 40px P'),document.fonts.load('40px A'),document.fonts.load('700 40px C')])).then(()=>document.fonts.ready).then(()=>{window.READY=true});
+</script></body></html>

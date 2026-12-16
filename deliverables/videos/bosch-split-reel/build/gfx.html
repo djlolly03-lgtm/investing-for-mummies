@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="tl.js"></script>
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:A;src:url(Anton.ttf)}
+@font-face{font-family:L;src:url(Lora.ttf);font-weight:400 700}
+@font-face{font-family:C;src:url(caveat-latin.woff2);font-weight:400 700}
+:root{--navy:#1c3a63;--navy2:#142b4b;--gold:#f6c63c;--cream:#eae8dc;--ink:#16191f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:M,sans-serif}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.ctr{position:absolute;left:0;width:1080px;text-align:center}
+/* captions: the standing IFM format (white Montserrat 800 on a soft dark box, gold key words) */
+.cap{position:absolute;left:50%;top:1350px;white-space:nowrap;font-weight:800;font-size:84px;color:#fff;letter-spacing:-.3px;
+  padding:8px 24px 10px;border-radius:18px;text-shadow:0 3px 10px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.9);background:rgba(18,22,30,.5)}
+.cap b{color:#f6c63c;font-weight:800}
+.sh{text-shadow:0 4px 14px rgba(0,0,0,.6),0 0 4px rgba(0,0,0,.7)}
+.glass{position:absolute;background:linear-gradient(160deg,rgba(36,68,112,.86),rgba(20,43,75,.80));border:2px solid rgba(255,255,255,.42);border-radius:34px;
+  box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 60px rgba(255,255,255,.06);color:#fff}
+.glass.dark{border-color:rgba(246,198,60,.6)}
+.micro{position:absolute;font-weight:700;font-size:21px;letter-spacing:3px;color:#fff;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+svg{position:absolute;overflow:visible}
+</style></head><body><div id="st"></div>
+<script>
+const TL=window.TL, st=document.getElementById('st');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const pr=(f,f0,d)=>cl((f-f0)/d);
+const pop=(f,f0,d=7)=>f<f0?0:eb(pr(f,f0,d));
+const slam=(f,at,d=5)=>f<at?0:(2.6-1.6*eo(pr(f,at,d)));
+const A=(t,fs,col,extra='')=>`<span style="font-family:A;font-weight:400;font-size:${fs}px;line-height:1;letter-spacing:2px;color:${col};${extra}">${t}</span>`;
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function confetti(f,at,cx,cy,N=80){ const k=f-at; if(k<0||k>46) return ''; let h=''; const col=['#f6c63c','#1c3a63','#eae8dc','#f6c63c','#ffffff','#f6c63c'];
+  for(let i=0;i<N;i++){ const r=(n)=>{const x=Math.sin(i*127.1+n*311.7)*43758.5453;return x-Math.floor(x)}; const ang=-Math.PI/2+(r(1)-.5)*2.8, sp=22+r(2)*38;
+    const x=cx+Math.cos(ang)*sp*k*(1-k/110), y=cy+Math.sin(ang)*sp*k*(1-k/110)+0.62*k*k, w=18+r(3)*20, hh=10+r(4)*12;
+    h+=`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;background:${col[i%6]};border-radius:${i%3?2:9}px;opacity:${cl((46-k)/10)};transform:rotate(${r(5)*360+k*(r(6)-.5)*40}deg) scaleY(${Math.cos(k*.5+i)});box-shadow:0 2px 3px rgba(0,0,0,.25)"></div>`}
+  return h}
+/* gold-bevel-word (118): extruded gold type with a slow 3D turn */
+function bevel(t,fs,f,at,cx,cy){ if(f<at) return ''; const p=pop(f,at,8), k=f-at; const ry=-18+30*eo(k/26)+2*Math.sin(k/9); let sh='';
+  for(let i=1;i<=16;i++) sh+=`${(i*1.0).toFixed(1)}px ${(i*1.15).toFixed(1)}px 0 ${i<5?'#d9a11a':i<11?'#b57c0b':'#8a5b06'},`; sh+=`24px 30px 30px rgba(0,0,0,.55)`;
+  const sweep=cl((k-4)/16);
+  return `<div class="abs" style="left:${cx}px;top:${cy}px;transform:translate(-50%,-50%) perspective(1100px) rotateY(${ry}deg) rotateX(7deg) scale(${.4+.6*p});opacity:${cl(k/2)}">
+    <span style="position:relative;display:inline-block;font-family:A;font-size:${fs}px;line-height:1;letter-spacing:6px;color:#f9cf52;text-shadow:${sh}">${t}<span style="position:absolute;left:0;top:0;color:transparent;text-shadow:none;background:linear-gradient(100deg,rgba(255,255,255,0) ${sweep*140-40}%,rgba(255,252,225,.95) ${sweep*140-20}%,rgba(255,255,255,0) ${sweep*140}%);-webkit-background-clip:text;background-clip:text">${t}</span></span></div>`}
+/* corner-micro-copy (110) */
+function micro(f,at,tl_,tr,bl){ const a=eo(pr(f,at,10)); return `<div class="micro" style="left:54px;top:236px;opacity:${a};transform:translateX(${(1-a)*-20}px)">${tl_}</div><div class="micro" style="right:54px;top:236px;text-align:right;opacity:${a};transform:translateX(${(1-a)*20}px)">${tr}</div>`+(bl?`<div class="micro" style="left:54px;top:1600px;opacity:${a*.9};font-size:19px">${bl}</div>`:'')}
+/* counter chip for the animations */
+function counter(f,val,label,bump){ const b=bump!=null&&f>=bump?1+.25*Math.sin(cl((f-bump)/8)*Math.PI):1;
+  return `<div class="glass dark" style="left:50%;top:250px;padding:18px 44px 20px;transform:translateX(-50%) scale(${b});text-align:center;white-space:nowrap"><span style="font-weight:800;font-size:34px;letter-spacing:3px;color:#eae8dc;vertical-align:14px;margin-right:22px">${label}</span>${A(val,120,'#f6c63c')}</div>`}
+
+/* ---------------- scenes: f = frames since the shot began, c = cue frames, n = shot length ---------------- */
+const S={};
+// 1 money-claim-hook (124): the claim is on screen on frame one
+S.hook=(f,c)=>{ const s=f<1?1.5:1.5-.5*eo(pr(f,0,6)); const a=cl(pr(f,c.one-3,5));
+  return `<div class="ctr sh" style="top:128px;font-weight:800;font-size:50px;letter-spacing:6px;color:#fff">IMAGINE OWNING</div>
+   <div class="ctr" style="top:196px;transform:scale(${s});transform-origin:50% 40%">${A('1 SHARE',196,'#f6c63c','text-shadow:0 8px 0 #9a6a08,0 16px 30px rgba(0,0,0,.55)')}</div>
+   <div class="ctr sh" style="top:1250px;font-weight:800;font-size:46px;letter-spacing:4px;color:#fff;opacity:${a};transform:translateY(${(1-a)*24}px)">…AND WAKING UP WITH</div>`};
+// 2 big-number-stamp (112)
+S.burst=(f,c)=>{ if(f<c.n20) return ''; const s=slam(f,c.n20,5), k=f-c.n20;
+  return `<div class="ctr" style="top:140px;transform:scale(${s});opacity:${cl(k/2)}">${A('20',470,'#f6c63c','text-shadow:0 10px 0 #9a6a08,0 22px 40px rgba(0,0,0,.6)')}</div>
+   <div class="ctr sh" style="top:1330px;font-weight:900;font-size:76px;letter-spacing:10px;color:#fff;opacity:${cl((k-3)/4)}">SHARES</div>`+confetti(f,c.n20+2,540,700,60)};
+// 3 gold-bevel-word (118)
+S.bosch=(f,c)=>bevel('BOSCH',230,f,c.w,540,232);
+// 4 stacked-translucent-title (126) over the cake band
+S.cake=(f,c)=>{ if(f<c.c75) return ''; const p=pop(f,c.c75,8), a=eo(pr(f,c.india-3,6));
+  return `<div class="ctr" style="top:120px;transform:scale(${.6+.4*p});opacity:${cl((f-c.c75)/2)}">${A('75',560,'rgba(234,232,220,.62)','letter-spacing:10px;text-shadow:0 12px 40px rgba(0,0,0,.35)')}</div>
+   <div class="ctr" style="top:392px;opacity:${a};transform:translateY(${(1-a)*20}px)"><span style="background:#f6c63c;color:#16191f;font-weight:900;font-size:50px;letter-spacing:5px;padding:10px 28px 11px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.4)">YEARS IN INDIA</span></div>`+confetti(f,c.c75+2,540,300,50)};
+// 5 backdrop-word (01): sits BEHIND her (under layer)
+S.why_under=(f,c)=>{ if(f<c.w) return ''; const s=slam(f,c.w,5);
+  return `<div class="ctr" style="top:60px;transform:scale(${s});transform-origin:50% 50%">${A('WHY?',430,'#f6c63c','letter-spacing:8px;text-shadow:0 10px 0 #9a6a08,0 20px 40px rgba(0,0,0,.5)')}</div>`};
+S.why=(f,c)=>'';
+// 6 script-accent (104) + corner-micro-copy (110)
+S.sip=(f,c)=>{ const a=eo(pr(f,c.w-4,6)), b=pop(f,c.w+3,8);
+  return micro(f,0,'IFM · 1-minute<br>investing school','today:<br>split + bonus')+
+   `<div class="ctr sh" style="top:1150px;font-weight:800;font-size:52px;letter-spacing:8px;color:#fff;opacity:${a}">SIT &amp;</div>
+    <div class="ctr" style="top:1176px;transform:rotate(-5deg) scale(${b||.001})"><span style="font-family:C;font-weight:700;font-size:250px;color:#f6c63c;text-shadow:0 6px 18px rgba(0,0,0,.6),0 0 4px rgba(0,0,0,.5)">learn.</span></div>`};
+// 7 glass-widgets (20) over the price-tag band
+S.price=(f,c,n)=>{ const p=pop(f,c.card,8), v=57000*eo(pr(f,c.p-10,14)), up=pr(f,c.p,6); if(f<c.card) return '';
+  const pts=[0,6,3,10,8,16,13,22,20,30,27,38].map((y,i)=>`${i*30},${70-y*1.6*cl(pr(f,c.card+4,26)*12-i+1)}`).join(' ');
+  return `<div class="glass" style="left:50px;top:250px;width:520px;height:330px;transform:scale(${.6+.4*p}) rotate(${-3*(1-cl(p))}deg);transform-origin:20% 50%;opacity:${cl(p*2)};padding:28px 34px">
+     <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:900;font-size:38px;letter-spacing:1px">BOSCH LTD</div><div style="font-weight:600;font-size:22px;opacity:.85;margin-top:2px">NSE · 1 share</div></div>
+       <div style="background:rgba(246,198,60,.95);color:#16191f;font-weight:900;font-size:24px;padding:6px 14px;border-radius:30px;transform:scale(${.6+.4*eb(up)});opacity:${up}">▲ record high</div></div>
+     <div style="font-family:A;font-size:128px;line-height:1.05;margin-top:14px;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.35)">${fmt(v)}</div>
+     <svg width="340" height="76" style="left:36px;top:236px"><polyline points="${pts}" fill="none" stroke="#f6c63c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <div class="abs" style="right:30px;bottom:22px;font-weight:600;font-size:19px;opacity:.8">approx. price, Dec 2026</div></div>`};
+// 8 outline-numeral (116)
+S.pricey=(f,c)=>{ const s=slam(f,c.w,6), a=pop(f,c.one,7);
+  return `<div class="ctr" style="top:1010px;transform:scale(${s||.001});opacity:${cl((f-c.w)/2)}"><span style="font-family:A;font-size:520px;line-height:1;letter-spacing:6px;color:transparent;-webkit-text-stroke:9px #f6c63c;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))">57K</span></div>
+   <div class="ctr" style="top:1236px;transform:scale(${a||.001})"><span style="background:#16191f;color:#fff;font-weight:800;font-size:40px;letter-spacing:3px;padding:9px 24px 10px;border-radius:10px">for just <b style="color:#f6c63c">ONE</b> share</span></div>`};
+// 9 split-word-lockup (105)
+S.surprise=(f,c)=>{ if(f<c.d) return ''; const a=eo(pr(f,c.d,5)), b=eo(pr(f,c.s,5));
+  return `<div class="abs" style="left:${540-(1-a)*900}px;top:118px;transform:translateX(-50%) rotate(-3deg)">${A('DOUBLE',200,'#eae8dc','text-shadow:0 8px 0 #1c3a63,0 18px 30px rgba(0,0,0,.55)')}</div>
+   <div class="abs" style="left:${540+(1-b)*900}px;top:300px;transform:translateX(-50%) rotate(-3deg);opacity:${f>=c.s?1:0}">${A('SURPRISE',200,'#f6c63c','text-shadow:0 8px 0 #9a6a08,0 18px 30px rgba(0,0,0,.55)')}</div>`+confetti(f,c.s+3,540,420,90)};
+// 10 gesture-title-reveal (169): her raised finger brings the title in
+S.first=(f,c)=>{ if(f<c.t) return ''; const p=eo(pr(f,c.t,8)), k=f-c.t;
+  return `<div class="abs" style="left:540px;top:${150+(1-p)*40}px;transform:translateX(-50%);clip-path:inset(0 ${(1-p)*100}% 0 0);white-space:nowrap;text-align:center">
+     <div style="background:#fff;color:#1c3a63;font-family:L;font-weight:700;font-size:118px;line-height:1;padding:18px 44px 20px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45)">1 : 5 SPLIT</div>
+     <div style="display:inline-block;background:#f6c63c;color:#16191f;font-weight:900;font-size:36px;letter-spacing:3px;padding:8px 26px 9px;border-radius:8px;margin-top:-8px;transform:rotate(-2deg) scale(${pop(f,c.t+6,7)||.001});box-shadow:0 8px 18px rgba(0,0,0,.4)">SURPRISE No. 1</div></div>`};
+S.slice=(f,c)=>counter(f,f<c.five-18?'1':f<c.five-10?'2':f<c.five-4?'3':f<c.five?'4':'5','SHARES',c.five);
+// 11 pop-up-word (170)
+S.ontop=(f,c)=>{ if(f<c.t) return ''; const p=pop(f,c.t,7), k=f-c.t;
+  return `<div class="ctr" style="top:1130px;transform:scale(${p}) rotate(${-4+2*Math.sin(k/7)}deg)">${A('3 : 1 BONUS',170,'#f6c63c','text-shadow:0 8px 0 #9a6a08,0 18px 34px rgba(0,0,0,.6)')}</div>
+   <div class="ctr" style="top:1326px;transform:scale(${pop(f,c.t+8,7)||.001})"><span style="background:#fff;color:#1c3a63;font-weight:900;font-size:36px;letter-spacing:3px;padding:8px 26px 9px;border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.4)">SURPRISE No. 2</span></div>`};
+S.gift=(f,c)=>{ const v=f<c.every?5:Math.min(20,5+Math.round(15*pr(f,c.every,c.three-c.every+6)));
+  return counter(f,String(v),'SHARES',c.three+6)+(f>=c.every?`<div class="ctr" style="top:1196px;transform:scale(${pop(f,c.every,7)})"><span style="background:#f6c63c;color:#16191f;font-weight:900;font-size:46px;letter-spacing:2px;padding:10px 30px 12px;border-radius:12px;box-shadow:0 10px 22px rgba(0,0,0,.45)">+3 FREE for every 1</span></div>`:'')};
+// 12 frosted-stat-sheet (134)
+S.twenty=(f,c)=>{ if(f<c.sheet) return ''; const p=eo(pr(f,c.sheet,9)); const row=(i,l,v,gold)=>{const a=eo(pr(f,c.sheet+6+i*9,7)); return `<div style="display:flex;justify-content:space-between;align-items:baseline;opacity:${a};transform:translateX(${(1-a)*-24}px);padding:9px 0;${i<2?'border-bottom:1.5px solid rgba(255,255,255,.35)':''}"><span style="font-weight:700;font-size:46px">${l}</span><span style="font-family:A;font-size:${gold?110:72}px;line-height:1;color:${gold?'#f6c63c':'#fff'};${gold?`display:inline-block;transform:scale(${f>=c.n20?slam(f,c.n20,5):.001})`:''}">${v}</span></div>`};
+  return `<div class="glass" style="left:90px;top:${1000+(1-p)*60}px;width:900px;padding:28px 48px 26px;opacity:${p};transform:perspective(1200px) rotateX(${8*(1-p)+3}deg)">
+     <div style="font-weight:800;font-size:25px;letter-spacing:4px;opacity:.9;margin-bottom:6px">YOUR 1 SHARE</div>
+     ${row(0,'After the 1:5 split','5')}${row(1,'3:1 bonus on those 5','+15')}${row(2,'You now hold','20',1)}</div>`+confetti(f,c.n20+2,540,880,70)};
+S.excited=(f,c)=>'';
+// 13 reject-stamp (32) on a backdrop number; halftone (97) is done in the compositor
+S.wont_under=(f,c)=>{ if(f<c.p) return ''; const p=eo(pr(f,c.p,7));
+  return `<div class="ctr" style="top:150px;opacity:${p};transform:scale(${1.25-.25*p})">${A('₹57,000',300,'#eae8dc','letter-spacing:4px;text-shadow:0 10px 0 #1c3a63,0 20px 36px rgba(0,0,0,.5)')}</div>`};
+S.wont=(f,c)=>{ if(f<c.nope) return ''; const s=slam(f,c.nope,4), k=f-c.nope;
+  return `<div class="abs" style="left:540px;top:330px;transform:translate(-50%,-50%) rotate(-9deg) scale(${s});opacity:${cl(k/1.5)}"><div style="border:14px solid #f6c63c;border-radius:26px;padding:6px 54px 10px;background:rgba(20,43,75,.94);box-shadow:0 16px 40px rgba(0,0,0,.55)">${A('NOPE!',260,'#f6c63c','letter-spacing:10px')}</div></div>`};
+// 14 then-now (135) over the balance-scale band
+S.adjust=(f,c)=>{ const now=f>=c.p; const at=now?c.p:c.auto; if(f<c.auto) return ''; const k=pr(f,at,6), val=now?57000-(57000-2850)*eo(pr(f,c.p,10)):57000; const e=eo(pr(f,c.eq,8));
+  return `<div class="ctr" style="top:150px;opacity:${cl((f-c.auto)/3)}"><span style="background:${now?'#f6c63c':'#eae8dc'};color:#16191f;font-weight:900;font-size:34px;letter-spacing:6px;padding:8px 26px 9px;border-radius:8px">${now?'AFTER':'BEFORE'}</span></div>
+   <div class="ctr" style="top:206px;transform:scale(${now?(1.3-.3*eo(k)):1})">${A(fmt(val),250,now?'#f6c63c':'rgba(234,232,220,.9)','letter-spacing:4px;text-shadow:0 8px 0 '+(now?'#9a6a08':'#1c3a63')+',0 18px 34px rgba(0,0,0,.55)')}</div>
+   <div class="ctr" style="top:${742+(1-e)*30}px;opacity:${e}"><span class="glass dark" style="position:static;display:inline-block;padding:14px 34px 15px;border-radius:20px;font-weight:800;font-size:40px;white-space:nowrap">1 × ₹57,000 <b style="color:#f6c63c;font-size:52px;vertical-align:-4px;margin:0 10px">=</b> 20 × ₹2,850</span></div>`};
+S.heavy=(f,c)=>'';
+// 15 glass-type (86)
+S.belt=(f,c)=>{ if(f<c.w) return ''; const p=eo(pr(f,c.w,10)), k=f-c.w; const sweep=cl((k-6)/14);
+  return `<div class="ctr" style="top:${250+(1-p)*120}px;opacity:${p}"><span style="position:relative;display:inline-block;font-family:A;font-size:176px;letter-spacing:6px;line-height:1.05;color:rgba(255,255,255,.5);-webkit-text-stroke:3px rgba(255,255,255,.95);text-shadow:0 10px 30px rgba(0,0,0,.35);background:linear-gradient(100deg,rgba(255,255,255,0) ${sweep*130-30}%,rgba(255,255,255,.95) ${sweep*130-12}%,rgba(255,255,255,0) ${sweep*130+6}%);-webkit-background-clip:text;background-clip:text">AFFORDABLE</span></div>
+   <div class="ctr" style="top:470px;opacity:${eo(pr(f,c.w+8,7))}"><span style="background:#f6c63c;color:#16191f;font-weight:900;font-size:40px;letter-spacing:3px;padding:9px 26px 10px;border-radius:10px">more people can buy in</span></div>`};
+// 16 checklist (52)
+S.see=(f,c)=>{ const p=eo(pr(f,0,8)); const row=(l,at)=>{const t=f>=at?eb(pr(f,at,6)):0; return `<div style="display:flex;align-items:center;gap:20px;padding:10px 0;font-weight:700;font-size:46px;opacity:${f>=at-4?1:.55}"><span style="width:50px;height:50px;border-radius:50%;flex:none;background:${t?'#f6c63c':'rgba(255,255,255,.25)'};border:2px solid rgba(255,255,255,.7);display:inline-flex;align-items:center;justify-content:center;transform:scale(${t?(.7+.3*t):1})">${t?'<svg width="30" height="30" viewBox="0 0 30 30" style="position:static"><path d="M6 16 l6 6 l12-14" fill="none" stroke="#16191f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</span>${l}</div>`};
+  return `<div class="glass" style="left:90px;top:${990+(1-p)*60}px;width:900px;padding:28px 48px 28px;opacity:${p};transform:perspective(1200px) rotateX(${8*(1-p)+3}deg)">
+    <div style="font-weight:800;font-size:25px;letter-spacing:4px;opacity:.9;margin-bottom:6px">WHY COMPANIES DO IT</div>
+    ${row('Lower price per share',c.a)}${row('More people can buy',c.b)}${row('Your total value: the same',c.c)}</div>`};
+// name card and end card: exactly as on the earlier reels
+S.signoff=(f,c,n)=>{ if(f<c.card) return ''; const ni=eo(pr(f,c.card,8)), no=1-eo(pr(f,n-8,8));
+  return `<div class="abs" style="left:190px;top:${1322+(1-ni)*40}px;width:700px;height:146px;opacity:${ni*no};background:linear-gradient(180deg,#234a7c,#1c3a63);border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.4);border-top:5px solid #c9a84c;text-align:center;padding-top:16px">
+      <div style="font-family:L;font-weight:600;font-size:60px;color:#fff;line-height:1.1">Hiral Goel</div>
+      <div style="font-weight:600;font-size:26px;color:#dbe5f2;margin-top:4px">Founder, Investing for Mummies</div></div>`};
+S.follow=(f,c)=>micro(f,c.more-4,'IFM · 1-minute<br>investing school','new lesson<br>every week')+
+  `<div class="ctr" style="top:1160px;transform:scale(${pop(f,c.tag,7)||.001}) rotate(-2deg)"><span style="background:#f6c63c;color:#16191f;font-weight:900;font-size:58px;padding:14px 44px 16px;border-radius:16px;box-shadow:0 12px 26px rgba(0,0,0,.45)"><span style="font-size:64px;vertical-align:-3px;margin-right:12px">+</span>Follow</span></div>`;
+S.end=(f)=>{ const M=TL.morph?46:0;      // with the morph, the Bosch mark opens the card and melts into the IFM logo; the rest is the standard end card
+  const g=f-M; const a=M?1:eb(pr(g,2,12)), b=eo(pr(g,12,9)), c2=eo(pr(g,18,9));
+  let logo=`<img class="abs" src="logo.png" style="left:270px;top:560px;width:540px;transform:scale(${a||.001})">`;
+  if(M){ const m=io(pr(f,20,24)), bl=26*Math.sin(Math.PI*m), bp=eb(pr(f,1,9));
+    logo=`<svg width="0" height="0"><filter id="goo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="${bl.toFixed(2)}" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${(1+17*Math.sin(Math.PI*m)).toFixed(2)} ${(-7*Math.sin(Math.PI*m)).toFixed(2)}"/></filter></svg>
+      <div class="abs" style="left:0;top:0;width:1080px;height:1920px;filter:url(#goo)">
+        <img class="abs" src="bosch.svg" style="left:170px;top:748px;width:740px;opacity:${1-m};transform:scale(${(bp||.001)*(1-.25*m)})">
+        <img class="abs" src="logo.png" style="left:270px;top:560px;width:540px;opacity:${m};transform:scale(${.7+.3*m})"></div>` }
+  return `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(90% 60% at 50% 42%,#ffffff 0%,#eefaf7 55%,#d8f0eb 100%)"></div>${logo}
+   <div class="abs" style="left:0;top:1150px;width:1080px;text-align:center;opacity:${b};transform:translateY(${(1-b)*24}px)"><span style="background:#1c3a63;color:#fff;font-weight:800;font-size:38px;padding:13px 32px;border-radius:40px">@investingformummies</span></div>
+   <div class="abs" style="left:0;top:1252px;width:1080px;text-align:center;opacity:${c2};transform:translateY(${(1-c2)*24}px)"><span style="background:#f6c63c;color:#16191f;font-weight:800;font-size:30px;padding:10px 26px;border-radius:40px">Join our next batch</span></div>`};
+
+/* captions give way wherever a graphic carries the words: shot id -> cue from which they hide (0 = whole shot) */
+const SUP={hook:0,burst:'n20',why:0,sip:0,pricey:0,surprise:'d',first:'t',ontop:'t',twenty:'sheet',see:0,signoff:'card'};
+const DROP=new Set(['Bosch is literally','75 years in India.','share costs around ₹57,000,','Nope!','adjusts to around ₹2,850','much more affordable.']);
+function capHTML(F){const c=TL.caps.find(c=>c.f0<=F&&F<c.f1); if(!c||DROP.has(c.text)) return ''; const sh=TL.shots.find(s=>s.f0<=F&&F<s.f1);
+  if(sh&&sh.id in SUP){const q=SUP[sh.id]; if(F-sh.f0>=(q?sh.cues[q]-3:0)) return ''}
+  const s0=TL.shots.find(s=>s.f0<=c.f0&&c.f0<s.f1); if(s0&&s0!==sh&&s0.id in SUP&&!SUP[s0.id]) return '';
+  const k=pr(F,c.f0,3), sc=.9+.1*eo(k);
+  return `<div class="cap" style="transform:translateX(-50%) scale(${sc});opacity:${.4+.6*k}">${c.html}</div>`}
+window.SEEK=(F,mode)=>{ let h='';
+  if(F>=TL.end.f0){ st.innerHTML=mode==='over'?S.end(F-TL.end.f0):''; return }
+  const sh=TL.shots.find(s=>s.f0<=F&&F<s.f1); const f=F-sh.f0;
+  if(mode==='under'){ h=S[sh.id+'_under']?S[sh.id+'_under'](f,sh.cues):'' }
+  else { h=(S[sh.id]?S[sh.id](f,sh.cues,sh.f1-sh.f0):'')+capHTML(F) }
+  st.innerHTML=h; const el=st.querySelector('.cap'); if(el&&el.offsetWidth>1010) el.style.fontSize=Math.floor(84*1010/el.offsetWidth)+'px' };
+window.UNDER=TL.shots.filter(s=>S[s.id+'_under']).map(s=>s.id);
+document.fonts.load('800 40px M').then(()=>Promise.all([document.fonts.load('40px A'),document.fonts.load('700 40px C'),document.fonts.load('700 40px L')])).then(()=>document.fonts.ready).then(()=>{window.READY=true});
+</script></body></html>

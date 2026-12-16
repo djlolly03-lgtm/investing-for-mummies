@@ -1,0 +1,636 @@
+{
+ "fps": 30,
+ "segs": [
+  {
+   "k": "s1",
+   "f0": 0,
+   "n": 272,
+   "a": 2.12,
+   "take": "IMG_9663"
+  },
+  {
+   "k": "s2",
+   "f0": 272,
+   "n": 262,
+   "a": 11.5,
+   "take": "IMG_9666"
+  },
+  {
+   "k": "s3",
+   "f0": 534,
+   "n": 399,
+   "a": 3.05,
+   "take": "IMG_9669"
+  },
+  {
+   "k": "s4",
+   "f0": 933,
+   "n": 291,
+   "a": 1.3,
+   "take": "IMG_9672"
+  },
+  {
+   "k": "s5",
+   "f0": 1224,
+   "n": 197,
+   "a": 3.98,
+   "take": "IMG_9675"
+  },
+  {
+   "k": "s6",
+   "f0": 1421,
+   "n": 165,
+   "a": 4.9,
+   "take": "IMG_9676"
+  }
+ ],
+ "shots": [
+  {
+   "id": "hook",
+   "layout": "tight",
+   "seg": "s1",
+   "f0": 0,
+   "f1": 63,
+   "cues": {
+    "one": 27
+   }
+  },
+  {
+   "id": "burst",
+   "layout": "flow",
+   "seg": "s1",
+   "f0": 63,
+   "f1": 101,
+   "cues": {
+    "n20": 22
+   }
+  },
+  {
+   "id": "bosch",
+   "layout": "wide",
+   "seg": "s1",
+   "f0": 101,
+   "f1": 152,
+   "cues": {
+    "w": 9
+   }
+  },
+  {
+   "id": "cake",
+   "layout": "split",
+   "seg": "s1",
+   "f0": 152,
+   "f1": 208,
+   "cues": {
+    "c75": 13,
+    "india": 38
+   }
+  },
+  {
+   "id": "why",
+   "layout": "wide",
+   "seg": "s1",
+   "f0": 208,
+   "f1": 237,
+   "cues": {
+    "w": 7
+   }
+  },
+  {
+   "id": "sip",
+   "layout": "tight",
+   "seg": "s1",
+   "f0": 237,
+   "f1": 272,
+   "cues": {
+    "w": 8
+   }
+  },
+  {
+   "id": "price",
+   "layout": "split",
+   "seg": "s2",
+   "f0": 272,
+   "f1": 387,
+   "cues": {
+    "card": 27,
+    "p": 70
+   }
+  },
+  {
+   "id": "pricey",
+   "layout": "tight",
+   "seg": "s2",
+   "f0": 387,
+   "f1": 450,
+   "cues": {
+    "w": 4,
+    "one": 38
+   }
+  },
+  {
+   "id": "surprise",
+   "layout": "wide",
+   "seg": "s2",
+   "f0": 450,
+   "f1": 534,
+   "cues": {
+    "d": 56,
+    "s": 65
+   }
+  },
+  {
+   "id": "first",
+   "layout": "wide",
+   "seg": "s3",
+   "f0": 534,
+   "f1": 590,
+   "cues": {
+    "t": 20
+   }
+  },
+  {
+   "id": "slice",
+   "layout": "flow",
+   "seg": "s3",
+   "f0": 590,
+   "f1": 678,
+   "cues": {
+    "one": 13,
+    "five": 65
+   }
+  },
+  {
+   "id": "ontop",
+   "layout": "tight",
+   "seg": "s3",
+   "f0": 678,
+   "f1": 761,
+   "cues": {
+    "t": 40
+   }
+  },
+  {
+   "id": "gift",
+   "layout": "flow",
+   "seg": "s3",
+   "f0": 761,
+   "f1": 845,
+   "cues": {
+    "every": 15,
+    "three": 59
+   }
+  },
+  {
+   "id": "twenty",
+   "layout": "wide",
+   "seg": "s3",
+   "f0": 845,
+   "f1": 933,
+   "cues": {
+    "sheet": 8,
+    "n20": 64
+   }
+  },
+  {
+   "id": "excited",
+   "layout": "wide",
+   "seg": "s4",
+   "f0": 933,
+   "f1": 988,
+   "cues": {}
+  },
+  {
+   "id": "wont",
+   "layout": "wide",
+   "seg": "s4",
+   "f0": 988,
+   "f1": 1082,
+   "cues": {
+    "p": 30,
+    "nope": 81
+   }
+  },
+  {
+   "id": "adjust",
+   "layout": "split",
+   "seg": "s4",
+   "f0": 1082,
+   "f1": 1224,
+   "cues": {
+    "auto": 15,
+    "p": 63,
+    "eq": 97
+   }
+  },
+  {
+   "id": "heavy",
+   "layout": "tight",
+   "seg": "s5",
+   "f0": 1224,
+   "f1": 1292,
+   "cues": {
+    "w": 44
+   }
+  },
+  {
+   "id": "belt",
+   "layout": "flow",
+   "seg": "s5",
+   "f0": 1292,
+   "f1": 1363,
+   "cues": {
+    "w": 29
+   }
+  },
+  {
+   "id": "see",
+   "layout": "wide",
+   "seg": "s5",
+   "f0": 1363,
+   "f1": 1421,
+   "cues": {
+    "a": 4,
+    "b": 22,
+    "c": 40
+   }
+  },
+  {
+   "id": "signoff",
+   "layout": "wide",
+   "seg": "s6",
+   "f0": 1421,
+   "f1": 1498,
+   "cues": {
+    "card": 4
+   }
+  },
+  {
+   "id": "follow",
+   "layout": "tight",
+   "seg": "s6",
+   "f0": 1498,
+   "f1": 1586,
+   "cues": {
+    "tag": 4,
+    "more": 26
+   }
+  }
+ ],
+ "caps": [
+  {
+   "f0": 0,
+   "f1": 26,
+   "html": "Imagine owning",
+   "text": "Imagine owning"
+  },
+  {
+   "f0": 26,
+   "f1": 50,
+   "html": "one <b>share</b> of a",
+   "text": "one share of a"
+  },
+  {
+   "f0": 50,
+   "f1": 70,
+   "html": "company and waking",
+   "text": "company and waking"
+  },
+  {
+   "f0": 70,
+   "f1": 102,
+   "html": "up with <b>20.</b>",
+   "text": "up with 20."
+  },
+  {
+   "f0": 102,
+   "f1": 134,
+   "html": "<b>Bosch</b> is literally",
+   "text": "Bosch is literally"
+  },
+  {
+   "f0": 134,
+   "f1": 164,
+   "html": "doing this to celebrate",
+   "text": "doing this to celebrate"
+  },
+  {
+   "f0": 164,
+   "f1": 209,
+   "html": "<b>75</b> years in <b>India.</b>",
+   "text": "75 years in India."
+  },
+  {
+   "f0": 209,
+   "f1": 238,
+   "html": "<b>Why?</b>",
+   "text": "Why?"
+  },
+  {
+   "f0": 238,
+   "f1": 272,
+   "html": "Sit and learn.",
+   "text": "Sit and learn."
+  },
+  {
+   "f0": 272,
+   "f1": 297,
+   "html": "Right now,",
+   "text": "Right now,"
+  },
+  {
+   "f0": 297,
+   "f1": 319,
+   "html": "one single <b>Bosch</b>",
+   "text": "one single Bosch"
+  },
+  {
+   "f0": 319,
+   "f1": 390,
+   "html": "<b>share</b> costs around <b>\u20b957,000,</b>",
+   "text": "share costs around \u20b957,000,"
+  },
+  {
+   "f0": 390,
+   "f1": 413,
+   "html": "pretty <b>pricey</b>",
+   "text": "pretty pricey"
+  },
+  {
+   "f0": 413,
+   "f1": 454,
+   "html": "for just one <b>share.</b>",
+   "text": "for just one share."
+  },
+  {
+   "f0": 454,
+   "f1": 470,
+   "html": "So the company",
+   "text": "So the company"
+  },
+  {
+   "f0": 470,
+   "f1": 487,
+   "html": "has announced",
+   "text": "has announced"
+  },
+  {
+   "f0": 487,
+   "f1": 534,
+   "html": "a massive <b>double</b> <b>surprise.</b>",
+   "text": "a massive double surprise."
+  },
+  {
+   "f0": 534,
+   "f1": 553,
+   "html": "<b>First,</b>",
+   "text": "First,"
+  },
+  {
+   "f0": 553,
+   "f1": 567,
+   "html": "a 1 is to",
+   "text": "a 1 is to"
+  },
+  {
+   "f0": 567,
+   "f1": 592,
+   "html": "<b>5</b> <b>split,</b>",
+   "text": "5 split,"
+  },
+  {
+   "f0": 592,
+   "f1": 610,
+   "html": "where your 1",
+   "text": "where your 1"
+  },
+  {
+   "f0": 610,
+   "f1": 634,
+   "html": "<b>share</b> is literally",
+   "text": "share is literally"
+  },
+  {
+   "f0": 634,
+   "f1": 662,
+   "html": "<b>split</b> into <b>5</b>",
+   "text": "split into 5"
+  },
+  {
+   "f0": 662,
+   "f1": 674,
+   "html": "<b>parts.</b>",
+   "text": "parts."
+  },
+  {
+   "f0": 674,
+   "f1": 704,
+   "html": "And on top of",
+   "text": "And on top of"
+  },
+  {
+   "f0": 704,
+   "f1": 716,
+   "html": "that,",
+   "text": "that,"
+  },
+  {
+   "f0": 716,
+   "f1": 731,
+   "html": "a <b>3</b> is to",
+   "text": "a 3 is to"
+  },
+  {
+   "f0": 731,
+   "f1": 763,
+   "html": "1 <b>bonus,</b>",
+   "text": "1 bonus,"
+  },
+  {
+   "f0": 763,
+   "f1": 790,
+   "html": "where for every <b>share</b>",
+   "text": "where for every share"
+  },
+  {
+   "f0": 790,
+   "f1": 810,
+   "html": "you own,",
+   "text": "you own,"
+  },
+  {
+   "f0": 810,
+   "f1": 840,
+   "html": "you get <b>3</b> <b>more.</b>",
+   "text": "you get 3 more."
+  },
+  {
+   "f0": 840,
+   "f1": 876,
+   "html": "So just like that",
+   "text": "So just like that"
+  },
+  {
+   "f0": 876,
+   "f1": 897,
+   "html": "your one <b>share</b>",
+   "text": "your one share"
+  },
+  {
+   "f0": 897,
+   "f1": 933,
+   "html": "becomes <b>20.</b>",
+   "text": "becomes 20."
+  },
+  {
+   "f0": 933,
+   "f1": 943,
+   "html": "Now,",
+   "text": "Now,"
+  },
+  {
+   "f0": 943,
+   "f1": 963,
+   "html": "before you get",
+   "text": "before you get"
+  },
+  {
+   "f0": 963,
+   "f1": 989,
+   "html": "too <b>excited,</b>",
+   "text": "too excited,"
+  },
+  {
+   "f0": 989,
+   "f1": 1008,
+   "html": "each <b>share</b> won't",
+   "text": "each share won't"
+  },
+  {
+   "f0": 1008,
+   "f1": 1067,
+   "html": "be worth <b>\u20b957,000.</b>",
+   "text": "be worth \u20b957,000."
+  },
+  {
+   "f0": 1067,
+   "f1": 1084,
+   "html": "<b>Nope!</b>",
+   "text": "Nope!"
+  },
+  {
+   "f0": 1084,
+   "f1": 1117,
+   "html": "Each <b>share</b> <b>automatically</b>",
+   "text": "Each share automatically"
+  },
+  {
+   "f0": 1117,
+   "f1": 1169,
+   "html": "adjusts to around <b>\u20b92,850</b>",
+   "text": "adjusts to around \u20b92,850"
+  },
+  {
+   "f0": 1169,
+   "f1": 1199,
+   "html": "to match the new",
+   "text": "to match the new"
+  },
+  {
+   "f0": 1199,
+   "f1": 1224,
+   "html": "<b>share</b> count.",
+   "text": "share count."
+  },
+  {
+   "f0": 1224,
+   "f1": 1244,
+   "html": "But now,",
+   "text": "But now,"
+  },
+  {
+   "f0": 1244,
+   "f1": 1267,
+   "html": "a stock with a",
+   "text": "a stock with a"
+  },
+  {
+   "f0": 1267,
+   "f1": 1293,
+   "html": "heavy price tag",
+   "text": "heavy price tag"
+  },
+  {
+   "f0": 1293,
+   "f1": 1320,
+   "html": "suddenly becomes",
+   "text": "suddenly becomes"
+  },
+  {
+   "f0": 1320,
+   "f1": 1366,
+   "html": "much <b>more</b> <b>affordable.</b>",
+   "text": "much more affordable."
+  },
+  {
+   "f0": 1366,
+   "f1": 1384,
+   "html": "Now you see",
+   "text": "Now you see"
+  },
+  {
+   "f0": 1384,
+   "f1": 1402,
+   "html": "why <b>companies</b>",
+   "text": "why companies"
+  },
+  {
+   "f0": 1402,
+   "f1": 1421,
+   "html": "do it?",
+   "text": "do it?"
+  },
+  {
+   "f0": 1421,
+   "f1": 1454,
+   "html": "I am <b>Hiral</b> <b>Goel,</b>",
+   "text": "I am Hiral Goel,"
+  },
+  {
+   "f0": 1454,
+   "f1": 1477,
+   "html": "Founder of Investing",
+   "text": "Founder of Investing"
+  },
+  {
+   "f0": 1477,
+   "f1": 1501,
+   "html": "for <b>Mummies.</b>",
+   "text": "for Mummies."
+  },
+  {
+   "f0": 1501,
+   "f1": 1529,
+   "html": "Follow me for <b>more</b>",
+   "text": "Follow me for more"
+  },
+  {
+   "f0": 1529,
+   "f1": 1558,
+   "html": "1 minute investing",
+   "text": "1 minute investing"
+  },
+  {
+   "f0": 1558,
+   "f1": 1586,
+   "html": "school <b>lessons.</b>",
+   "text": "school lessons."
+  }
+ ],
+ "morph": false,
+ "end": {
+  "f0": 1586,
+  "f1": 1664
+ },
+ "total": 1664
+}
