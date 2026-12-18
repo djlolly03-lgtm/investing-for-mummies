@@ -1,8 +1,38 @@
 {
- "generated_by": "daily-content-processor 2026-12-15",
- "note": "15 Dec run: 15 roots, 253 folders, 2,988 media files, 0 listing errors (single pass) — 66 new files since the 11 Dec scan, 0 gone, plus 30 from 9–10 Dec that the 11 Dec run never staged. 96 files across 10 Content Library folders are now catalogued as 26 rows (IFM-1239..1264); the only ones left without a row are deliberate: 8 superseded Year End Recap versions, 3 superseded Nagpur reel versions and one reference sheet. All 10 folders mirrored to IFM Content Archive/From Sakshi. Items 1–8 are new today; the rest are carried.",
- "count": 50,
+ "generated_by": "daily-content-processor 2026-12-18",
+ "note": "18 Dec run: 15 roots, 255 folders, 3,065 media files, 0 listing errors (single pass) — 77 new files since the 15 Dec scan, 0 gone. All 77 are video and all are now catalogued as 17 rows (IFM-1265..1281): 53 clips from the 19 Nov class as fourteen moments, 13 Boxing Day takes and 10 India-US trade deal takes as one folder row each, and the finished India-US Trade Deal reel. Nothing found on 18 Dec is left without a row. All 77 files mirrored to IFM Content Archive/From Sakshi. Items 1–5 are new today; the rest are carried.",
+ "count": 55,
  "items": [
+  {
+   "source": "Preview clips owed — 17 new Video rows from 18 Dec (IFM-1265..1281) are invisible in the Library, on top of 15 Dec's 26, 8 Dec's 15 and 1 Dec's 15",
+   "title": "Every row staged on 18 Dec is video, so the V1 Library count did not move (1,150 → 1,150); they show in the hub only. Worth doing first: IFM-1281, the finished India-US Trade Deal reel (100 MB, Hero, social-ready). Then the 19 Nov class moments, smallest first: IFM-1274 phone close-up (38 MB), IFM-1275 participant laughing (18 MB), IFM-1276 group laughing (45 MB), IFM-1272 Swayamvar opens (25 MB), IFM-1273 Hiral introduces the suitors (116 MB). Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "India-US Trade Deal reel (IFM-1281) shows figures this run did not verify",
+   "title": "On-screen cards say '$500 BILLION DEAL', '17% EXPECTED', 'BANGLADESH 18%' and a '73B' buying-power figure. Marked Hero / social-ready as a finished reel, but the numbers are as shown, not checked against a source. Real-data rule (8 Nov) applies before posting. Frames were sampled every 4 seconds; the audio was not transcribed.",
+   "folder_url": "https://drive.google.com/file/d/1YB7qEYMeV6ySDs_Ti254myn99xWN8s7-/view",
+   "status": "needs_review"
+  },
+  {
+   "source": "'Nov session 2026' now holds two different days — 53 clips added 18 Dec are from 19 Nov, not 18 Nov",
+   "title": "Sakshi added IMG_4796–4851 to the same folder as the 18 Nov clips. QuickTime dates on three of them say 19 Nov 2026, 12:39–13:35 IST, and Hiral's outfit differs (cream top and red skirt, not the yellow top). Catalogued as fourteen moments, IFM-1265..1278, session 'November batch — 19 Nov 2026'; the folder now has 25 moment rows against a guide of ~20, because it is two shoots. The catch-all IFM-1264 was retitled to cover both days. 'Students laughing' finds IFM-1275 and IFM-1276, each linking its own file. No certificate handover appears in these clips.",
+   "folder_url": "https://drive.google.com/drive/folders/1Rf7Akg0yOpKli7g3UY6dL4eHFX5grmgN",
+   "status": "needs_review"
+  },
+  {
+   "source": "Boxing Day has raw takes and no finished reel yet (IFM-1279)",
+   "title": "13 takes, 4.24 GB, shot 14 Dec, uploaded 18 Dec. One folder row; the topic is from the folder name only and the takes were not transcribed. Two takes are in a different outfit (black top, printed skirt) and may belong to another topic. When a finished reel lands the next run catalogues it as its own row. The India-US trade deal takes (IFM-1280) already have their finished reel (IFM-1281).",
+   "folder_url": "https://drive.google.com/drive/folders/1OZqRwt5dZZRCub1I4WFvy8DMC1AXAGzI",
+   "status": "needs_review"
+  },
+  {
+   "source": "Hiral Media Kit — seven new rank-3 entries to glance at (18 Dec)",
+   "title": "Portrait: IFM-1279 (green striped shirt, standing), IFM-1280 (pink top at the desk). Teaching: IFM-1268 (Asset Allocation slide), IFM-1271 (Gold Prices slide), IFM-1273 (Swayamvar 'Meet the Suitors'), IFM-1278 (Swayamvar closing card, in profile). Candid: IFM-1266 (seated at the table, cream top). All rank 3 (hidden by default): video frames, identity by eye. Nothing new reached rank 1 or 2, and no Drive Media Kit copies were made (no Hero portrait/teaching still). IFM-1281 is left out of the kit: it has copy baked in.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
   {
    "source": "Preview clips owed — 26 new Video rows from 15 Dec (IFM-1239..1264) are invisible in the Library, on top of 8 Dec's 15 and 1 Dec's 15",
    "title": "Every row staged on 15 Dec is video, so the V1 Library count did not move; they show in the hub only. Worth doing first, all small finished reels: IFM-1239 Year End Recap (28 MB), IFM-1240 intro reel v7 (15 MB), IFM-1241 US Fed (42 MB), IFM-1243 Christmas sale trap (43 MB), IFM-1252 What happens in a batch (29 MB), IFM-1250 Mumbai to Nagpur (42 MB). Then the eleven 18 Nov class moments IFM-1253..1263 (21–144 MB each). Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",

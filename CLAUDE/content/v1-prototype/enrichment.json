@@ -1647,5 +1647,40 @@
   "kit": "teaching",
   "kit_rank": 3,
   "_kit_why": "Hiral presenting at the screen, standing and the focus of the frame, no copy baked in. She is small-to-mid size in frame and it is a video frame, so rank 3. Identity by eye. Added by daily-content-processor 15 Dec 2026."
+ },
+ "IFM-1266": {
+  "kit": "candid",
+  "kit_rank": 3,
+  "_kit_why": "Hiral seated at the table mid-explanation, unposed, face clear and the focus of the frame. Video frame, not a still, so rank 3 (not shown by default); identity judged by eye. Added by daily-content-processor 18 Dec 2026."
+ },
+ "IFM-1268": {
+  "kit": "teaching",
+  "kit_rank": 3,
+  "_kit_why": "Hiral presenting at the 'Asset Allocation' slide, standing and the focus of the frame, no copy baked in; she is mid-size in frame. Video frame, not a still, so rank 3 (not shown by default); identity judged by eye. Added by daily-content-processor 18 Dec 2026."
+ },
+ "IFM-1271": {
+  "kit": "teaching",
+  "kit_rank": 3,
+  "_kit_why": "Hiral at the 'Gold Prices Go Up And Down' slide, smiling and pointing, clearly the subject. Video frame, not a still, so rank 3 (not shown by default); identity judged by eye. Added by daily-content-processor 18 Dec 2026."
+ },
+ "IFM-1273": {
+  "kit": "teaching",
+  "kit_rank": 3,
+  "_kit_why": "Hiral presenting the Swayamvar 'Meet the Suitors' screen, animated, face clear, clearly the subject. Video frame, not a still, so rank 3 (not shown by default); identity judged by eye. Added by daily-content-processor 18 Dec 2026."
+ },
+ "IFM-1278": {
+  "kit": "teaching",
+  "kit_rank": 3,
+  "_kit_why": "Hiral in profile at the Swayamvar closing card; subject of the frame but side-on. Video frame, not a still, so rank 3 (not shown by default); identity judged by eye. Added by daily-content-processor 18 Dec 2026."
+ },
+ "IFM-1279": {
+  "kit": "portrait",
+  "kit_rank": 3,
+  "_kit_why": "Hiral standing to camera against a plain wall, face clear, no copy baked in. Raw talking-head shoot. Video frame, not a still, so rank 3 (not shown by default); identity judged by eye. Added by daily-content-processor 18 Dec 2026."
+ },
+ "IFM-1280": {
+  "kit": "portrait",
+  "kit_rank": 3,
+  "_kit_why": "Hiral seated to camera at her desk, close, face clear, no copy baked in. Raw talking-head shoot. Video frame, not a still, so rank 3 (not shown by default); identity judged by eye. Added by daily-content-processor 18 Dec 2026."
  }
 }
