@@ -707,7 +707,13 @@
     },
     {
       "date": "2026-12-18",
-      "followers": 692,
+      "followers": 694,
+      "following": 326,
+      "posts": 115
+    },
+    {
+      "date": "2026-12-19",
+      "followers": 703,
       "following": 326,
       "posts": 115
     }
