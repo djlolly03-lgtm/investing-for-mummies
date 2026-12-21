@@ -56,14 +56,19 @@ CUTS = [230, 279,   # 230-279: the orbit shot, held 1.6 s (user, 9 Dec)
 # the four animations the user picked (9 Dec) get fixed slots; snowball and jar get a doubled beat so
 # their animation (5 -> 20 years, empty -> full) plays out
 for c in (353, 492, 616): CUTS.remove(c)
-FORCE = {279: "x_te_stock", 290: "x_ai_piggy", 342: "x_supermom", 410: "x_ai_tree", 438: "x_nr_twinkle", 478: "x_snowball", 518: "x_te_kbc", 548: "x_gr_hidden", 603: "x_jar_needs", 645: "x_bucket_emerg", 673: "x_ai_monster"}
-POPS = {   # shot start -> [(frame it appears, (x0, y0, x1, y1))], as in the reference
-    304: [(318, (500, 260, 1030, 640)), (321, (60, 600, 560, 980)),
-          (327, (470, 1000, 1030, 1420)), (336, (50, 1380, 600, 1780))],
-    364: [(378, (90, 280, 570, 660)), (380, (500, 700, 1030, 1100)),
-          (388, (50, 1120, 560, 1500)), (397, (480, 1440, 1030, 1820))],
-    # the lone card at 419 is gone (user, 9 Dec: 14-17 s did not flow)
-}
+# v15 (user, 21 Dec): Supermom becomes a 3x3 grid held 401-453 (the beats inside it land its tiles),
+# snowball gets 40 frames, the monster 29 so it can chew, the emergency bucket is gone
+for c in (342, 410, 419, 431, 438, 506, 686): CUTS.remove(c)
+# 10.1-12.1 s: effect 102, class words slam onto the floor around Hiral (user, 21 Dec); the tree moves to 462
+FORCE = {279: "x_te_stock", 290: "x_ai_piggy", 304: "x_floor_words", 364: 80, 462: "x_ai_tree",
+         401: "x_supermom", 478: "x_snowball", 518: "x_te_kbc", 548: "x_gr_hidden", 603: "x_jar_needs",
+         645: "x_nr_twinkle", 673: "x_ai_monster"}
+# a group photo (80, the whole batch standing together), four flat cards cut in one by one on a diagonal from top right to bottom left, each
+# overlapping the last: the reference's pattern and timing (cards at +9, +16, +23, +30 frames)
+DIAG = [(790, 400), (630, 740), (450, 1080), (290, 1420)]; CW, CH = 500, 370
+def _diag(a): return [(a + t, (x - CW // 2, y - CH // 2, x + CW // 2, y + CH // 2)) for t, (x, y) in zip((9, 16, 23, 30), DIAG)]
+POPS = {364: _diag(364)}
+
 GLOW_AT = 453            # Colmar -> bar: blurred, brightened dissolve over 9 frames
 STICKER_AT = (811, 819)  # shot start, frame the sticker lands
 
@@ -146,7 +151,7 @@ OPENER = "x_orbit" if "x_orbit" in CLIPS else None      # Hiral + orbiting logos
 for i, (a, b) in enumerate(shots):
     if i == 0 and OPENER:
         used.add(OPENER); prev = OPENER; plan.append(OPENER); continue
-    if a in FORCE and FORCE[a] in CLIPS:
+    if a in FORCE and (FORCE[a] in CLIPS or FORCE[a] in PHOTOS):
         used.add(FORCE[a]); prev = FORCE[a]; plan.append(FORCE[a]); continue
     if i in CERT_SLOTS:
         if i == CERT_SLOTS[-1] and CERT_LAST in CERTS: pick = CERT_LAST
@@ -167,7 +172,9 @@ for i, (a, b) in enumerate(shots):
     if prev is not None: cands.sort(key=lambda it: -contrast(prev, it))
     pick = random.choice(cands[:3]) if prev is not None else random.choice(cands)
     used.add(pick); prev = pick; plan.append(pick)
-_left = {k: [i for i in L if i not in used and i not in CERT_WALL] for k, L in LOOKS.items() if k not in ("clip", "anim", "classclip")}
+# pop-in cards and their base are group / classroom photos only, never Hiral alone (user, 21 Dec)
+GROUP_LOOKS = ("lounge", "huddle", "goa", "green")   # board/red = Hiral teaching: out
+_left = {k: [i for i in L if i not in used and i not in CERT_WALL] for k, L in LOOKS.items() if k in GROUP_LOOKS}
 spare = []                                                       # pop-in cards: never a repeat, and
 while any(_left.values()):                                       # round-robin so one shot's cards
     for k in list(_left):                                        # come from different rooms
@@ -295,7 +302,7 @@ for si, ((a, b), it) in enumerate(zip(shots, plan)):
     n = b - a
     if a in POPS:
         src = spare
-        pop_cards[a] = [(t, box, framed(src.pop(0), box[2] - box[0], box[3] - box[1], 3 if j % 2 else -3))
+        pop_cards[a] = [(t, box, card(src.pop(0), box[2] - box[0], box[3] - box[1]).convert("RGBA"))
                         for j, (t, box) in enumerate(POPS[a])]
     for k in range(n):
         f = a + k
@@ -305,7 +312,7 @@ for si, ((a, b), it) in enumerate(zip(shots, plan)):
         if a == GLOW_AT and k < 6: img = zoom(img, 1.0 + 0.32 * (1 - ease((k + 1) / 6)))
         for t, box, c in pop_cards.get(a, []):
             if f < t: continue
-            sc = POP_SCALE[min(f - t, len(POP_SCALE) - 1)]
+            sc = 1.0                                                # flat, instant: as the reference
             cc = c.resize((max(1, int(c.width * sc)), max(1, int(c.height * sc))), Image.BILINEAR)
             cx, cy = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
             img.paste(cc, (cx - cc.width // 2, cy - cc.height // 2), cc)

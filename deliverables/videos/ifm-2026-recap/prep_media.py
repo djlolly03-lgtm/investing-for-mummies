@@ -52,7 +52,6 @@ ff("-i", REF, "-vn", "-c:a", "copy", f"{OUT}/ref_audio.m4a")
 # animations: same moments as v10, now shown whole (FIT) instead of centre-cropped
 ANIM = {"x_ai_tree": (A + "sapling growing into tree with coins.mp4", .75),
         "x_ai_piggy": (A + "Piggy Bank (seedance).mp4", .70),
-        "x_ai_monster": (A + "Inflation Monster - IFM branded.mp4", .30),
         "x_nr_twinkle": (V + "nursery-rhymes/twinkle-twinkle-little-sip-v2.mp4", .45)}
 KEEP_W = {"x_ai_tree": .62, "x_ai_piggy": .66, "x_ai_monster": 1.0, "x_ai_mother": .66}   # cartoon's width, by eye
 def page(k, p, st, keep, t=1.6, speed=""):
@@ -74,6 +73,8 @@ def page(k, p, st, keep, t=1.6, speed=""):
         canvas = bgc.copy(); band = canvas[y0:y0 + hh]
         canvas[y0:y0 + hh] = fr * ramp[:, None, None] + band * (1 - ramp[:, None, None])
         Image.fromarray(canvas.clip(0, 255).astype(np.uint8)).save(f"{o}/{f}", quality=92)
+# monster: the stuffed-cheeks chewing at 6.8-7.8 s, real speed, so the chewing reads (user, 21 Dec)
+page("x_ai_monster", A + "Inflation Monster - IFM branded.mp4", 6.8, 1.0, 1.0)
 for k, (p, fr) in ANIM.items():
     d = dur(p); w, h = size(p); st = min(d * fr, max(0, d - 1.7))
     if w > h: page(k, p, st, KEEP_W[k])
@@ -81,11 +82,36 @@ for k, (p, fr) in ANIM.items():
 # the animated part only, sped up to play out inside its slot (user, 9 Dec): (start, end, frames on screen)
 def sp(st, en, n): return f"setpts=(PTS-STARTPTS)*{n / 30 / (en - st):.4f},"
 D = os.path.expanduser("~/Desktop/HG presentation/")
-page("x_supermom", D + "Supermom-icon-Flow-12s-v2.mp4", 0.3, 0.5, 11.5, sp(0.3, 11.8, 22))   # arms appear one by one
+# Supermom as a 3x3 grid (user, 21 Dec: "split the women animation into 9 separate tiles, each showing
+# some movement of the lady holding child and hands doing diff tasks"). Each tile is a 9:16 crop of one
+# part, playing the 2.6 s around the moment that part appears, at 1.5x, over the 52-frame slot.
+SM = D + "Supermom-icon-Flow-12s-v2.mp4"
+SM_TILES = [  # (src x, y, w) in the 1280x720 source, tile h = w*16/9; source start second
+    (340, 40, 170, 4.3),  (535, 40, 170, 5.6),  (770, 30, 170, 0.6),    # plant, face + spatula, books
+    (350, 260, 170, 3.4), (520, 150, 250, 0.0), (780, 200, 170, 0.8),   # spatulas, groceries + baby, laptop
+    (330, 380, 160, 8.6), (470, 325, 220, 0.2), (780, 380, 170, 2.4)]   # coins, dancing dress, broom
+SM_N = 52
+def supermom_grid():
+    from PIL import Image
+    o = f"{CF}/x_supermom"; fresh(o); tw, th, g = 354, 629, 9
+    tiles = []
+    for j, (x, y, w, st) in enumerate(SM_TILES):
+        h = round(w * 16 / 9); y = min(y, 720 - h); d = f"{OUT}/_sm{j}"; fresh(d)
+        ff("-ss", f"{st:.2f}", "-i", SM, "-t", "2.7", "-vf", f"crop={w}:{h}:{x}:{y},setpts=(PTS-STARTPTS)/1.5,fps=30,"
+           f"scale={tw}:{th}:flags=lanczos", "-frames:v", str(SM_N), "-q:v", "2", f"{d}/%03d.jpg")
+        fs = sorted(os.listdir(d)); tiles.append([f"{d}/{f}" for f in fs] + [f"{d}/{fs[-1]}"] * (SM_N - len(fs)))
+    for k in range(SM_N):
+        cv = Image.new("RGB", (1080, 1920), (255, 255, 255))
+        for j in range(9):
+            if k < j * 2: continue                                   # tiles land one by one, 2 frames apart
+            cv.paste(Image.open(tiles[j][k]), (g + (j % 3) * (tw + g), g + (j // 3) * (th + g) - 1))
+        cv.save(f"{o}/{k + 1:03d}.jpg", quality=92)
+    for j in range(9): shutil.rmtree(f"{OUT}/_sm{j}")
+supermom_grid()
 page("x_jar_needs", D + "50pct needs jar.mp4", 0.4, 1.0, 5.8, sp(0.4, 6.2, 28))          # empty -> full
-page("x_bucket_emerg", D + "emergency bucket animation.mp4", 0.3, 1.0, 1.6, sp(0.3, 1.9, 16))  # items drop in
+# emergency bucket removed (user, 21 Dec)
 p = A + "Snowball 20 years.mp4"                                                          # 5 -> 20 years
-shot("x_snowball", p, 3.5, 6.0, sp(3.5, 9.5, 28) + FIT(1080, 1920, 40, "crop=iw*0.46:ih:iw*0.3:0,", -0.05))
+shot("x_snowball", p, 4.5, 5.0, sp(4.5, 9.5, 40) + FIT(1080, 1920, 40, "crop=iw*0.46:ih:iw*0.3:0,", -0.05))
 # Hidden Fortunes as a still of the game screen + title (user, 9 Dec: "could be a static photo")
 o = f"{CF}/x_gr_hidden"; fresh(o); ff("-ss", "6.5", "-i", V + "game-reels/hidden-15s.mp4", "-frames:v", "1", "-q:v", "2", f"{o}/001.jpg")
 # game teasers: landscape screen recordings, middle 62% kept so the UI is readable, centred
@@ -94,6 +120,10 @@ shot("x_te_kbc", V + "game-teasers/kbc-teaser.mp4", 3.4, 1.6, FIT(1080, 1920, 40
 p = V + "game-teasers/stockrush-teaser.mp4"; shot("x_te_stock", p, dur(p) * 0.6, 1.6, FIT(1080, 1920, 40, GAME, -0.1))
 # Hiral + orbiting logos opens the slideshow; crop drops the sample label baked into the bottom
 shot("x_orbit", V + "effects-samples/43-orbit.mp4", 0.5, 1.75, "fps=30,crop=561:998:(iw-561)/2:0,scale=1080:1920:flags=lanczos")
+HERE_SRC = os.path.dirname(os.path.abspath(__file__)) + "/src/"
+# effect 102 floor-type words around Hiral (user, 21 Dec), built by fx-build/pipeline with src/e102w.py;
+# 0.3-2.9 s played over the 60-frame slot at 10.1-12.1 s
+shot("x_floor_words", HERE_SRC + "floor-words-fx102.mp4", 0.3, 2.0, sp(0.3, 2.9, 60) + "fps=30")
 # class clips
 for k, p, fr, t in [("c12", "v8209.mov", .4, 1.2), ("c19", "mummies/clips/m06.mov", .4, 1.2),
                     ("c22", "mummies/clips/m09.mov", .4, 1.2), ("c28", "mummies/clips/m15.mov", .4, 1.2),
