@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IFM MoM · 22 Dec 2026 · How we build a reel</title>
+<style>
+:root{
+  --navy:#1a3a5c; --navy-lt:#264d78; --teal:#2a9d8f; --teal-deep:#1f7a70;
+  --muted:#5a7d8a; --cream:#f7faf9; --mint:#bde9e4; --mint-lt:#e0f3f0;
+  --gold:#c9a84c; --gold-lt:#f5f0e0; --line:#dfe9e7; --danger:#c0392b;
+}
+@page{size:A4;margin:11mm 12mm 12mm}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Nunito","Avenir Next",system-ui,sans-serif;color:var(--navy);font-size:9.3pt;line-height:1.4;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:Lora,Georgia,serif;margin:0}
+
+/* ── header band ── */
+.band{border-radius:14px;padding:7mm 8mm 6.5mm;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--navy-lt) 50%,var(--navy) 100%)}
+.band::after{content:"";position:absolute;right:-18mm;top:-22mm;width:70mm;height:70mm;border-radius:50%;
+  background:rgba(255,255,255,.06)}
+.band-top{display:flex;align-items:center;gap:5mm}
+.logo{background:#fff;border-radius:50%;width:22mm;height:22mm;display:flex;align-items:center;justify-content:center;flex:none}
+.logo img{width:20mm;height:20mm;object-fit:contain}
+.eyebrow{font-size:7.6pt;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--mint)}
+.band h1{font-size:22pt;line-height:1.1;font-weight:700;margin-top:1.2mm}
+.band .sub{font-size:10pt;color:#dcefee;margin-top:1mm}
+.rule{width:28mm;height:1.2mm;background:var(--gold);border-radius:1mm;margin:5mm 0 4mm}
+.meta{display:grid;grid-template-columns:repeat(4,auto);gap:2mm 9mm;font-size:8.6pt}
+.meta b{display:block;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
+
+/* ── sections ── */
+section{margin-top:4.6mm;break-inside:auto}
+.sec-h{display:flex;align-items:baseline;gap:3mm;border-bottom:1.5px solid var(--line);padding-bottom:1.5mm;margin-bottom:3mm;break-after:avoid}
+.sec-h .n{font-family:Lora,serif;font-weight:700;color:var(--gold);font-size:13pt}
+.sec-h h2{font-size:13.5pt}
+
+.summary{font-family:Lora,Georgia,serif;font-size:11.2pt;line-height:1.35;font-weight:600;
+  border-left:1.4mm solid var(--gold);padding:.5mm 0 .5mm 5mm;margin:4.5mm 0 0}
+.summary span{color:var(--teal-deep)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:3mm 4mm;break-inside:avoid}
+.card h3{font-size:10.4pt;margin-bottom:1.6mm}
+.card.mint{background:var(--mint-lt);border-color:#cde9e4}
+.card.gold{background:var(--gold-lt);border-color:#ece2c4}
+ul{margin:0;padding-left:4.4mm}
+li{margin:.6mm 0}
+li::marker{color:var(--teal)}
+
+/* flow strip */
+.flow{display:flex;align-items:stretch;gap:1.6mm;margin:1mm 0 3.5mm}
+.flow div{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:2.4mm 2mm;text-align:center;font-size:8.2pt;font-weight:700;position:relative}
+.flow div small{display:block;font-weight:400;color:var(--muted);font-size:7.4pt;margin-top:.6mm}
+.flow i{align-self:center;color:var(--teal);font-style:normal;font-weight:700}
+
+/* decisions */
+.dec{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.dec .d{border-radius:12px;padding:3.4mm 3.8mm;background:#fff;border:1px solid var(--line);border-top:1.4mm solid var(--teal);break-inside:avoid}
+.dec .d:nth-child(3n+2){border-top-color:var(--gold)}
+.dec .d:nth-child(3n+3){border-top-color:var(--navy-lt)}
+.dec .d .t{display:block;font-family:Lora,serif;font-size:10.2pt;margin-bottom:1mm}
+.dec .d p{margin:0;font-size:8.7pt;color:#33536f}
+
+/* table */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:8.8pt;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:700;font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;padding:2.4mm 3mm}
+td{padding:1.8mm 3mm;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--cream)}
+tr{break-inside:avoid}
+.id{font-weight:700;color:var(--teal-deep);white-space:nowrap}
+.pill{display:inline-block;border-radius:10px;padding:.4mm 2.4mm;font-weight:700;font-size:8pt;background:var(--mint-lt);color:var(--teal-deep);white-space:nowrap}
+.pill.g{background:var(--gold-lt);color:#8a6d1f}
+.due{white-space:nowrap;font-weight:700}
+.guess{color:#8a6d1f;font-size:7.8pt;font-style:italic}
+
+.q{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.q .card p{margin:0;font-size:8.5pt;color:#33536f}
+.q .card .who{margin-top:1.6mm;font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+.next{margin-top:4mm;border-radius:14px;padding:4mm 6mm;color:#fff;display:flex;gap:6mm;align-items:center;break-inside:avoid;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-lt) 100%)}
+.next .big{font-family:Lora,serif;font-size:15pt;font-weight:700;line-height:1.15}
+.next .eyebrow{margin-bottom:1mm}
+.next p{margin:0;font-size:9pt;color:#dcefee}
+.next .when{flex:none;background:var(--gold);color:var(--navy);border-radius:12px;padding:3mm 4.5mm;text-align:center;font-weight:800;line-height:1.2}
+.next .when small{display:block;font-weight:700;font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase}
+
+.foot{margin-top:3mm;font-size:7.6pt;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:2mm}
+.pb{break-before:page}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="band-top">
+    <div class="logo"><img src="assets/logo-round-clear.png" alt="Investing for Mummies"></div>
+    <div>
+      <div class="eyebrow">Minutes of Meeting · Investing for Mummies</div>
+      <h1>How we build a reel</h1>
+      <div class="sub">Hooks, script structure, sign-offs, and the AI tools that speed it up</div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="meta" style="grid-template-columns:repeat(3,auto)">
+    <div><b>Date</b>Tuesday 22 Dec 2026</div>
+    <div><b>Format</b>In person, informal (about 45 min)</div>
+    <div><b>Present</b>Hiral · Aditya · Shivani <span style="color:#bde9e4">(full list to confirm)</span></div>
+  </div>
+</div>
+
+<p class="summary">Plan the script before shooting. <span>Stop the scroll</span> with a hook, <span>keep adding value</span> so people stay, and end with <span>one clear call to action</span>.</p>
+
+<section>
+  <div class="sec-h"><span class="n">01</span><h2>The reel structure Hiral uses</h2></div>
+  <div class="flow">
+    <div>Hook<small>stops the scroll</small></div><i>›</i>
+    <div>Promise<small>what the viewer will get</small></div><i>›</i>
+    <div>First value<small>one number or one plain meaning</small></div><i>›</i>
+    <div>More hooks<small>a new question, then its answer</small></div><i>›</i>
+    <div>Sign-off<small>signature line + call to action</small></div>
+  </div>
+  <div class="cols">
+    <div class="card mint">
+      <h3>Hooks that work</h3>
+      <ul>
+        <li><b>Curiosity:</b> a question people want answered, e.g. "How much can those tiny fees actually add up?"</li>
+        <li><b>Contradiction:</b> the opposite of what most people believe.</li>
+        <li><b>A choice:</b> "Would you rather…"</li>
+        <li><b>Something familiar:</b> a bill, or a line from a conversation.</li>
+        <li><b>End result first:</b> show the finished look, then how you got there.</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <h3>Keep in mind</h3>
+      <ul>
+        <li>Never open with "Hi, I'm…". Introduce yourself after the hook.</li>
+        <li>One hook is not enough. Keep raising questions so people watch to the end.</li>
+        <li>Short clips joined together are fine. Clean out the "umms" so it sounds seamless.</li>
+        <li>A script takes Hiral about <b>2 hours</b> today. It gets faster once the AI tool learns your style.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="n">02</span><h2>Key takeaways</h2></div>
+  <div class="dec">
+    <div class="d"><b class="t">Be yourself on camera</b><p>People respond to what is authentic. Feeling "not natural" on camera came up as the thing to work on.</p></div>
+    <div class="d"><b class="t">Have a signature line</b><p>Hiral opens with "Welcome to the one-minute investing school" and plans to close with "Class dismissed".</p></div>
+    <div class="d"><b class="t">Always add a call to action</b><p>"Follow me" or "Join our workshops". Hiral is starting to add this to her reels.</p></div>
+    <div class="d"><b class="t">News brings followers</b><p>The Tata reel alone brought about 100 followers. News has to go out the same or next day.</p></div>
+    <div class="d"><b class="t">Match the day</b><p>Weekdays: serious topics, around 5 pm. Weekends: light, fun videos, around 9:30.</p></div>
+    <div class="d"><b class="t">Instagram is the portfolio</b><p>The goal is credibility. Workshop and corporate clients check it to see how Hiral explains things.</p></div>
+  </div>
+</section>
+
+<section class="pb" style="margin-top:0">
+  <div class="sec-h"><span class="n">03</span><h2>Tools Aditya demonstrated</h2></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Photo to video, live</h3>
+      <ul>
+        <li><b>Claude</b> ran <b>Google Flow</b> through the browser. It turned one still photo into a short dance clip, compared two versions and dropped the weaker one.</li>
+        <li><b>Suno</b> made an original Hindi song from lyrics Claude wrote.</li>
+        <li><b>Cost quoted for Flow:</b> about ₹1,000–2,000 a month for a paid Google account, with 1,000 credits. Each video uses about 7–8.</li>
+        <li><b>Advice for beginners:</b> pick one useful thing and start there. Don't try to copy the whole setup.</li>
+      </ul>
+    </div>
+    <div class="card mint">
+      <h3>IFM Content Hub</h3>
+      <ul>
+        <li>All IFM photos and videos in one searchable place, <b>tagged automatically</b> by what is seen and said.</li>
+        <li>Search a topic such as "gold", select clips and share the links.</li>
+        <li>Hiral's media kit sits here for branding use.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:3mm">
+    <div class="card gold">
+      <h3>Reel-editing service (separate from IFM)</h3>
+      <ul>
+        <li>Aditya is building it: upload raw footage, pick a template, get back an edited reel with captions.</li>
+        <li>Aimed at small businesses that find editing slow or costly.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Filming and music rules</h3>
+      <ul>
+        <li>Some corporate hosts don't allow participants to be filmed. Show Hiral and the setting instead.</li>
+        <li>IFM reels use <b>licensed music only</b>. Downloaded songs are for private family use.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="n">04</span><h2>Action items</h2></div>
+  <table>
+    <tr><th style="width:6%">#</th><th>Action</th><th style="width:19%">Owner</th><th style="width:15%">Due</th></tr>
+    <tr><td class="id">1</td><td><b>Share the reel structure document</b> and the list of hook types.</td><td><span class="pill">Hiral</span></td><td class="due">Not set</td></tr>
+    <tr><td class="id">2</td><td><b>Add a call to action</b> to every new reel (follow, or join a workshop).</td><td><span class="pill">Hiral</span></td><td class="due">Ongoing</td></tr>
+    <tr><td class="id">3</td><td><b>Finalise the sign-offs:</b> "Class dismissed" for One-Minute Investing, and a slightly different line for each other series.</td><td><span class="pill">Hiral</span></td><td class="due">Not set</td></tr>
+    <tr><td class="id">4</td><td><b>Take over the content calendar</b>, which no one else is handling now.</td><td><span class="pill">Hiral</span></td><td class="due">Not set</td></tr>
+    <tr><td class="id">5</td><td><b>Use the structure on the next reel:</b> find a signature line and script it before shooting.</td><td><span class="pill">Shivani</span><div class="guess">owner to confirm</div></td><td class="due">Not set</td></tr>
+    <tr><td class="id">6</td><td><b>Sort out a teleprompter setup</b> that keeps the eyes on the camera.</td><td><span class="pill g">To confirm</span></td><td class="due">Not set</td></tr>
+  </table>
+</section>
+
+<div class="next">
+  <div style="flex:1">
+    <div class="eyebrow">Next step</div>
+    <div class="big">Meet again to make the plan</div>
+    <p>A follow-up with Aditya was suggested. No date was fixed.</p>
+  </div>
+  <div class="when"><small>Date</small>To be set</div>
+</div>
+
+<div class="foot">
+  <span>Investing for Mummies · Minutes · 22 Dec 2026</span>
+  <span>Prepared from the meeting recording. Personal conversation left out.</span>
+</div>
+</body>
+</html>
