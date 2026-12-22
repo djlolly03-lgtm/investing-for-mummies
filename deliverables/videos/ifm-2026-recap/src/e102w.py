@@ -27,7 +27,11 @@ F = np.array([0.443 * W, 0.486 * H], np.float64)    # face centre in output px (
 FACE0 = 66.0                                         # plate-YuNet face h at camera scale 1; YuNet reads small faces ~1.4x
                                                      # larger, so 66 lands ours on the orig's measured 0.019 hold (v04: 89 -> 0.027)
 ANG = 43.0                                           # type baseline angle, deg up from horizontal (measured 42-44)
-RED = np.array([28, 42, 94], np.float32)   # IFM navy (recap use)            # orig p50 (166,23,19) / lit (192,27,23)
+RED = np.array([42, 157, 143], np.float32)   # IFM teal (recap, user 21 Dec: not navy)
+GOLD = np.array([212, 150, 22], np.float32)
+COL = {'ten': GOLD, 'of': GOLD, 'lakh': GOLD, 'sit': np.array([22, 96, 88], np.float32), 'bank': GOLD}
+GHOST = np.array([188, 228, 221], np.float32)  # light mint: background rows recede, heroes read
+BOOST = 3.4                                      # Hiral 2.6x bigger than the orig's tiny figure (user: 'cant really see hiral')            # orig p50 (166,23,19) / lit (192,27,23)
 PALE = np.array([246, 244, 236], np.float32)         # entry flash
 FLOOR = np.array([206, 206, 194], np.float32)        # lit floor; shadowed top band ~ (139,138,130)
 FONT = 'HelveticaNeue-CondensedBlack'
@@ -36,32 +40,37 @@ ORIG_FACE = np.array([420.0, 345.0])                 # face centre in the orig 2
 # Layout measured on the orig 2.7 s frame rotated -43 deg about the face (work/102/orig/rot_grid.png): text space,
 # orig px, face at (0,0), a = along the baseline, b = down the lines.
 # (key, text, left a, baseline b, cap px, width px or None (natural), t_in, kind)
-WORDS = [   # IFM 2026 recap (user, 21 Dec): words that symbolise the class, no numbers
-    ('have1', 'LEARN', -150, -80, 55, None, -1.0, 'word'),
-    ('have2', 'LEARN', -385, -80, 55, None, 0.80, 'word'),
-    ('over', 'MONEY', -185, 55, 110, None, 0.38, 'word'),
-    ('ten', '\u20b9', -390, 200, 245, None, 0.72, 'word'),
-    ('lakh', 'INVESTING', -185, 170, 110, 630, 0.76, 'word'),
-    ('of', 'CONFIDENCE', -205, 335, 165, 660, 1.14, 'word'),
-    ('sit', 'KNOWLEDGE IS', -65, 400, 45, None, 2.40, 'small'),
-    ('bank', 'POWER.', 205, 400, 45, None, 2.62, 'small'),
+WORDS = [   # IFM 2026 recap (user, 21 Dec): "Learn - Invest - Grow" set; Montserrat Black + Playfair italic
+    ('have1', 'LEARN', -480, -105, 72, None, -1.0, 'word'),      # row 1, above her head
+    ('over', 'INVEST', -55, -105, 72, None, 0.38, 'word'),
+    ('ten', '\u20b9', -440, 215, 150, None, 0.72, 'word'),        # row 2, below her
+    ('lakh', 'GROW', -250, 215, 150, None, 0.76, 'word'),
+    ('of', 'TOGETHER', -440, 360, 104, None, 1.14, 'word'),       # row 3
+    ('sit', 'knowledge is', -436, 440, 46, None, 2.40, 'small'),  # row 4, Playfair italic
+    ('bank', 'power.', -165, 440, 46, None, 2.62, 'small'),
     ('g1', 'KNOWLEDGE IS POWER', ('R', 150), -210, 230, None, 0.74, 'ghost'),
     ('g2', 'CONFIDENCE', 130, -20, 260, None, 0.74, 'ghost'),
-    ('g3', 'FINANCIAL INDEPENDENCE', -2300, -470, 230, None, 0.74, 'ghost'),
-    ('g4', 'WOMEN WHO INVEST', -1500, -730, 230, None, 0.74, 'ghost'),
-    ('g5', 'GROWTH WEALTH FREEDOM', -2600, -990, 230, None, 0.74, 'ghost'),
-    ('g5b', 'START A SIP', -1300, -1250, 230, None, 0.74, 'ghost'),
-    ('g6', 'GROWTH', ('R', -440), 80, 230, None, 0.78, 'ghost'),
+    ('g3', 'FREEDOM WEALTH COMMUNITY', -2300, -470, 230, None, 0.74, 'ghost'),
+    ('g4', 'COMPOUNDING', -1500, -730, 230, None, 0.74, 'ghost'),
+    ('g5', 'LEARN INVEST GROW', -2600, -990, 230, None, 0.74, 'ghost'),
+    ('g5b', 'CONFIDENCE', -1300, -1250, 230, None, 0.74, 'ghost'),
+    ('g6', 'WEALTH', ('R', -440), 80, 230, None, 0.78, 'ghost'),
     ('g6b', 'FREEDOM', ('R', -430), 335, 230, None, 0.8, 'ghost'),
     ('g7', 'GROW', 480, 335, 230, None, 0.74, 'ghost'),
-    ('g8', 'COMPOUNDING', -2000, 680, 230, None, 0.74, 'ghost'),
-    ('g9', 'MONEY CAN GROW', -2500, 940, 230, None, 0.74, 'ghost'),
+    ('g8', 'COMMUNITY', -2000, 680, 230, None, 0.74, 'ghost'),
+    ('g9', 'COMPOUNDING', -2500, 940, 230, None, 0.74, 'ghost'),
     ('g10', 'LEARN INVEST GROW', -1700, 1200, 230, None, 0.74, 'ghost'),
-    ('g11', 'CONFIDENCE', -2200, 1460, 230, None, 0.74, 'ghost'),
-    ('g12', 'WEALTH', -1600, 1720, 230, None, 0.74, 'ghost'),
+    ('g11', 'TOGETHER', -2200, 1460, 230, None, 0.74, 'ghost'),
+    ('g12', 'FREEDOM', -1600, 1720, 230, None, 0.74, 'ghost'),
 ]
 ENTRY = 0.14          # slam-in duration (s)
 ENTRY_OFF = 900.0     # world px along the baseline the word travels in from (upper right)
+
+
+def _fnt(kind, px):
+    """Montserrat Black for the big words and ghosts, Playfair italic for the small closing line (user, 21 Dec)."""
+    if kind == 'small': return C.font('PlayfairDisplay-Italic', px)
+    f = C.font('Montserrat', px); f.set_variation_by_name('Black'); return f
 
 
 def ease_out(x):
@@ -126,10 +135,10 @@ class Effect:
         S = 0.5 if kind == 'ghost' else 2               # ghosts are pixelated in screen space: a coarse mask is enough
         k = ORIG_TO_WORLD * S                            # mask px per orig px
         tmp = ImageDraw.Draw(Image.new('L', (8, 8)))
-        f = C.font(FONT, 400)
+        f = _fnt(kind, 400)
         bb = tmp.textbbox((0, 0), text, font=f)
         px = 400 * cap * k / (bb[3] - bb[1])             # font px so the caps are `cap` orig px tall
-        f2 = C.font(FONT, px)
+        f2 = _fnt(kind, px)
         bb = tmp.textbbox((0, 0), text, font=f2)
         tw, th = bb[2] - bb[0], bb[3] - bb[1]
         ww = int(round(width * k)) if width else tw      # anamorphic fit to the measured width (orig font differs)
@@ -199,10 +208,10 @@ class Effect:
                 continue
             if wd['kind'] == 'small':                    # small last line: pops on word by word, no slide
                 m = self._warp_word(wd, t).astype(np.float32) / 255
-                acc = np.maximum(acc, m); continue
+                cols.append((m, COL.get(wd['key'], RED))); continue
             if p >= 1:
                 m = self._warp_word(wd, t).astype(np.float32) / 255
-                acc = np.maximum(acc, m); continue
+                cols.append((m, COL.get(wd['key'], RED))); continue
             # slam-in: subframe average along the baseline (directional blur), colour pale -> red
             off = ENTRY_OFF * (1 - ease_out(p))
             m = self._warp_word(wd, t, off).astype(np.float32) / 255
@@ -212,7 +221,7 @@ class Effect:
             if Lb > 2:
                 ang = ANG + cam_rot(t)
                 m = cv2.filter2D(m, -1, line_kernel(Lb, ang))
-            cols.append((m, PALE * (1 - ease_out(p / 0.7)) + RED * ease_out(p / 0.7)))
+            cols.append((m, PALE * (1 - ease_out(p / 0.7)) + COL.get(wd['key'], RED) * ease_out(p / 0.7)))
         blk_m = cv2.resize(acc, (W, H), interpolation=cv2.INTER_AREA)
         for m_, _c in cols: blk_m = np.maximum(blk_m, cv2.resize(m_, (W, H), interpolation=cv2.INTER_AREA))
         gap = max(6, int(40 * cam_scale(t)))
@@ -227,11 +236,11 @@ class Effect:
             return np.asarray(Image.fromarray(np.clip(a2 * 255, 0, 255).astype(np.uint8)).resize((W, H), Image.LANCZOS),
                               np.float32) / 255
         img = np.broadcast_to(FLOOR, (H, W, 3)).astype(np.float32).copy()
-        img = img * (1 - ghost[..., None]) + RED * ghost[..., None]
+        img = img * (1 - ghost[..., None]) + GHOST * ghost[..., None]
         a = np.clip((down(acc) - 0.5) * 1.5 + 0.5, 0, 1)      # per-layer crisping (e151 / poster.crisp k 1.5)
         img = img * (1 - a[..., None]) + RED * a[..., None]
         for m, col in cols:
-            a = down(m)
+            a = np.clip((down(m) - 0.5) * 1.5 + 0.5, 0, 1)
             img = img * (1 - a[..., None]) + col * a[..., None]
         self._last_type_alpha = a
         return img
@@ -249,7 +258,7 @@ class Effect:
         # head parallax: the head is nearer the overhead camera than the floor, so on the pull-back it shrinks faster
         # than the type (head/floor scale = Z/(Z-h) falls toward 1). Start face 89 px-equivalent (orig 79 px x1.125),
         # hold lands on the measured 0.019.
-        k = self.k0 * s * (1 + (89.0 / FACE0 - 1) * max(0.0, (s - S_HOLD) / (1 - S_HOLD)))
+        k = (1 + (BOOST - 1) * min(1.0, max(0.0, (1 - s) / (1 - S_HOLD)))) * self.k0 * s * (1 + (89.0 / FACE0 - 1) * max(0.0, (s - S_HOLD) / (1 - S_HOLD)))
         src, mt = ctx.src, ctx.matte
         ph, pw = mt.shape
         x0, x1 = int(max(0, fx - 2.6 * fw)), int(min(pw, fx + 3.6 * fw))
@@ -277,7 +286,7 @@ class Effect:
         al = cv2.remap(al, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
         # waist fade (in compressed px): from chin + 1.15 face h to chin + 2.0 face h
         fhk = fh * k
-        fade = 1 - np.clip((yy - (chin + 0.80 * fhk)) / (0.90 * fhk), 0, 1)
+        fade = 1 - np.clip((yy - (chin + 0.45 * fhk)) / (0.75 * fhk), 0, 1)   # earlier, softer: no table edge
         al = al * (fade * fade)[:, None]
         # rotation pulse (only during the whip): rotate about the face centre
         if abs(r) > 0.05:

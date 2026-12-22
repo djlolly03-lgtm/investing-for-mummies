@@ -86,25 +86,40 @@ D = os.path.expanduser("~/Desktop/HG presentation/")
 # some movement of the lady holding child and hands doing diff tasks"). Each tile is a 9:16 crop of one
 # part, playing the 2.6 s around the moment that part appears, at 1.5x, over the 52-frame slot.
 SM = D + "Supermom-icon-Flow-12s-v2.mp4"
-SM_TILES = [  # (src x, y, w) in the 1280x720 source, tile h = w*16/9; source start second
-    (340, 40, 170, 4.3),  (535, 40, 170, 5.6),  (770, 30, 170, 0.6),    # plant, face + spatula, books
-    (350, 260, 170, 3.4), (520, 150, 250, 0.0), (780, 200, 170, 0.8),   # spatulas, groceries + baby, laptop
-    (330, 380, 160, 8.6), (470, 325, 220, 0.2), (780, 380, 170, 2.4)]   # coins, dancing dress, broom
+SM_TILES = [  # v16 rework (user, 21 Dec): one whole part per tile, centred, tight; (centre x, y, crop w, source second)
+    (640, 140, 120, 1.0), (855, 150, 130, 2.2), (420, 150, 140, 6.2),     # face, books, money plant
+    (580, 290, 130, 0.4), (722, 292, 120, 0.6), (872, 318, 140, 2.2),     # groceries, baby in her arm, laptop
+    (400, 395, 135, 6.2), (850, 418, 110, 9.6), (905, 590, 150, 4.0)]     # spatulas, rising charts, broom
+SM_BG = [(189, 233, 228), (255, 236, 196), (253, 222, 207), (230, 222, 250), (251, 217, 227),
+         (214, 233, 251), (224, 243, 240), (255, 241, 193), (236, 228, 214)]   # IFM mint + soft pastels
 SM_N = 52
 def supermom_grid():
-    from PIL import Image
-    o = f"{CF}/x_supermom"; fresh(o); tw, th, g = 354, 629, 9
+    from PIL import Image, ImageDraw, ImageChops
+    o = f"{CF}/x_supermom"; fresh(o)
+    g, tw = 22, 0; tw = (1080 - 4 * g) // 3; th = (1920 - 4 * g) // 3
+    mask = Image.new("L", (tw, th), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, tw - 1, th - 1), 34, fill=255)
     tiles = []
-    for j, (x, y, w, st) in enumerate(SM_TILES):
-        h = round(w * 16 / 9); y = min(y, 720 - h); d = f"{OUT}/_sm{j}"; fresh(d)
-        ff("-ss", f"{st:.2f}", "-i", SM, "-t", "2.7", "-vf", f"crop={w}:{h}:{x}:{y},setpts=(PTS-STARTPTS)/1.5,fps=30,"
-           f"scale={tw}:{th}:flags=lanczos", "-frames:v", str(SM_N), "-q:v", "2", f"{d}/%03d.jpg")
+    for j, (cx, cy, w, st) in enumerate(SM_TILES):
+        h = round(w * th / tw); x = int(min(max(cx - w / 2, 0), 1280 - w)); y = int(min(max(cy - h / 2, 0), 720 - h))
+        d = f"{OUT}/_sm{j}"; fresh(d)
+        ff("-ss", f"{st:.2f}", "-i", SM, "-t", "2.0", "-vf", f"fps=30,crop={w}:{h}:{x}:{y},scale={tw}:{th}:flags=lanczos",
+           "-frames:v", str(SM_N), "-q:v", "2", f"{d}/%03d.jpg")
         fs = sorted(os.listdir(d)); tiles.append([f"{d}/{f}" for f in fs] + [f"{d}/{fs[-1]}"] * (SM_N - len(fs)))
+    POP = [0.6, 0.92, 1.06, 1.0]
     for k in range(SM_N):
-        cv = Image.new("RGB", (1080, 1920), (255, 255, 255))
+        cv = Image.new("RGB", (1080, 1920), (247, 250, 249))
         for j in range(9):
-            if k < j * 2: continue                                   # tiles land one by one, 2 frames apart
-            cv.paste(Image.open(tiles[j][k]), (g + (j % 3) * (tw + g), g + (j // 3) * (th + g) - 1))
+            a = k - j * 2                                            # tiles land one by one, 2 frames apart
+            if a < 0: continue
+            im = Image.open(tiles[j][k]).convert("RGB")
+            z = 1 + 0.08 * k / SM_N                                  # slow push-in while it plays
+            im = im.resize((round(tw * z), round(th * z)), Image.LANCZOS)
+            im = im.crop(((im.width - tw) // 2, (im.height - th) // 2, (im.width - tw) // 2 + tw, (im.height - th) // 2 + th))
+            im = ImageChops.multiply(im, Image.new("RGB", (tw, th), SM_BG[j]))   # white page -> its own pastel
+            sc = POP[min(a, 3)]; tile = im.resize((round(tw * sc), round(th * sc)), Image.BILINEAR)
+            m = mask.resize(tile.size, Image.BILINEAR)
+            X = g + (j % 3) * (tw + g) + (tw - tile.width) // 2; Y = g + (j // 3) * (th + g) + (th - tile.height) // 2
+            cv.paste(tile, (X, Y), m)
         cv.save(f"{o}/{k + 1:03d}.jpg", quality=92)
     for j in range(9): shutil.rmtree(f"{OUT}/_sm{j}")
 supermom_grid()
@@ -121,9 +136,6 @@ p = V + "game-teasers/stockrush-teaser.mp4"; shot("x_te_stock", p, dur(p) * 0.6,
 # Hiral + orbiting logos opens the slideshow; crop drops the sample label baked into the bottom
 shot("x_orbit", V + "effects-samples/43-orbit.mp4", 0.5, 1.75, "fps=30,crop=561:998:(iw-561)/2:0,scale=1080:1920:flags=lanczos")
 HERE_SRC = os.path.dirname(os.path.abspath(__file__)) + "/src/"
-# effect 102 floor-type words around Hiral (user, 21 Dec), built by fx-build/pipeline with src/e102w.py;
-# 0.3-2.9 s played over the 60-frame slot at 10.1-12.1 s
-shot("x_floor_words", HERE_SRC + "floor-words-fx102.mp4", 0.3, 2.0, sp(0.3, 2.9, 60) + "fps=30")
 # class clips
 for k, p, fr, t in [("c12", "v8209.mov", .4, 1.2), ("c19", "mummies/clips/m06.mov", .4, 1.2),
                     ("c22", "mummies/clips/m09.mov", .4, 1.2), ("c28", "mummies/clips/m15.mov", .4, 1.2),
@@ -131,10 +143,20 @@ for k, p, fr, t in [("c12", "v8209.mov", .4, 1.2), ("c19", "mummies/clips/m06.mo
     p = HRA + p; d = dur(p); st = max(0, d * fr - (0.3 if t == 1.2 else 0))
     shot(k, p, st, t, FILL.format(w=1080, h=1920))
 
+# white cartoon pages get a soft pastel, like the Supermom cards (user, 21 Dec: "too much white")
+TINT = {"x_ai_piggy": (230, 222, 250), "x_ai_tree": (255, 241, 193), "x_jar_needs": (189, 233, 228), "x_ai_monster": (253, 222, 207)}
+def tint(k, rgb):
+    from PIL import Image, ImageChops
+    for f in sorted(os.listdir(f"{CF}/{k}")):
+        im = Image.open(f"{CF}/{k}/{f}").convert("RGB")
+        ImageChops.multiply(im, Image.new("RGB", im.size, rgb)).save(f"{CF}/{k}/{f}", quality=92)
+for k, rgb in TINT.items(): tint(k, rgb)
+
 # ---------------------------------------------------------------- "2026" tiles: one loop per video
 # Hiral's IG reels (catalogue previews) + effect samples: the liveliest cut-free 4 s of each
-H_REELS = "1144 1146 1149 1150 1152 1185 1187 216 271 325 327 330 332 334 367 374 630 634 648 649 650 651 653 655 657 690 741 742 743 750".split()
-FX = {"fx05": "05-spotlight", "fx18": "18-cover-star", "fx21": "21-pastel-word", "fx38": "38-led-sign", "fx45": "45-backdrop-word"}
+H_REELS = "1144 1146 1149 1150 1152 1185 1187 216 271 325 327 330 332 334 367 630 634 648 649 650 651 653 655 657 741 742 743 750".split()
+# fx18/21/38 dropped (user, 21 Dec: repeats) - all five fx samples are the same red-skirt shoot; r690 (plain text card) too
+FX = {}   # all red-skirt shoot: out (user, 21 Dec: "too many red skirts")
 def liveliest(p):
     raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", p, "-vf", "fps=6,scale=48:64", "-f", "rawvideo",
                           "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
@@ -158,7 +180,10 @@ def frac(p, j, n):
 for k, p, j in [("ai_hmv1_1", A + "HiralMV_01-A_202608261929.mp4", 1), ("banner_1", V + "banner-unfurl/IFM-banner-unfurl-nov-batch-v4.mp4", 1),
                 ("gr_bbf_0", V + "game-reels/bbf-15s.mp4", 0)]:
     d = dur(p); tile(k, p, frac(p, j, 3 if d > 20 else 2 if d > 9 else 1))
-p = V + "explainers/IFM-compounding-coins-v2.mp4"; tile("ex_coins_0", p, min(dur(p) * 0.15, max(0, dur(p) - 4.3)))
+# class energy (user, 21 Dec: tiles too plain / repeating): every class clip the slideshow does not use
+for m in "m01 m02 m03 m05 m07 m08 m10 m11 m12 m13 m14 m16 m17".split():
+    p = next(HRA + f"mummies/clips/{m}{e}" for e in (".mov", ".mp4") if os.path.exists(HRA + f"mummies/clips/{m}{e}"))
+    tile(f"cl_{m}", p, liveliest(p))
 
 # full animations inside "2026" (user, 9 Dec): each plays start to finish from the moment its digit draws
 # on, so a tile holds the whole animated window; build_portrait.py stretches it to fit (an_ = play once)
@@ -177,12 +202,15 @@ def anim_tile(name, src, st, en, keep, scene=False):
         c[y0:y0 + hh] = np.asarray(Image.open(f"{o}/{f}").convert("RGB"))
         Image.fromarray(c.astype(np.uint8)).save(f"{o}/{f}", quality=92)
 HG = os.path.expanduser("~/Desktop/HG presentation/")
-anim_tile("an_jar_wants", HG + "30pct wants jar.mp4", 0.5, 6.0, 1.0)
-anim_tile("an_jar_savings", HG + "20pct savings jar.mp4", 0.5, 6.0, 1.0)
-anim_tile("an_bucket_stab", HG + "stability bucket animation.mp4", 0.2, 3.0, 1.0)
-anim_tile("an_bucket_growth", HG + "growth bucket animation.mp4", 0.2, 3.0, 1.0)
-anim_tile("an_stock_overload", HG + "stock-overload-animation.mp4", 0.0, 5.5, 0.6, scene=True)
-anim_tile("an_compound", A + "compounding .mp4", 1.5, 8.0, 0.5)
+# white-background jars / buckets / coins were plain and looked alike (user, 21 Dec): colourful scenes instead
+# stock-overload cartoon out: white background (user, 21 Dec: "too much white")
+for k, f, keep in [("an_tree_lady", "Higer Return, lady walking up the tree.mp4", .5),
+                   ("an_money_tree", "Woman_discovers_animated_money_tree_202608261928.mp4", 1.0),
+                   ("an_pointing", "Woman_points_at_growing_money_202608261928.mp4", 1.0),
+                   ("an_jar_group", "HiralMV_05_202608261929.mp4", 1.0),
+                   ("an_teacher", "make_a_fun_video_for_teachers.mp4", 1.0),
+                   ("an_journey", "Create_a_premium_\u2013_second.mp4", .5)]:
+    p = A + f; anim_tile(k, p, 0.3, min(dur(p) - 0.1, 6.5), keep, scene=True)
 
 bad = [d for d in os.listdir(TD) if len(os.listdir(f"{TD}/{d}")) < 60] + [d for d in os.listdir(CF) if len(os.listdir(f"{CF}/{d}")) < 30]
 print(f"{len(os.listdir(CF))} shots, {len(os.listdir(TD))} tiles -> {OUT}", "SHORT: " + " ".join(bad) if bad else "")

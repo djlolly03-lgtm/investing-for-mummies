@@ -58,16 +58,18 @@ CUTS = [230, 279,   # 230-279: the orbit shot, held 1.6 s (user, 9 Dec)
 for c in (353, 492, 616): CUTS.remove(c)
 # v15 (user, 21 Dec): Supermom becomes a 3x3 grid held 401-453 (the beats inside it land its tiles),
 # snowball gets 40 frames, the monster 29 so it can chew, the emergency bucket is gone
-for c in (342, 410, 419, 431, 438, 506, 686): CUTS.remove(c)
-# 10.1-12.1 s: effect 102, class words slam onto the floor around Hiral (user, 21 Dec); the tree moves to 462
-FORCE = {279: "x_te_stock", 290: "x_ai_piggy", 304: "x_floor_words", 364: 80, 462: "x_ai_tree",
-         401: "x_supermom", 478: "x_snowball", 518: "x_te_kbc", 548: "x_gr_hidden", 603: "x_jar_needs",
+for c in (410, 419, 431, 438, 506, 686): CUTS.remove(c)
+# v18 (user, 22 Dec): the effect-102 floor words (v15-v17) are out; 10.1 s is a group photo + diagonal cards again
+FORCE = {279: "x_te_stock", 290: "x_ai_piggy", 304: 253, 342: "x_ai_tree", 364: 80,
+         401: "x_supermom", 453: 855, 478: "x_snowball", 518: "x_te_kbc", 548: "x_gr_hidden", 603: "x_jar_needs",
          645: "x_nr_twinkle", 673: "x_ai_monster"}
 # a group photo (80, the whole batch standing together), four flat cards cut in one by one on a diagonal from top right to bottom left, each
 # overlapping the last: the reference's pattern and timing (cards at +9, +16, +23, +30 frames)
 DIAG = [(790, 400), (630, 740), (450, 1080), (290, 1420)]; CW, CH = 500, 370
 def _diag(a): return [(a + t, (x - CW // 2, y - CH // 2, x + CW // 2, y + CH // 2)) for t, (x, y) in zip((9, 16, 23, 30), DIAG)]
-POPS = {364: _diag(364)}
+POPS = {304: _diag(304), 364: _diag(364)}
+# hand-picked: group or whole-class shots only, none used anywhere else (110 is a near-duplicate of 790)
+POP_CARDS = {304: [517, 1114, 102, 1017], 364: [106, 192, 790, 112]}
 
 GLOW_AT = 453            # Colmar -> bar: blurred, brightened dissolve over 9 frames
 STICKER_AT = (811, 819)  # shot start, frame the sticker lands
@@ -146,7 +148,7 @@ shots = [(CUTS[i], CUTS[i + 1]) for i in range(len(CUTS) - 1)]
 by_len = sorted(range(len(shots)), key=lambda i: -(shots[i][1] - shots[i][0]))
 CERT_SLOTS = [i for i, (a, b) in enumerate(shots) if a < 825][-len(CERTS):]
 clip_slots = (set(by_len[:len(CLIPS) + len(CERTS)]) | {i for i, s in enumerate(shots) if s[0] in POPS}) - set(CERT_SLOTS)
-used, prev, plan = set(), None, []
+used, prev, plan = {c for v in POP_CARDS.values() for c in v} | {110, 252} | {v for v in FORCE.values() if not isinstance(v, str)}, None, []
 OPENER = "x_orbit" if "x_orbit" in CLIPS else None      # Hiral + orbiting logos opens the slideshow
 for i, (a, b) in enumerate(shots):
     if i == 0 and OPENER:
@@ -172,16 +174,8 @@ for i, (a, b) in enumerate(shots):
     if prev is not None: cands.sort(key=lambda it: -contrast(prev, it))
     pick = random.choice(cands[:3]) if prev is not None else random.choice(cands)
     used.add(pick); prev = pick; plan.append(pick)
-# pop-in cards and their base are group / classroom photos only, never Hiral alone (user, 21 Dec)
-GROUP_LOOKS = ("lounge", "huddle", "goa", "green")   # board/red = Hiral teaching: out
-_left = {k: [i for i in L if i not in used and i not in CERT_WALL] for k, L in LOOKS.items() if k in GROUP_LOOKS}
-spare = []                                                       # pop-in cards: never a repeat, and
-while any(_left.values()):                                       # round-robin so one shot's cards
-    for k in list(_left):                                        # come from different rooms
-        if _left[k]: spare.append(_left[k].pop(0))
-assert sum(len(v) for v in POPS.values()) <= len(spare), "not enough unique photos"
 assert len(set(plan)) == len(plan), "repeat in shot plan"
-_all = [x for x in plan if not isinstance(x, str)] + spare[:sum(len(v) for v in POPS.values())]
+_all = [x for x in plan if not isinstance(x, str)] + [c for v in POP_CARDS.values() for c in v]
 assert all(c in plan for c in CERTS), "a certificate photo was left out"
 assert len(set(_all)) == len(_all), "a photo would appear twice"
 
@@ -243,7 +237,9 @@ for _ in range(400):                                   # same-shoot tiles (fx = 
     if not bad: break
     i = bad[0]; j = rnd.randrange(len(GRID))
     gi, gj = GRID[i], GRID[j]; GRID[i] = (gi[0], gi[1], gj[2], gi[3]); GRID[j] = (gj[0], gj[1], gi[2], gj[3])
+spare_t = [t for t in pool if t not in {g[2] for g in GRID}]      # slivers get their own loops too (user, 21 Dec)
 for cov, x, y in cells[len(main):]:
+    if spare_t: GRID.append((x, y, spare_t.pop(0), rnd.randint(0, 90))); continue
     far = max(GRID, key=lambda g: (g[0] - x) ** 2 + (g[1] - y) ** 2)
     GRID.append((x, y, far[2], rnd.randint(0, 90)))
 print(f"tiles: {len(main)} distinct + {len(cells) - len(main)} slivers, from {len(pool)} videos")
@@ -301,7 +297,7 @@ pop_cards = {}
 for si, ((a, b), it) in enumerate(zip(shots, plan)):
     n = b - a
     if a in POPS:
-        src = spare
+        src = list(POP_CARDS[a])
         pop_cards[a] = [(t, box, card(src.pop(0), box[2] - box[0], box[3] - box[1]).convert("RGBA"))
                         for j, (t, box) in enumerate(POPS[a])]
     for k in range(n):
