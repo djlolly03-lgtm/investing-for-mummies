@@ -382,5 +382,23 @@ window.IFM_SENS =
 ],
 "IFM-1218": [
 "cert"
+],
+"IFM-1309": [
+"cert"
+],
+"IFM-1310": [
+"cert"
+],
+"IFM-1311": [
+"cert"
+],
+"IFM-1312": [
+"cert"
+],
+"IFM-1313": [
+"cert"
+],
+"IFM-1314": [
+"cert"
 ]
 };

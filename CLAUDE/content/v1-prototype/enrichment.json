@@ -1682,5 +1682,40 @@
   "kit": "portrait",
   "kit_rank": 3,
   "_kit_why": "Hiral seated to camera at her desk, close, face clear, no copy baked in. Raw talking-head shoot. Video frame, not a still, so rank 3 (not shown by default); identity judged by eye. Added by daily-content-processor 18 Dec 2026."
+ },
+ "IFM-1283": {
+  "kit": "teaching",
+  "kit_rank": 2,
+  "_kit_why": "Hiral is the subject, face visible, no copy baked in. Still photo, close and well lit, identity clear by eye. Added by daily-content-processor 22 Dec 2026."
+ },
+ "IFM-1284": {
+  "kit": "candid",
+  "kit_rank": 3,
+  "_kit_why": "Hiral is the subject, face visible, no copy baked in. Rank 3 (not shown by default): video frame or a weaker still; identity by eye. Added by daily-content-processor 22 Dec 2026."
+ },
+ "IFM-1299": {
+  "kit": "teaching",
+  "kit_rank": 2,
+  "_kit_why": "Hiral is the subject, face visible, no copy baked in. Still photo, close and well lit, identity clear by eye. Added by daily-content-processor 22 Dec 2026."
+ },
+ "IFM-1316": {
+  "kit": "portrait",
+  "kit_rank": 3,
+  "_kit_why": "Hiral is the subject, face visible, no copy baked in. Rank 3 (not shown by default): video frame or a weaker still; identity by eye. Added by daily-content-processor 22 Dec 2026."
+ },
+ "IFM-1324": {
+  "kit": "teaching",
+  "kit_rank": 3,
+  "_kit_why": "Hiral is the subject, face visible, no copy baked in. Rank 3 (not shown by default): video frame or a weaker still; identity by eye. Added by daily-content-processor 22 Dec 2026."
+ },
+ "IFM-1325": {
+  "kit": "teaching",
+  "kit_rank": 3,
+  "_kit_why": "Hiral is the subject, face visible, no copy baked in. Rank 3 (not shown by default): video frame or a weaker still; identity by eye. Added by daily-content-processor 22 Dec 2026."
+ },
+ "IFM-1326": {
+  "kit": "teaching",
+  "kit_rank": 3,
+  "_kit_why": "Hiral is the subject, face visible, no copy baked in. Rank 3 (not shown by default): video frame or a weaker still; identity by eye. Added by daily-content-processor 22 Dec 2026."
  }
 }
