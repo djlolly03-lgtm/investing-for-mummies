@@ -1,8 +1,14 @@
 {
- "generated_by": "daily-content-processor 2026-12-22",
- "note": "22 Dec run: 15 roots, 260 folders, 3,391 media files, 0 listing errors (single pass) — 326 new files since 18 Dec, 0 gone. 41 are byte-identical copies; the other 285 are catalogued as 63 rows (IFM-1282..1344), except the two Year End Recap finals, which update IFM-1239. No file found on 22 Dec is left without a trace. All 13 folders mirrored to IFM Content Archive/From Sakshi, 0 differences. The first 7 items are new today; the rest are carried.",
- "count": 61,
+ "generated_by": "daily-content-processor 2026-12-24",
+ "note": "24 Dec run: 15 roots, 260 folders, 3,394 media files, 0 listing errors (single pass) — 3 new files since 22 Dec, 0 gone. All three are catalogued (IFM-1345..1347), so no scanned file is new and untraced. Items below are carried from earlier runs, plus one new.",
+ "count": 62,
  "items": [
+  {
+   "source": "Three more effects plates, 22 Dec (IFM-1345..1347) — preview clips owed, and no consent on record",
+   "title": "Same young man in a maroon shirt as IFM-1319: scrolling his phone, air-drag gestures, walking past a mosaic. They show in the hub only until previews are built. Who he is and whether he agreed to be published are not recorded.",
+   "folder_url": "https://drive.google.com/drive/folders/1ABaxBo3tsCqZcu0X4E5Pdj5AAzSXPbR-",
+   "status": "needs_review"
+  },
   {
    "source": "Preview clips owed — 52 new Video rows from 22 Dec are invisible in the Library, on top of the earlier December backlog",
    "title": "They show in the hub only. Worth doing first: the three finished reels IFM-1321 Santa rally (63 MB), IFM-1322 Secret Santa (50 MB) and IFM-1320 Bosch (72 MB), plus IFM-1239, the recap, now the final v18 (25 MB). Then the 8 Dec workshop moments, smallest first: IFM-1328 family-money question (8 MB), IFM-1342 woman laughing (12 MB), IFM-1338 Hiral at the Wealth Hack reveal (17 MB), IFM-1324 the riddle (18 MB). Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",
