@@ -1,6 +1,6 @@
 {
- "generated_by": "daily-content-processor 2026-12-24",
- "note": "24 Dec run: 15 roots, 260 folders, 3,394 media files, 0 listing errors (single pass) — 3 new files since 22 Dec, 0 gone. All three are catalogued (IFM-1345..1347), so no scanned file is new and untraced. Items below are carried from earlier runs, plus one new.",
+ "generated_by": "daily-content-processor 2026-12-25",
+ "note": "25 Dec run: 15 roots, 260 folders, 3,394 media files, 0 listing errors (single pass) — identical to the 24 Dec scan: 0 new files, 0 gone, 0 changed, no new folders. Nothing staged, no deploy. Items below are carried from earlier runs.",
  "count": 62,
  "items": [
   {
