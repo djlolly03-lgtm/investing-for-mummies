@@ -1,0 +1,193 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="tl.js"></script>
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:C;src:url(caveat-latin.woff2);font-weight:400 700}
+:root{--navy:#1c3a63;--navy2:#142b4b;--cream:#eae8dc;--gold:#f6c63c;--ink:#16191f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:M,sans-serif}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.cap{position:absolute;left:50%;top:1385px;white-space:nowrap;font-weight:800;font-size:66px;color:#fff;letter-spacing:-.3px;
+  padding:10px 28px 12px;border-radius:20px;background:rgba(18,22,30,.5);text-shadow:0 3px 10px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.9)}
+.cap b{color:var(--gold);font-weight:800}
+.blk{display:inline-block;background:var(--gold);color:var(--ink);font-weight:900;text-transform:uppercase;padding:6px 26px 8px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.dk{display:inline-block;background:rgba(18,22,30,.82);color:#fff;font-weight:800;padding:8px 24px 10px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.row{position:absolute;left:0;width:1080px;text-align:center}
+.note{position:absolute;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25)) drop-shadow(0 22px 26px rgba(0,0,0,.4))}
+.nimg{z-index:1;position:absolute;left:0;top:-9%;width:100%;height:110%}
+.np{z-index:2;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:13% 9% 6%;font-family:C;font-weight:700;color:var(--ink2,#1c3a63);line-height:1;text-align:center}
+.np u{text-decoration:none;background:linear-gradient(transparent 58%,rgba(246,198,60,.9) 58%,rgba(246,198,60,.9) 92%,transparent 92%);padding:0 4px}
+.bub{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-family:M;font-weight:800;line-height:1.08;padding:0 26px;border-radius:70px;
+  box-shadow:0 18px 34px rgba(4,10,24,.5),inset 0 -7px 0 rgba(0,0,0,.09),inset 0 3px 0 rgba(255,255,255,.55)}
+.bub u{text-decoration:none;background:linear-gradient(transparent 60%,rgba(246,198,60,.95) 60%,rgba(246,198,60,.95) 94%,transparent 94%);padding:0 3px}
+.bub i{position:absolute;border-radius:50%;background:inherit;box-shadow:0 8px 14px rgba(4,10,24,.4)}
+.card{position:absolute;width:290px;height:430px;border:9px solid #fff;border-radius:24px;box-shadow:0 18px 36px rgba(0,0,0,.42);overflow:visible;background:#1c3a63}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block}
+.lab{position:absolute;left:-20px;top:-26px;background:var(--navy);color:var(--gold);font-weight:900;font-size:31px;letter-spacing:1px;padding:7px 18px 8px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.2)}
+svg{position:absolute;overflow:visible}
+</style></head><body><div id="st"></div>
+<script>
+const TL=window.TL, st=document.getElementById('st'), Q=TL.cue;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const ei=x=>Math.pow(cl(x),3);
+const eb=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(f,f0,d)=>cl((f-f0)/d);
+const pop=(f,f0,d=7)=>f<f0?0:eb(pr(f,f0,d));
+const seg=k=>TL.segs.find(s=>s.k==k), F0=k=>seg(k).f0, F1=k=>seg(k).f0+seg(k).n;
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+
+/* ---------- 1. hook: she rips the real sheet; type slams on the rip ---------- */
+function hookFront(F){
+  if(F>=F1('p1b')) return '';
+  const R=Q['rip'];
+  if(F<R){const o=1-pr(F,R-2,2), s=1+.06*(1-eo(pr(F,0,5)));
+    return `<div class="row" style="top:1330px;opacity:${o};transform:scale(${s})"><span class="dk" style="font-size:62px;padding:14px 30px 16px">Why I <b style="color:var(--gold)">quit</b> resolutions</span></div>`}
+  const s=1+.5*(1-eo(pr(F,R,5))), b=pop(F,Q['p1b.making']-1,7), out=1-pr(F,F1('p1b')-3,3);
+  return `<div class="row" style="top:1190px;opacity:${out};transform:scale(${s}) rotate(-2deg)"><span class="blk" style="font-size:150px;letter-spacing:-2px;line-height:1.05">I’m done.</span></div>
+    <div class="row" style="top:1400px;opacity:${out};transform:scale(${b||.001})"><span class="dk" style="font-size:54px">with New Year’s <b style="color:var(--gold)">resolutions</b></span></div>`}
+
+/* opening: a red CANCELLED stamp on her list, scraps fly on the rip, then three classic resolutions get crossed off */
+function openFx(F){
+  const R=Q['rip'], a=F0('p2'), e=F0('p3a'); let h='';
+  if(F>=2&&F<R){const k=pr(F,2,4), s=1+1.6*Math.pow(1-k,3);
+    h+=`<div class="abs" style="left:70px;top:610px;width:720px;text-align:center;opacity:${cl(k*3)*.92};transform:rotate(-11deg) scale(${s})"><span style="display:inline-block;font-weight:900;font-size:104px;letter-spacing:2px;color:#e5383b;border:12px solid #e5383b;border-radius:18px;padding:2px 26px 6px;mix-blend-mode:multiply">CANCELLED</span></div>`}
+  if(F>=R&&F<R+26){const t=F-R; for(let i=0;i<18;i++){const an=i*2.39, sp=26+((i*37)%19), x=430+Math.cos(an)*sp*t, y=640+Math.sin(an)*sp*t*.8+.9*t*t-10*t, w=44+(i*13)%46, hh=30+(i*7)%34;
+      h+=`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;background:${i%3?'#fbf7ea':'#efe7cf'};box-shadow:0 4px 8px rgba(0,0,0,.25);opacity:${1-pr(F,R+16,10)};transform:rotate(${i*40+t*(14+i%5*5)}deg);clip-path:polygon(0 12%,22% 0,60% 9%,100% 0,92% 100%,55% 88%,18% 100%)"></div>`}}
+  if(F>=a&&F<e+30){[["Gym daily",40,290,-5],["No sugar",650,270,4],["5 am club",28,470,3]].forEach(([t,x,y,r],i)=>{const t0=a+1+i*6; if(F<t0) return;
+      const s=pop(F,t0,6), k=eo(pr(F,t0+4,5)), d=pr(F,e+i*2,14), fall=d*d*1500;
+      h+=`<div class="abs" style="left:${x}px;top:${y+fall}px;opacity:${1-pr(F,e+8+i*2,8)};transform:rotate(${r+d*(i%2?40:-40)}deg) scale(${s||.001})"><span style="position:relative;display:inline-block;background:#fff;color:#1c3a63;font-weight:800;font-size:50px;padding:14px 30px 16px;border-radius:18px;box-shadow:0 12px 26px rgba(0,0,0,.4)">${t}<i style="position:absolute;left:8%;top:50%;height:10px;width:${k*84}%;background:#e5383b;border-radius:5px;transform:rotate(-4deg)"></i></span></div>`})}
+  return h}
+/* ---------- 2. living skill cards, behind her ---------- */
+const CARDS=[["diving","DIVING",20,470,-7,'p3c.diving'],["mahjong","MAHJONG",455,262,3,'p3c.mahjong'],["canva","CANVA",748,470,7,'p3.learning']];
+let IMG={};
+function cardsBack(F){
+  const end=F1('p5b'); if(F<F0('p5')+21||F>=end) return '';
+  let h='';
+  CARDS.forEach(([n,lab,x,y,r,q],i)=>{const t0=F0('p5')+22+i*4; if(F<t0) return;
+    const s=pop(F,t0,8)*(1-ei(pr(F,end-7+i,6))), fl=Math.sin((F+i*20)/22)*5, fr=String((F-t0)%180).padStart(3,'0');
+    h+=`<div class="card" style="left:${x}px;top:${y+fl}px;transform:rotate(${r+Math.sin((F+i*31)/37)*.8}deg) scale(${s||.001})"><img src="flow/${n}/${fr}.jpg"><div class="lab" style="transform:rotate(${-r*.6}deg)">${lab}</div></div>`});
+  return h}
+/* each skill takes over the whole room behind her */
+const WORLD=[["diving","Diving",Q['p3c.diving']-2],["mahjong","Mahjong",Q['p3c.mahjong']-2],["canva","Canva",F0('p4')]];
+function world(F){const e=F1('p4')+22; if(F<WORLD[0][2]||F>=e) return null; let i=2; while(F<WORLD[i][2]) i--; return [i,...WORLD[i]]}
+function worldBack(F){const w=world(F); if(!w) return ''; const [i,n,lab,t0]=w, k=eo(pr(F,t0,5)), fr=String((F-t0+i*40)%180).padStart(3,'0');
+  return `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;opacity:${cl(pr(F,t0,2)+.4)}"><img src="flow/${n}/${fr}.jpg" style="width:1080px;height:1920px;transform:scale(${1.22-.14*k+.0006*(F-t0)})"><div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(70% 55% at 50% 40%,rgba(10,20,40,0) 40%,rgba(10,20,40,.45) 100%)"></div></div>`}
+function worldFront(F){const w=world(F); if(!w||F>=F1('p4')) return ''; const [i,n,lab,t0]=w, s=pop(F,t0+1,7);
+  return `<div class="row" style="top:1270px;transform:scale(${s||.001}) rotate(${i%2?2:-2}deg)"><span class="blk" style="font-size:128px;letter-spacing:-2px">${lab}</span></div>
+   <div class="row" style="top:1452px;opacity:${cl(pr(F,t0+3,4))}"><span class="dk" style="font-size:44px">skill ${i+1} of 3</span></div>`}
+function skillFront(F){
+  const a=Q['p3.learn']-2, b=F0('p3c'); if(F<a||F>=b+4) return '';
+  const o=1-pr(F,b,4), s1=pop(F,a,7), s2=pop(F,Q['p3.every']-2,7), big=1+.12*(1-eo(pr(F,Q['p3.one']-1,5)));
+  return `<div class="row" style="top:1262px;opacity:${o};transform:scale(${(s1||.001)*big}) rotate(-1.5deg)"><span class="blk" style="font-size:104px;letter-spacing:-1px">1 new skill</span></div>
+    <div class="row" style="top:1418px;opacity:${o};transform:scale(${s2||.001})"><span class="dk" style="font-size:60px">every year</span></div>`}
+
+/* ---------- 3. the overthinking notes ---------- */
+const p7=F0('p7'), p8=F0('p8');
+const NOTES=[["Do I have <u>time</u> for this?",28,262,390,176,-4,"cream",50,p7],["What if I <u>hate</u> it?",676,280,376,156,4,"cream",52,F0("p7b")],
+  ["What if I’m <u>terrible</u> at it?",18,560,404,176,3,"cream",48,F0("p7c")],["Is it even <u>worth</u> the time?",650,596,412,176,-3,"cream",48,F0("p7d")],
+  ["Too late?",424,252,232,94,-3,"coral",44,p8+26],["Not now.",30,456,214,92,4,"coral",44,p8+40],["Too busy.",826,462,218,92,-5,"coral",42,p8+54],
+  ["Next year.",22,884,236,94,-4,"coral",42,p8+68],["What if…?",770,886,226,94,5,"coral",42,p8+82],
+  ["Someday.",36,1066,220,92,3,"coral",42,p8+33],["Too old.",760,1010,206,92,-4,"coral",42,p8+61],["Can’t.",800,770,180,90,3,"coral",44,p8+89]];
+const BX=540,BY=400;                                               // the brain they pop out of
+const bub=(t,x,y,w,hh,c,fs,extra)=>{const L=x+w/2<540, col=c=='coral'?'background:#f2705d;color:#fff':'background:#fdf8ec;color:#1c3a63';
+  return `<div class="bub" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;font-size:${fs}px;${col};${extra}"><span>${t}</span><i style="width:30px;height:30px;${L?'right':'left'}:26px;bottom:-24px"></i><i style="width:16px;height:16px;${L?'right':'left'}:4px;bottom:-44px"></i></div>`};
+
+/* "we overthink everything": the word piles up behind her head */
+function thinkBack(F){
+  const a=Q['p6.we']-2, e=F1('p6'); if(F<a||F>=e) return '';
+  const o=cl(pr(F,a,4))*(1-pr(F,e-3,3)); let h=`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:rgba(20,43,75,${.5*o})"></div>`;
+  for(let i=0;i<7;i++){const t0=a+i*2.2; if(F<t0) continue; const k=eo(pr(F,t0,6)), dir=i%2?1:-1, x=-560+dir*((F-a)*5+ (1-k)*500), fill=i%2==0;
+    h+=`<div class="abs" style="left:${x}px;top:${40+i*172}px;width:2400px;white-space:nowrap;font-weight:900;font-size:168px;letter-spacing:-3px;line-height:1;text-transform:uppercase;opacity:${o};${fill?'color:#f6c63c':'color:transparent;-webkit-text-stroke:4px #eae8dc'}">overthink overthink overthink overthink</div>`}
+  return h}
+function thinkFront(F){
+  const a=F0('p6'), b=Q['p6.we']-2, e=F1('p6'); if(F<a||F>=e) return '';
+  if(F<b) return `<div class="cap" style="transform:translateX(-50%);opacity:${cl(pr(F,a,3))}">Because let’s be <b>honest,</b></div>`;
+  const s0=pop(F,b+1,7), s=pop(F,Q['p6.everything']-1,7);
+  return `<div class="row" style="top:1240px;transform:scale(${s0||.001})"><span class="dk" style="font-size:58px">We <b style="color:var(--gold)">overthink</b></span></div>
+   <div class="row" style="top:1348px;transform:scale(${s||.001}) rotate(-1.5deg)"><span class="blk" style="font-size:104px">everything.</span></div>`}
+function flash(F){const o=F<MB-2?0:F<MB?(F-(MB-2)+1)/2:1-pr(F,MB,7); return o>0&&F<MB+8?`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:#fff8e1;opacity:${o}"></div>`:''}
+/* the doubts flip over and become the answer: 8 notes -> J U S T / D O / I T */
+const TW=212,TH=236, LJ=Q['p9.just']-2, LD=Q['p9.do']-1, LI=Q['p9.it']-1, T0=Q['p9.dont']-3, TOUT=F1('p9')+9;
+const TILES=[["J",86,272,-4,LJ],["U",318,260,3,LJ+1.5],["S",550,268,-2,LJ+3],["T",782,258,4,LJ+4.5],
+             ["D",70,1150,-3,LD],["O",300,1140,3,LD+2],["I",568,1146,-2,LI],["T",798,1138,4,LI+2]];
+const ORDER=[0,4,1,5,2,7,6,3];                                   // which note becomes which tile (short flights)
+function notes(F){
+  if(F<p7||F>TOUT+10) return '';
+  let h='';
+  if(F>=LI+1&&F<TOUT){const k=pr(F,LI+1,9); h+=`<div class="abs" style="left:-200px;top:160px;width:1480px;height:1480px;border-radius:50%;border:${26*(1-k)}px solid var(--gold);opacity:${.8*(1-k)};transform:scale(${.25+.9*eo(k)})"></div>`}
+  NOTES.forEach(([t,x,y,w,hh,r,c,fs,t0],i)=>{ if(F<t0) return;
+    const k=pr(F,t0,5), s=1+.7*(1-eo(k)), sh=F>=p8&&F<T0?Math.sin(F*1.9+i)*(.6+1.6*pr(F,p8,90)):0;
+    const ti=ORDER.indexOf(i);
+    const kk=eb(pr(F,t0,8)), px=BX-w/2+(x-(BX-w/2))*kk, py=BY-hh/2+(y-(BY-hh/2))*kk, bob=Math.sin((F+i*17)/19)*6;
+    if(F<T0||ti<0){                                               // still a thought; the spare ones burst
+      const bb=pr(F,T0,5);
+      h+=bub(t,px,py+bob,w,hh,c,fs,`opacity:${cl(k*2)*(1-bb)};transform:rotate(${r+sh}deg) scale(${Math.max(.05,kk)*(1+.5*bb)})`); return}
+    const [L,tx,ty,tr,land]=TILES[ti], st0=T0+ti*.9, f=eo(pr(F,st0,land-st0)), flip=Math.cos(Math.PI*Math.min(1,f*1.6));
+    const out=ei(pr(F,TOUT-9+ti*.5,9)), punch=1+.34*(1-eo(pr(F,land,6))), all=1+.07*(1-eo(pr(F,LI+2,7)));
+    const W=w+(TW-w)*f, Hh=hh+(TH-hh)*f, X=x+(tx-x)*f, Y=y+(ty-y)*f-150*Math.sin(Math.PI*f)+(ty<600?-700:900)*out, R=r+(tr-r)*f+(1-f)*f*90;
+    if(flip>0) h+=bub(t,X,Y,W,Hh,c,fs*(1-.4*f),`transform:rotate(${R}deg) scaleX(${Math.max(.02,flip)})`);
+    else h+=`<div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${Hh}px;background:linear-gradient(160deg,#ffd75e,#f6c63c 55%,#e9b521);border-radius:22px;box-shadow:0 16px 34px rgba(0,0,0,.45),inset 0 -8px 0 rgba(0,0,0,.12);color:var(--navy);font-weight:900;font-size:${Hh*.8}px;line-height:${Hh*.97}px;text-align:center;transform:rotate(${R}deg) scaleX(${Math.max(.02,-flip)}) scale(${punch*all})">${L}</div>`});
+  return h}
+/* inside her head: a giant brain; it overloads as the excuses pile up; gone in a flash on "don't overthink" */
+const MA=Q['p6.we']-2, MB=T0+2;
+function mindBack(F){
+  if(F<MA||F>=MB) return '';
+  const fr=n=>String((F-MA)%180).padStart(3,'0'), x=pr(F,p8+4,10), j=x*(2+7*pr(F,p8,100)), jx=Math.sin(F*2.3)*j, jy=Math.cos(F*3.1)*j, z=1.06+.05*eo(pr(F,MA,10))+.04*pr(F,p8,110);
+  const im=(n,o)=>`<img src="flow/${n}/${fr()}.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:${o};transform-origin:50% 29%;transform:translate(${jx}px,${jy-120}px) scale(${z+.27})">`;
+  return `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#12284a">${im('brain',1)}${x>0?im('overload',x):''}</div>`}
+function slam(F){return ''}
+/* three rules: two struck out, one ticked */
+function rules(F){
+  const a=Q['p10.commit']-5, e=F1('p10'); if(F<a||F>=e) return '';
+  const o=1-pr(F,e-3,3);
+  const row=(txt,y,t0,ts)=>{ if(F<t0) return ''; const s=pop(F,t0,7), k=eo(pr(F,ts,6));
+    return `<div class="row" style="top:${y}px;opacity:${o*(1-.35*k)};transform:scale(${s||.001})"><span class="dk" style="position:relative;font-size:66px;padding:12px 30px 14px">${txt}<i style="position:absolute;left:14px;top:52%;height:9px;width:${k*94}%;background:#e5383b;border-radius:5px;transform:rotate(-2deg)"></i></span></div>`};
+  const t3=Q['p10.just']-3, SL=Q['p10.start']-2; if(F>=SL) return '';
+  return row('Commit for life',1120,a,Q['p10.life']+2)+row('Be good at it',1240,Q['p10.be']-4,Q['p10.it']+1)+
+   (F<t3?'':`<div class="row" style="top:1372px;transform:scale(${pop(F,t3,6)||.001})"><span class="dk" style="font-size:70px;padding:12px 32px 14px">We just have to…</span></div>`)}
+/* START: the whole screen floods gold behind her, rays spin, the word slams in */
+function startBack(F){
+  const a=Q['p10.start']-2, e=F1('p10'); if(F<a||F>=e) return '';
+  const R=eo(pr(F,a,6))*2300, s=F<a+1?2.2:1+1.2*Math.pow(1-pr(F,a+1,5),3), wob=Math.sin((F-a)/3)*.6, o=1-pr(F,e-2,2);
+  const word=(y,fs,fill,dx)=>`<div class="abs" style="left:-200px;top:${y}px;width:1480px;text-align:center;font-weight:900;font-size:${fs}px;letter-spacing:-7px;line-height:1;transform:translateX(${dx}px);${fill?'color:#1c3a63':'color:transparent;-webkit-text-stroke:5px rgba(28,58,99,.5)'}">START</div>`;
+  return `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;opacity:${o};clip-path:circle(${R}px at 540px 700px)">
+    <div class="abs" style="left:-900px;top:-700px;width:2880px;height:2880px;background:repeating-conic-gradient(from ${F*1.6}deg,#f6c63c 0deg 9deg,#ecb526 9deg 18deg)"></div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(60% 45% at 50% 36%,rgba(255,236,160,.85) 0%,rgba(255,236,160,0) 100%)"></div>
+    ${word(1330,290,false,-(F-a)*5)}${word(1610,290,false,(F-a)*5)}
+</div>`}
+function startFront(F){
+  const a=Q['p10.start']-2, e=F1('p10'); if(F<a||F>=e) return '';
+  const fl=F<a+3?(1-(F-a)/3)*.85:0, k=pr(F,a+1,10), s=F<a+1?2.2:1+1.2*Math.pow(1-pr(F,a+1,5),3), wob=Math.sin((F-a)/3)*.6, o=1-pr(F,e-2,2);
+  return `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;opacity:${o};transform-origin:50% 18%;transform:scale(${s}) rotate(${-2+wob}deg)"><div class="abs" style="left:-200px;top:250px;width:1480px;text-align:center;font-weight:900;font-size:250px;letter-spacing:-7px;line-height:1;color:#1c3a63;text-shadow:0 10px 0 rgba(255,255,255,.55)">START</div></div>`+(fl>0?`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:${fl}"></div>`:'')+
+   `<div class="abs" style="left:${540-700*(.3+.9*eo(k))}px;top:${700-700*(.3+.9*eo(k))}px;width:${1400*(.3+.9*eo(k))}px;height:${1400*(.3+.9*eo(k))}px;border-radius:50%;border:${22*(1-k)}px solid #fff;opacity:${.9*(1-k)}"></div>`}
+
+/* ---------- send + comment ---------- */
+function cta(F){
+  const a=F0('p11'), b=Q['p11.and']+3, e=F1('p11'); if(F<a||F>=e) return '';
+  if(F<b){const s=pop(F,a+2,7), o=1-pr(F,b-3,3), fly=eo(pr(F,a+6,16));
+    return `<div class="row" style="top:272px;opacity:${o};transform:scale(${s||.001})"><span class="dk" style="font-size:58px;padding:16px 34px 18px;border-radius:60px;background:var(--navy)">
+      <svg width="64" height="64" viewBox="0 0 24 24" style="position:relative;vertical-align:-14px;margin-right:16px;transform:translate(${fly*10}px,${-fly*8}px) rotate(${-8*fly}deg)"><path d="M2 21L23 12 2 3v7l15 2-15 2z" fill="#f6c63c"/></svg>Send this</span></div>`}
+  const s=pop(F,b,7), dots='.'.repeat(1+Math.floor((F-b)/7)%3);
+  return `<div class="row" style="top:266px;transform:scale(${s||.001})"><span style="display:inline-block;background:#fff;color:#16191f;font-weight:700;font-size:46px;padding:20px 36px 22px;border-radius:60px;box-shadow:0 12px 28px rgba(0,0,0,.4)">
+     <span style="display:inline-block;width:56px;height:56px;border-radius:50%;background:var(--navy);vertical-align:-16px;margin-right:16px"></span>My <b style="background:var(--gold);padding:0 10px;border-radius:8px">one thing</b> for 2027 is${dots}</span></div>`}
+function end(f){const a=eb(pr(f,2,12)), b=eo(pr(f,10,9)), c2=eo(pr(f,16,9));
+  return `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(90% 60% at 50% 42%,#ffffff 0%,#eefaf7 55%,#d8f0eb 100%)"></div>
+   <img class="abs" src="logo.png" style="left:270px;top:560px;width:540px;transform:scale(${a||.001})">
+   <div class="abs" style="left:0;top:1150px;width:1080px;text-align:center;opacity:${b};transform:translateY(${(1-b)*24}px)"><span style="background:var(--navy);color:#fff;font-weight:800;font-size:38px;padding:13px 32px;border-radius:40px">@investingformummies</span></div>
+   <div class="abs" style="left:0;top:1252px;width:1080px;text-align:center;opacity:${c2};transform:translateY(${(1-c2)*24}px)"><span style="background:var(--gold);color:#16191f;font-weight:800;font-size:34px;padding:12px 30px;border-radius:40px">What will you learn in 2027?</span></div>`}
+function caption(F){
+  const c=TL.caps.find(c=>F>=c.f0&&F<c.f1); if(!c) return '';
+  const k=pr(F,c.f0,3), s=.9+.1*eo(k);
+  return `<div class="cap" style="transform:translateX(-50%) scale(${s});opacity:${.4+.6*k}">${c.html}</div>`}
+window.SEEK=async(F,layer)=>{
+  let h='';
+  if(F>=TL.end.f0){ if(layer!='back') h=end(F-TL.end.f0); }
+  else if(layer=='back') h=cardsBack(F)+worldBack(F)+mindBack(F)+startBack(F);
+  else h=openFx(F)+hookFront(F)+skillFront(F)+worldFront(F)+thinkFront(F)+notes(F)+flash(F)+rules(F)+startFront(F)+cta(F)+caption(F);
+  st.innerHTML=h;
+  await Promise.all([...st.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+  return h.length};
+document.fonts.load('900 40px M');document.fonts.load('700 40px C');document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>

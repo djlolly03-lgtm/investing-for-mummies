@@ -1,7 +1,7 @@
 """iPhone HLG -> SDR 1080x1920 30fps for one range (tone curve from reel-factory/bin/hdr2sdr.py). usage: conv.py src a b out.mp4"""
 import numpy as np,subprocess,sys
 src,a,b,out=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),sys.argv[4]
-W,H=2160,3840;FF='/opt/homebrew/bin/ffmpeg'
+W,H=1440,2560;FF='/opt/homebrew/bin/ffmpeg'
 A,B,C=0.17883277,0.28466892,0.55991073
 M=np.array([[1.6605,-0.5876,-0.0728],[-0.1246,1.1329,-0.0083],[-0.0182,-0.1006,1.1187]],np.float32)
 def hable(x):a,b,c,d,e,f=0.15,0.5,0.1,0.2,0.02,0.3;return ((x*(a*x+c*b)+d*e)/(x*(a*x+b)+d*f))-e/f

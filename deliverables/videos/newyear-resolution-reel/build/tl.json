@@ -1,0 +1,504 @@
+{
+ "fps": 30,
+ "sp": 1.08,
+ "segs": [
+  {
+   "k": "p1",
+   "seg": "a",
+   "f0": 0,
+   "n": 31,
+   "off": 38,
+   "z": [
+    1.0,
+    1.0
+   ],
+   "back": false
+  },
+  {
+   "k": "p1b",
+   "seg": "a",
+   "f0": 31,
+   "n": 59,
+   "off": 90,
+   "z": [
+    1.02,
+    1.05
+   ],
+   "back": false
+  },
+  {
+   "k": "p2",
+   "seg": "a",
+   "f0": 90,
+   "n": 29,
+   "off": 160,
+   "z": [
+    1.12,
+    1.14
+   ],
+   "back": false
+  },
+  {
+   "k": "p3a",
+   "seg": "a",
+   "f0": 119,
+   "n": 18,
+   "off": 206,
+   "z": [
+    1.0,
+    1.01
+   ],
+   "back": false
+  },
+  {
+   "k": "p3",
+   "seg": "a",
+   "f0": 137,
+   "n": 78,
+   "off": 232,
+   "z": [
+    1.01,
+    1.04
+   ],
+   "back": true
+  },
+  {
+   "k": "p3c",
+   "seg": "a",
+   "f0": 215,
+   "n": 45,
+   "off": 329,
+   "z": [
+    1.04,
+    1.05
+   ],
+   "back": true
+  },
+  {
+   "k": "p4",
+   "seg": "a",
+   "f0": 260,
+   "n": 31,
+   "off": 406,
+   "z": [
+    1.04,
+    1.06
+   ],
+   "back": true
+  },
+  {
+   "k": "p5",
+   "seg": "b",
+   "f0": 291,
+   "n": 75,
+   "off": 10,
+   "z": [
+    1.0,
+    1.05
+   ],
+   "back": true
+  },
+  {
+   "k": "p5b",
+   "seg": "b",
+   "f0": 366,
+   "n": 27,
+   "off": 98,
+   "z": [
+    1.04,
+    1.05
+   ],
+   "back": true
+  },
+  {
+   "k": "p6",
+   "seg": "c",
+   "f0": 393,
+   "n": 69,
+   "off": 10,
+   "z": [
+    1.0,
+    1.0
+   ],
+   "back": true
+  },
+  {
+   "k": "p7",
+   "seg": "c",
+   "f0": 462,
+   "n": 32,
+   "off": 98,
+   "z": [
+    1.0,
+    1.0
+   ],
+   "back": true
+  },
+  {
+   "k": "p7b",
+   "seg": "c",
+   "f0": 494,
+   "n": 29,
+   "off": 142,
+   "z": [
+    1.0,
+    1.0
+   ],
+   "back": true
+  },
+  {
+   "k": "p7c",
+   "seg": "c",
+   "f0": 523,
+   "n": 43,
+   "off": 181,
+   "z": [
+    1.0,
+    1.0
+   ],
+   "back": true
+  },
+  {
+   "k": "p7d",
+   "seg": "c",
+   "f0": 566,
+   "n": 56,
+   "off": 241,
+   "z": [
+    1.0,
+    1.0
+   ],
+   "back": true
+  },
+  {
+   "k": "p8",
+   "seg": "d",
+   "f0": 622,
+   "n": 92,
+   "off": 27,
+   "z": [
+    1.0,
+    1.0
+   ],
+   "back": true
+  },
+  {
+   "k": "p9",
+   "seg": "e",
+   "f0": 714,
+   "n": 103,
+   "off": 12,
+   "z": [
+    1.0,
+    1.02
+   ],
+   "back": true
+  },
+  {
+   "k": "p10",
+   "seg": "f",
+   "f0": 817,
+   "n": 170,
+   "off": 11,
+   "z": [
+    1.1,
+    1.13
+   ],
+   "back": true
+  },
+  {
+   "k": "p11",
+   "seg": "g",
+   "f0": 987,
+   "n": 142,
+   "off": 11,
+   "z": [
+    1.0,
+    1.03
+   ],
+   "back": false
+  }
+ ],
+ "caps": [
+  {
+   "f0": 90,
+   "f1": 108,
+   "html": "They don\u2019t <b>work</b>",
+   "k": "p2"
+  },
+  {
+   "f0": 108,
+   "f1": 119,
+   "html": "for me.",
+   "k": "p2"
+  },
+  {
+   "f0": 119,
+   "f1": 137,
+   "html": "Instead,",
+   "k": "p3a"
+  },
+  {
+   "f0": 137,
+   "f1": 163,
+   "html": "I\u2019ve decided to",
+   "k": "p3"
+  },
+  {
+   "f0": 291,
+   "f1": 305,
+   "html": "This is the",
+   "k": "p5"
+  },
+  {
+   "f0": 305,
+   "f1": 330,
+   "html": "<b>one</b> <b>habit</b> that\u2019s",
+   "k": "p5"
+  },
+  {
+   "f0": 330,
+   "f1": 347,
+   "html": "kept my <b>life</b>",
+   "k": "p5"
+  },
+  {
+   "f0": 347,
+   "f1": 366,
+   "html": "<b>exciting.</b>",
+   "k": "p5"
+  },
+  {
+   "f0": 366,
+   "f1": 382,
+   "html": "and kept me",
+   "k": "p5b"
+  },
+  {
+   "f0": 382,
+   "f1": 393,
+   "html": "<b>growing.</b>",
+   "k": "p5b"
+  },
+  {
+   "f0": 622,
+   "f1": 651,
+   "html": "We <b>talk</b> <b>ourselves</b>",
+   "k": "p8"
+  },
+  {
+   "f0": 651,
+   "f1": 676,
+   "html": "out of <b>everything</b>",
+   "k": "p8"
+  },
+  {
+   "f0": 676,
+   "f1": 701,
+   "html": "even before we",
+   "k": "p8"
+  },
+  {
+   "f0": 701,
+   "f1": 714,
+   "html": "<b>start.</b>",
+   "k": "p8"
+  },
+  {
+   "f0": 714,
+   "f1": 730,
+   "html": "So my <b>motto</b>",
+   "k": "p9"
+  },
+  {
+   "f0": 730,
+   "f1": 758,
+   "html": "now is <b>simple,</b>",
+   "k": "p9"
+  },
+  {
+   "f0": 758,
+   "f1": 792,
+   "html": "<b>just</b> don\u2019t <b>overthink,</b>",
+   "k": "p9"
+  },
+  {
+   "f0": 987,
+   "f1": 1001,
+   "html": "<b>Send</b> this to",
+   "k": "p11"
+  },
+  {
+   "f0": 1001,
+   "f1": 1043,
+   "html": "your <b>favourite</b> <b>overthinker</b>",
+   "k": "p11"
+  },
+  {
+   "f0": 1043,
+   "f1": 1061,
+   "html": "and <b>tell</b> me",
+   "k": "p11"
+  },
+  {
+   "f0": 1061,
+   "f1": 1080,
+   "html": "what\u2019s the <b>one</b>",
+   "k": "p11"
+  },
+  {
+   "f0": 1080,
+   "f1": 1097,
+   "html": "thing you think",
+   "k": "p11"
+  },
+  {
+   "f0": 1097,
+   "f1": 1109,
+   "html": "you\u2019re going to",
+   "k": "p11"
+  },
+  {
+   "f0": 1109,
+   "f1": 1129,
+   "html": "<b>try</b> this <b>year.</b>",
+   "k": "p11"
+  }
+ ],
+ "cue": {
+  "p1b.im": 31,
+  "p1b.done": 45,
+  "p1b.making": 50,
+  "p1b.new": 62,
+  "p1b.years": 67,
+  "p1b.resolutions": 75,
+  "p2.they": 90,
+  "p2.dont": 93,
+  "p2.work": 103,
+  "p2.for": 108,
+  "p2.me": 116,
+  "p3a.instead": 119,
+  "p3.ive": 137,
+  "p3.decided": 145,
+  "p3.to": 155,
+  "p3.learn": 163,
+  "p3.one": 171,
+  "p3.new": 182,
+  "p3.skill": 190,
+  "p3.every": 199,
+  "p3.year": 208,
+  "p3c.from": 215,
+  "p3c.diving": 220,
+  "p3c.to": 233,
+  "p3c.mahjong": 241,
+  "p4.learning": 260,
+  "p4.canva": 272,
+  "p5.this": 291,
+  "p5.is": 296,
+  "p5.the": 301,
+  "p5.one": 305,
+  "p5.habit": 312,
+  "p5.thats": 321,
+  "p5.kept": 330,
+  "p5.my": 334,
+  "p5.life": 340,
+  "p5.exciting": 347,
+  "p5b.and": 366,
+  "p5b.kept": 371,
+  "p5b.me": 376,
+  "p5b.growing": 382,
+  "p6.because": 393,
+  "p6.lets": 401,
+  "p6.be": 411,
+  "p6.honest": 414,
+  "p6.we": 425,
+  "p6.overthink": 428,
+  "p6.everything": 442,
+  "p7.do": 462,
+  "p7.i": 465,
+  "p7.have": 469,
+  "p7.time": 474,
+  "p7.for": 481,
+  "p7.this": 487,
+  "p7b.what": 494,
+  "p7b.if": 500,
+  "p7b.i": 503,
+  "p7b.hate": 508,
+  "p7b.it": 516,
+  "p7c.what": 523,
+  "p7c.if": 528,
+  "p7c.im": 532,
+  "p7c.terrible": 540,
+  "p7c.at": 549,
+  "p7c.it": 558,
+  "p7d.is": 566,
+  "p7d.it": 572,
+  "p7d.even": 575,
+  "p7d.worth": 581,
+  "p7d.the": 590,
+  "p7d.time": 597,
+  "p7d.commitment": 602,
+  "p8.we": 695,
+  "p8.talk": 630,
+  "p8.ourselves": 641,
+  "p8.out": 651,
+  "p8.of": 658,
+  "p8.everything": 663,
+  "p8.even": 676,
+  "p8.before": 686,
+  "p8.start": 701,
+  "p9.so": 714,
+  "p9.my": 717,
+  "p9.motto": 722,
+  "p9.now": 730,
+  "p9.is": 737,
+  "p9.simple": 741,
+  "p9.just": 792,
+  "p9.dont": 763,
+  "p9.overthink": 776,
+  "p9.do": 796,
+  "p9.it": 803,
+  "p10.we": 937,
+  "p10.dont": 889,
+  "p10.have": 951,
+  "p10.to": 959,
+  "p10.commit": 853,
+  "p10.for": 858,
+  "p10.life": 865,
+  "p10.even": 896,
+  "p10.be": 908,
+  "p10.good": 913,
+  "p10.at": 918,
+  "p10.it": 923,
+  "p10.just": 941,
+  "p10.start": 966,
+  "p11.send": 987,
+  "p11.this": 1113,
+  "p11.to": 1104,
+  "p11.your": 1001,
+  "p11.favourite": 1006,
+  "p11.overthinker": 1020,
+  "p11.and": 1043,
+  "p11.tell": 1050,
+  "p11.me": 1056,
+  "p11.whats": 1061,
+  "p11.the": 1069,
+  "p11.one": 1072,
+  "p11.thing": 1080,
+  "p11.you": 1085,
+  "p11.think": 1090,
+  "p11.youre": 1097,
+  "p11.going": 1103,
+  "p11.try": 1109,
+  "p11.year": 1120,
+  "mindA": 423,
+  "mindB": 762,
+  "rip": 15
+ },
+ "speech": 1129,
+ "end": {
+  "f0": 1129,
+  "n": 54
+ },
+ "total": 1183
+}
