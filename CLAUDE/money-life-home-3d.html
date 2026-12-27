@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Build your home — Money Life mock-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three.quarks": "https://cdn.jsdelivr.net/npm/three.quarks@0.18.0/dist/three.quarks.esm.js",
+  "quarks.core": "https://cdn.jsdelivr.net/npm/quarks.core@0.18.0/dist/quarks.core.esm.js",
+  "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs",
+  "tone": "https://esm.sh/tone@15.1.22"
+} }
+</script>
+<style>
+:root{--teal:#2a9d8f;--teal-dk:#1f7d72;--navy:#1a3a5c;--navy-dk:#0f2740;--gold:#c9a84c;--gold-dk:#a8862e;--gold-lt:#f6e7bf;--coral:#e07a3f;--cream:#f7faf9;--mint:#bde9e4;--mint-lt:#e6f4f1;--muted:#4d6f7c;--line:#dfe9e6;--serif:'Lora',Georgia,serif;--sans:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--sans)}
+button,input{font:inherit;color:inherit}
+.pad{padding-left:clamp(14px,2.5vw,40px);padding-right:clamp(14px,2.5vw,40px)}
+nav{height:62px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:20px;color:var(--navy);text-decoration:none}
+.brand img{width:36px;height:36px}
+.brand small{display:block;font-family:var(--sans);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dk)}
+.mute{min-height:46px;padding:0 16px;border-radius:100px;border:2px solid var(--mint);background:#fff;font-weight:900;cursor:pointer}
+h1{font-family:var(--serif);font-size:clamp(28px,3.6vw,44px);margin:18px 0 4px;line-height:1.1}
+h1 em{color:var(--teal);font-style:italic}
+.lede{margin:0;color:#33536b;font-size:18px}
+.wrap{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.9fr);gap:20px;margin:18px 0 30px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px;box-shadow:0 8px 24px rgba(26,58,92,.08)}
+.card h2{font-family:var(--serif);font-size:22px;margin:0 0 12px}
+.f{margin-bottom:14px}
+.f label{display:block;font-weight:900;font-size:16px;margin-bottom:6px}
+.in{display:flex;align-items:center;height:56px;border:2px solid var(--line);border-radius:14px;padding:0 12px;background:var(--cream)}
+.in:focus-within{border-color:var(--teal);background:#fff}
+.in span{font-weight:900;color:var(--muted)}
+.in input{border:0;background:none;outline:0;width:100%;min-width:0;font-weight:800;font-size:20px;padding:0 8px}
+.in input::placeholder{color:#b9c9ce;font-style:italic;font-weight:600;font-size:17px}
+.hint{font-size:14px;color:var(--muted);font-weight:700;margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sip{margin-top:6px;border-radius:18px;background:radial-gradient(120% 140% at 100% 0%,#24507a 0%,var(--navy) 45%,var(--navy-dk) 100%);color:#fff;padding:18px}
+.sip .k{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.sip .v{font-family:var(--serif);font-weight:700;font-size:40px;color:var(--gold);line-height:1.1}
+.sip p{margin:6px 0 0;font-size:16px;color:rgba(255,255,255,.85);line-height:1.45}
+.sums{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;text-align:center;margin-top:12px}
+.sums div{border-radius:12px;padding:8px 4px;background:rgba(255,255,255,.08)}
+.sums b{display:block;font-family:var(--serif);font-size:18px}
+.sums small{font-size:12px;font-weight:800;color:rgba(255,255,255,.8)}
+.sums .op{color:var(--gold);font-family:var(--serif);font-size:22px;background:none;padding:0}
+.sums .last{background:var(--gold);color:var(--navy-dk)}.sums .last small{color:var(--navy-dk)}
+.stagecard{padding:0;overflow:hidden}
+.stage{position:relative;aspect-ratio:16/10;background:linear-gradient(#cdeef0,#eef8f1)}
+@media(max-width:600px){.stage{aspect-ratio:1/1.05}}
+#c{display:block;width:100%;height:100%}
+.hud{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.chip{background:rgba(255,255,255,.94);border-radius:16px;padding:8px 14px;box-shadow:0 6px 16px rgba(15,39,64,.12)}
+.chip .k{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dk)}
+.chip .v{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.15}
+.chip.r{text-align:right}.chip.r .v{color:var(--gold-dk)}
+.toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,140%);opacity:0;transition:all .45s cubic-bezier(.2,1.5,.4,1);background:var(--navy);color:#fff;border-radius:18px;padding:12px 20px;font-weight:900;font-size:18px;white-space:nowrap;box-shadow:0 14px 30px rgba(15,39,64,.3)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast span{color:var(--gold)}
+.ctrl{padding:16px 20px 20px}
+.bar{height:22px;border-radius:22px;background:var(--mint-lt);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--teal),#56c2b4);border-radius:22px;transition:width .5s}
+.marks{position:relative;height:30px;margin-top:4px}
+.mk{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:900;color:#9bb3b9;display:flex;align-items:center;gap:3px;transition:color .3s}
+.mk.on{color:var(--gold-dk)}
+.mk:last-child{transform:translateX(-100%)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.btn{min-height:58px;padding:0 22px;border-radius:16px;border:0;background:var(--teal);color:#fff;font-weight:900;font-size:18px;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.gold{background:var(--gold);color:var(--navy-dk)}
+.btn.soft{background:var(--mint-lt);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.stats{display:flex;flex-wrap:wrap;gap:16px;margin-left:auto;font-weight:800;font-size:15px;color:var(--muted)}
+.stats b{color:var(--navy);font-size:18px}
+.fallback{position:absolute;inset:0;display:none;place-items:center;font-size:90px;text-align:center}
+.fallback small{display:block;font-size:16px;font-weight:800;color:var(--muted)}
+footer{text-align:center;padding:10px 16px 40px;font-size:15px;color:var(--muted)}
+footer b{color:var(--navy)}
+.btn:focus-visible,.mute:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="pad">
+  <a class="brand" href="/" target="_top"><img src="IFM%20round%20logo%20for%20watermark.png" alt=""/><span>Money Life<small>Investing for Mummies</small></span></a>
+  <button class="mute" id="mute" type="button" aria-pressed="false">🔊 Sound on</button>
+</nav>
+<main class="pad">
+  <h1>Build your <em>dream home</em>, one month at a time</h1>
+  <p class="lede">Every month you save drops coins in the jar and puts your home up a little more.</p>
+  <div class="wrap">
+    <section class="card" aria-labelledby="h_plan">
+      <h2 id="h_plan">🏠 Your home goal</h2>
+      <div class="f"><label for="cost">What it costs today</label><div class="in"><span>₹</span><input id="cost" inputmode="numeric" value="50,00,000"/></div><div class="hint" id="w_cost"></div></div>
+      <div class="two">
+        <div class="f"><label for="years">In how many years?</label><div class="in"><input id="years" inputmode="numeric" value="10"/><span>yrs</span></div></div>
+        <div class="f"><label for="infl">Prices rise by</label><div class="in"><input id="infl" inputmode="decimal" value="6"/><span>%</span></div></div>
+      </div>
+      <div class="hint" style="margin:-6px 0 14px">Prices rise every year. 6% is a reasonable guess for India; change it if you like.</div>
+      <div class="f"><label for="saved">Already saved for it</label><div class="in"><span>₹</span><input id="saved" inputmode="numeric" value="5,00,000"/></div></div>
+      <div class="f"><label for="ret">My savings grow by (a year)</label><div class="in"><input id="ret" inputmode="decimal" placeholder="e.g. 10"/><span>%</span></div><div class="hint">10 is just an example, not a suggestion. Leave it blank and your money just sits there, with no growth.</div></div>
+      <div class="sip" aria-live="polite">
+        <div class="k">Save every month</div>
+        <div class="v" id="sipv">—</div>
+        <p id="sipp"></p>
+        <div class="sums" id="sums"></div>
+      </div>
+    </section>
+
+    <section class="card stagecard" aria-label="Your home being built">
+      <div class="stage" id="stage">
+        <canvas id="c" aria-hidden="true"></canvas>
+        <div class="fallback" id="fallback" aria-hidden="true"></div>
+        <div class="hud">
+          <div class="chip"><div class="k" id="lvlk">Level 1</div><div class="v" id="lvl">Plot bought</div></div>
+          <div class="chip r"><div class="k">In the jar</div><div class="v" id="pot">₹0</div></div>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+      <div class="ctrl">
+        <div class="bar" role="progressbar" aria-label="Home built" aria-valuemin="0" aria-valuemax="100" id="barw"><i id="bar"></i></div>
+        <div class="marks" id="marks"></div>
+        <div class="row">
+          <button class="btn" type="button" id="m1">＋ Save this month</button>
+          <button class="btn gold" type="button" id="y1">⏩ Save a whole year</button>
+          <button class="btn soft" type="button" id="reset">↺ Start again</button>
+          <div class="stats"><span>Month <b id="mo">0</b> of <b id="moN">120</b></span><span>🔥 <b id="streak">0</b> in a row</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><b>For education only. This is not investment advice, and no returns are guaranteed.</b><br/>We never name or recommend any fund, stock or product.</footer>
+
+<script type="module">
+import * as THREE from 'three';
+const $ = id => document.getElementById(id);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- numbers ---------------- */
+const num = v => +String(v).replace(/[^\d.]/g, '') || 0;
+const trim = (x, d) => x.toFixed(d).replace(/\.?0+$/, '');
+const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const short = n => n >= 1e7 ? '₹' + trim(n / 1e7, 2) + ' crore' : n >= 1e5 ? '₹' + trim(n / 1e5, 2) + ' lakh' : rs(n);
+const tiny = n => n >= 1e7 ? '₹' + trim(n / 1e7, 2) + 'Cr' : n >= 1e5 ? '₹' + trim(n / 1e5, 1) + 'L' : n >= 1e3 ? '₹' + Math.round(n / 1e3) + 'k' : rs(n);
+['cost', 'saved'].forEach(id => $(id).addEventListener('input', e => { const v = num(e.target.value); e.target.value = v ? v.toLocaleString('en-IN') : ''; }));
+
+/* ---------------- the plan (the maths) ---------------- */
+let P = null;
+function plan() {
+  const cost = num($('cost').value), n = Math.max(1, Math.min(40, Math.round(num($('years').value) || 1)));
+  const i = num($('infl').value) / 100, rv = $('ret').value.trim(), r = rv === '' ? 0 : Math.min(30, num(rv)) / 100;
+  const fut = cost * Math.pow(1 + i, n), saved = num($('saved').value), have = saved * Math.pow(1 + r, n);
+  const gap = Math.max(0, fut - have), m = r / 12, N = n * 12;
+  const sip = gap <= 0 ? 0 : m === 0 ? gap / N : gap * m / (Math.pow(1 + m, N) - 1);
+  return { cost, n, i, r, rv, fut, saved, have, gap, m, N, sip, putIn: sip * N, growth: Math.max(0, gap - sip * N) };
+}
+function showPlan() {
+  P = plan();
+  $('w_cost').textContent = P.cost ? 'Costs ' + short(P.fut) + ' in ' + (new Date().getFullYear() + P.n) + ', if prices rise ' + trim(P.i * 100, 1) + '% a year' : '';
+  $('sipv').textContent = P.gap <= 0 ? 'Covered ✓' : rs(Math.ceil(P.sip));
+  $('sipp').textContent = P.gap <= 0 ? 'What you have already saved grows enough on its own.'
+    : 'for ' + P.N + ' months' + (P.rv === '' ? ', with no growth.' : ', if your savings grow ' + trim(P.r * 100, 1) + '% a year (your guess, not a promise).');
+  $('sums').innerHTML = P.gap <= 0 ? '' : '<div><b>' + tiny(P.putIn) + '</b><small>you put in</small></div><span class="op">+</span><div><b>' + tiny(P.growth) + '</b><small>growth adds</small></div><span class="op">=</span><div class="last"><b>' + tiny(P.gap) + '</b><small>still needed</small></div>';
+  $('moN').textContent = P.N;
+  resetGame();
+}
+['cost', 'years', 'infl', 'saved', 'ret'].forEach(id => $(id).addEventListener('change', showPlan));
+
+/* ---------------- game state ---------------- */
+const STAGES = [[0, 'Plot bought'], [.04, 'Foundation laid'], [.25, 'Ground floor up'], [.5, 'First floor up'], [.75, 'Roof going on'], [1, 'Keys in your hand!']];
+const MILES = [.25, .5, .75, 1];
+let G = { month: 0, pot: 0, hit: {}, streak: 0 };
+function progress() { return P.fut ? Math.min(1, (P.saved * Math.pow(1 + P.r, G.month / 12) + G.pot) / P.fut) : 0; }
+function resetGame() { G = { month: 0, pot: 0, hit: {}, streak: 0 }; MILES.forEach(x => { if (progress() >= x) G.hit[x] = 1; }); clearCoins(); hud(true); }
+$('marks').innerHTML = MILES.map(x => '<span class="mk" data-x="' + x + '" style="left:' + (x * 100) + '%">★ ' + (x * 100) + '%</span>').join('');
+function hud(snap) {
+  const p = progress(); let si = 0; STAGES.forEach((s, k) => { if (p >= s[0]) si = k; });
+  $('lvlk').textContent = 'Level ' + (si + 1) + ' of ' + STAGES.length; $('lvl').textContent = STAGES[si][1];
+  $('pot').textContent = short(G.pot); $('bar').style.width = (p * 100).toFixed(1) + '%'; $('barw').setAttribute('aria-valuenow', Math.round(p * 100));
+  $('mo').textContent = G.month; $('streak').textContent = G.streak;
+  document.querySelectorAll('.mk').forEach(m => m.classList.toggle('on', p >= +m.dataset.x));
+  const done = G.month >= P.N || P.gap <= 0; $('m1').disabled = $('y1').disabled = done;
+  house.target = p; if (snap) house.shown = p;
+}
+function saveMonths(k) {
+  if (!P || P.gap <= 0) return;
+  sound.init();
+  let coins = 0;
+  for (let j = 0; j < k && G.month < P.N; j++) { G.month++; G.streak++; G.pot = G.pot * (1 + P.m) + P.sip; coins += k === 1 ? 4 : 2; }
+  dropCoins(coins); sound.clink(Math.min(coins, 6));
+  const p = progress();
+  MILES.forEach(x => { if (p >= x - 1e-9 && !G.hit[x]) { G.hit[x] = 1; milestone(x); } });
+  hud(false);
+}
+$('m1').addEventListener('click', () => saveMonths(1));
+$('y1').addEventListener('click', () => saveMonths(12));
+$('reset').addEventListener('click', () => resetGame());
+let toastT;
+function toast(html) { const t = $('toast'); t.innerHTML = html; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+function milestone(x) {
+  const msg = { .25: 'A quarter of your home is built!', .5: 'Halfway there! <span>★★</span>', .75: 'Three quarters! The roof is going on', 1: '🎉 <span>Your home is ready.</span> Keys in hand!' }[x];
+  toast(msg); sound.levelUp(x === 1); confetti(x === 1 ? 260 : 120);
+}
+
+/* ---------------- sound (Tone.js, loaded on first tap) ---------------- */
+const sound = {
+  on: true, T: null, ready: null,
+  init() { if (this.ready || !this.on) return this.ready; this.ready = import('tone').then(async T => { await T.start(); this.T = T;
+      this.coin = new T.MetalSynth({ envelope: { attack: .001, decay: .12, release: .05 }, harmonicity: 8.5, modulationIndex: 20, resonance: 3200, octaves: 1.2, volume: -22 }).toDestination();
+      this.syn = new T.PolySynth(T.Synth, { oscillator: { type: 'triangle' }, envelope: { attack: .01, decay: .2, sustain: .2, release: .6 }, volume: -12 }).toDestination();
+    }).catch(() => { this.on = false; }); return this.ready; },
+  clink(n) { if (!this.on) return; this.init().then(() => { if (!this.T) return; let t = Math.max(this.T.now(), (this.last || 0) + .02); for (let k = 0; k < n; k++) { this.coin.triggerAttackRelease(1200 + Math.random() * 600, .08, t); this.last = t; t += .06 + Math.random() * .03; } }); },
+  levelUp(big) { if (!this.on) return; this.init().then(() => { if (!this.T) return; const t = this.T.now(), notes = big ? ['C5', 'E5', 'G5', 'C6', 'E6'] : ['C5', 'E5', 'G5']; notes.forEach((n, k) => this.syn.triggerAttackRelease(n, '8n', t + .35 + k * .11)); if (big) this.syn.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '2n', t + .35 + notes.length * .11); }); }
+};
+$('mute').addEventListener('click', e => { sound.on = !sound.on; e.currentTarget.textContent = sound.on ? '🔊 Sound on' : '🔇 Sound off'; e.currentTarget.setAttribute('aria-pressed', String(!sound.on)); });
+
+/* ---------------- 3D scene ---------------- */
+const canvas = $('c');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' }); } catch (e) { renderer = null; }
+const house = { target: 0, shown: 0 };
+let dropCoins = () => {}, clearCoins = () => {}, confetti = () => {};
+
+if (!renderer) {
+  /* flat 2D reward if the phone can't do 3D */
+  const fb = $('fallback'); fb.style.display = 'grid'; canvas.style.display = 'none';
+  const draw = () => { const p = house.target; fb.innerHTML = (p >= 1 ? '🏡' : p >= .75 ? '🏠' : p >= .25 ? '🧱' : '🟫') + '<small>' + Math.round(p * 100) + '% built</small>'; };
+  setInterval(draw, 300);
+} else {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xcdebf0); scene.fog = new THREE.Fog(0xcdebf0, 20, 42);
+  const cam = new THREE.PerspectiveCamera(38, 1.6, .1, 80);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9fd3b5, 1.6));
+  const sun = new THREE.DirectionalLight(0xfff1d6, 1.9); sun.position.set(-5, 9, 6); scene.add(sun);
+
+  const M = c => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+  const box = (w, h, d, c) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(0, h / 2, 0); return new THREE.Mesh(g, M(c)); };
+
+  /* ground + plot */
+  const ground = new THREE.Mesh(new THREE.CylinderGeometry(60, 60, .4, 48), M(0x9ed9a8)); ground.position.y = -.2; scene.add(ground);
+  const plot = box(6.2, .08, 5.2, 0xbfe8b8); plot.position.set(-1.2, 0, 0); scene.add(plot);
+  const path = box(.9, .1, 1.6, 0xe9dcbf); path.position.set(-1.2, 0, 2.1); scene.add(path);
+  [[-6, 0, -3.5], [4.8, 0, -4], [-6.5, 0, 2.5], [6.5, 0, 2], [1.5, 0, -6]].forEach(([x, y, z], k) => {
+    const t = new THREE.Group(); const tr = box(.22, .7, .22, 0x8d5a3b); const top = new THREE.Mesh(new THREE.IcosahedronGeometry(.75 + (k % 2) * .2, 0), M(k % 2 ? 0x4f9a6a : 0x63b07d)); top.position.y = 1.2; t.add(tr, top); t.position.set(x, y, z); scene.add(t);
+  });
+
+  /* the house: every part has a build window [from, to] on the 0..1 progress scale */
+  const H = new THREE.Group(); H.position.set(-1.2, .08, 0); scene.add(H);
+  const ghostMat = new THREE.MeshBasicMaterial({ color: 0x2a9d8f, transparent: true, opacity: .1, depthWrite: false });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x2a9d8f, transparent: true, opacity: .35 });
+  const parts = [];
+  function part(mesh, from, to, opt = {}) {
+    H.add(mesh);
+    const ghost = new THREE.Mesh(mesh.geometry, ghostMat); ghost.position.copy(mesh.position); ghost.rotation.copy(mesh.rotation); ghost.scale.copy(mesh.scale);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), edgeMat); ghost.add(edges); H.add(ghost);
+    parts.push({ mesh, ghost, from, to, sy: mesh.scale.y, pop: opt.pop, glow: opt.glow });
+    return mesh;
+  }
+  const CREAM = 0xfaf3e3, TEAL = 0x2a9d8f, TERRA = 0xd9714a, NAVY = 0x1a3a5c, GOLD = 0xc9a84c;
+  part(box(3.6, .22, 2.8, 0xb9b3a6), 0, .04);
+  part(Object.assign(box(3.2, 1.25, 2.4, CREAM), {}), .04, .25);
+  const door = box(.55, .85, .06, NAVY); door.position.set(0, .22, 1.21); part(door, .2, .25, { pop: 1 });
+  [-1, 1].forEach(s => { const w = box(.6, .5, .06, 0x9ad0e0); w.position.set(s * 1, .55, 1.21); part(w, .22, .25, { pop: 1, glow: 1 }); });
+  const slab = box(3.5, .14, 2.7, TEAL); slab.position.y = 1.47; part(slab, .25, .29);
+  const f1 = box(3.2, 1.15, 2.4, CREAM); f1.position.y = 1.61; part(f1, .29, .5);
+  [-1, 0, 1].forEach(s => { const w = box(.55, .5, .06, 0x9ad0e0); w.position.set(s * 1.05, 1.9, 1.21); part(w, .46, .5, { pop: 1, glow: 1 }); });
+  const bal = box(1.6, .1, .55, TEAL); bal.position.set(0, 1.61, 1.45); part(bal, .5, .55, { pop: 1 });
+  const rail = box(1.6, .32, .05, 0xffffff); rail.position.set(0, 1.71, 1.7); part(rail, .52, .56, { pop: 1 });
+  const roofG = new THREE.ConeGeometry(2.55, 1.25, 4, 1); roofG.rotateY(Math.PI / 4); roofG.translate(0, .625, 0);
+  const roof = new THREE.Mesh(roofG, M(TERRA)); roof.position.y = 2.76; roof.scale.set(1, 1, .82); part(roof, .56, .8);
+  const ch = box(.32, .7, .32, 0xb35a3a); ch.position.set(.85, 3.05, -.35); part(ch, .8, .85, { pop: 1 });
+  [[-2.4, 1.4], [2.4, 1.4], [-2.4, -1.6], [2.4, -1.5]].forEach(([x, z], k) => { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(.4, 0), M(k % 2 ? 0xd9708f : 0x63b07d)); b.geometry.translate(0, .35, 0); b.position.set(x, 0, z); part(b, .85 + k * .03, .9 + k * .03, { pop: 1 }); });
+  const flag = new THREE.Group(); const pole = box(.06, 1.1, .06, 0xffffff); const cloth = box(.5, .3, .02, GOLD); cloth.position.set(.27, .75, 0); flag.add(pole, cloth); flag.position.set(-.9, 3.5, 0); flag.visible = false; H.add(flag);
+
+  /* coin jar */
+  const JX = 3.4, JR = .95, JH = 2.1;
+  const jar = new THREE.Mesh(new THREE.CylinderGeometry(JR, JR * .95, JH, 28, 1, true), new THREE.MeshLambertMaterial({ color: 0xd9f3f0, transparent: true, opacity: .28, side: THREE.DoubleSide, depthWrite: false }));
+  jar.position.set(JX, JH / 2 + .05, .6); scene.add(jar);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(JR, .07, 8, 28), M(0xffffff)); rim.rotation.x = Math.PI / 2; rim.position.set(JX, JH + .05, .6); scene.add(rim);
+  const jbase = new THREE.Mesh(new THREE.CylinderGeometry(JR * .95, JR * .95, .1, 28), M(0xcfe8e4)); jbase.position.set(JX, .05, .6); scene.add(jbase);
+  const label = box(1.2, .18, .02, GOLD); label.position.set(JX, .12, .6 + JR + .01); scene.add(label);
+
+  const coinGeo = new THREE.CylinderGeometry(.17, .17, .055, 14), coinMat = new THREE.MeshLambertMaterial({ color: 0xf2c94c, emissive: 0x5a3f00, flatShading: true });
+  const MAXC = 70; const coins = []; let R = null, world = null, queued = 0;
+  /* physics (Rapier) loads after the page is usable; coins wait in a queue until then */
+  import('rapier').then(async mod => {
+    R = mod.default; await R.init();
+    world = new R.World({ x: 0, y: -9.81, z: 0 });
+    world.createCollider(R.ColliderDesc.cuboid(4, .05, 4).setTranslation(JX, .05, .6));
+    for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2; world.createCollider(R.ColliderDesc.cuboid(.06, JH / 2, .2).setTranslation(JX + Math.cos(a) * (JR + .04), JH / 2, .6 + Math.sin(a) * (JR + .04)).setRotation(quatY(-a))); }
+    const q = queued; queued = 0; spawn(q);
+  }).catch(() => { R = false; });
+  function quatY(a) { const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), a); return { x: q.x, y: q.y, z: q.z, w: q.w }; }
+  function spawn(n) {
+    for (let k = 0; k < n; k++) {
+      if (coins.length >= MAXC) { const old = coins.shift(); scene.remove(old.mesh); if (old.body) world.removeRigidBody(old.body); }
+      const mesh = new THREE.Mesh(coinGeo, coinMat); scene.add(mesh);
+      const x = JX + (Math.random() - .5) * .9, y = JH + 1 + k * .28, z = .6 + (Math.random() - .5) * .9;
+      const c = { mesh, body: null, vy: 0, y, x, z, floor: .12 + coins.length * .02 };
+      if (world) {
+        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 3, Math.random() * 3, Math.random() * 3));
+        c.body = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(x, y, z).setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }).setCcdEnabled(true));
+        world.createCollider(R.ColliderDesc.cylinder(.028, .17).setRestitution(.25).setFriction(.6).setDensity(3), c.body);
+      }
+      mesh.position.set(x, y, z); coins.push(c);
+    }
+  }
+  dropCoins = n => { if (R === null) queued += n; else spawn(n); };
+  clearCoins = () => { coins.splice(0).forEach(c => { scene.remove(c.mesh); if (c.body) world.removeRigidBody(c.body); }); };
+
+  /* confetti (three.quarks), loaded in the background */
+  let batch = null, burst = null;
+  import('three.quarks').then(Q => {
+    batch = new Q.BatchedRenderer(); scene.add(batch);
+    burst = new Q.ParticleSystem({
+      duration: 1, looping: false, worldSpace: true, maxParticle: 400,
+      startLife: new Q.IntervalValue(1.4, 2.4), startSpeed: new Q.IntervalValue(4, 8), startSize: new Q.IntervalValue(.12, .22),
+      startRotation: new Q.IntervalValue(0, 6.28),
+      startColor: new Q.RandomColor(new Q.Vector4(.16, .62, .56, 1), new Q.Vector4(.96, .78, .3, 1)),
+      emissionOverTime: new Q.ConstantValue(0), emissionBursts: [{ time: 0, count: new Q.ConstantValue(150), cycle: 1, interval: .01, probability: 1 }],
+      shape: new Q.ConeEmitter({ radius: .4, angle: .6 }),
+      material: new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true }),
+      renderMode: Q.RenderMode.BillBoard
+    });
+    burst.addBehavior(new Q.ApplyForce(new Q.Vector3(0, -1, 0), new Q.ConstantValue(7)));
+    burst.addBehavior(new Q.RotationOverLife(new Q.IntervalValue(-8, 8)));
+    burst.emitter.rotation.x = -Math.PI / 2; burst.emitter.position.set(-1.2, 3.6, 0);
+    batch.addSystem(burst); scene.add(burst.emitter); burst.pause();
+  }).catch(() => {});
+  confetti = n => { if (!burst || REDUCE) return; burst.restart(); burst.play(); };
+
+  /* sizing */
+  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1.2 ? 50 : 38; cam.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(canvas); size();
+
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const back = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  let last = performance.now(), t0 = last;
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    house.shown += (house.target - house.shown) * Math.min(1, dt * (REDUCE ? 20 : 3.2));
+    const p = house.shown;
+    for (const q of parts) {
+      const k = Math.max(0, Math.min(1, (p - q.from) / (q.to - q.from)));
+      const s = q.pop ? (k > 0 ? back(Math.min(1, k)) : 0) : ease(k);
+      q.mesh.visible = k > 0; q.mesh.scale.y = Math.max(.001, s * q.sy);
+      if (q.pop) { q.mesh.scale.x = q.mesh.scale.z = Math.max(.001, s); }
+      q.ghost.visible = k < 1;
+      if (q.glow) q.mesh.material.emissive && q.mesh.material.emissive.setHex(p >= .999 ? 0xb8860b : 0x000000);
+    }
+    flag.visible = p >= .999; if (flag.visible) flag.children[1].rotation.y = Math.sin(now / 300) * .3;
+    if (world) { world.step(); for (const c of coins) { const t = c.body.translation(), r = c.body.rotation(); c.mesh.position.set(t.x, t.y, t.z); c.mesh.quaternion.set(r.x, r.y, r.z, r.w); } }
+    else if (R === false) { for (const c of coins) { if (c.y > c.floor) { c.vy -= 9.8 * dt; c.y = Math.max(c.floor, c.y + c.vy * dt); c.mesh.position.y = c.y; } } }
+    if (batch) batch.update(dt);
+    const a = REDUCE ? .55 : .55 + Math.sin((now - t0) / 6000) * .18, d = cam.aspect < 1.2 ? 15 : 13.5;
+    cam.position.set(Math.sin(a) * d + .4, 7.2, Math.cos(a) * d); cam.lookAt(.6, 1.4, 0);
+    renderer.render(scene, cam);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  /* test hook: lets an automated check run the scene without waiting for the screen */
+  document.addEventListener('ml3d', e => { house.shown = house.target; for (let k = 0; k < 240; k++) { if (world) world.step(); } frame(performance.now()); document.body.dataset.coins = coins.length + (world ? ' physics' : R === false ? ' fallback' : ' waiting'); document.body.dataset.fx = burst ? 'fx' : 'nofx'; });
+}
+
+showPlan();
+</script>
+</body>
+</html>

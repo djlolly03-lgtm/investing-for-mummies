@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>Money Garden — prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "tone": "https://esm.sh/tone@15.1.22"
+} }
+</script>
+<style>
+:root{--teal:#2a9d8f;--teal-dk:#1f7d72;--navy:#1a3a5c;--navy-dk:#0f2740;--gold:#c9a84c;--gold-dk:#a8862e;--gold-lt:#f6e7bf;--coral:#e07a3f;--cream:#f7faf9;--mint:#bde9e4;--mint-lt:#e6f4f1;--muted:#4d6f7c;--line:#dfe9e6;--serif:'Lora',Georgia,serif;--sans:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:18px}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--sans)}
+button,input{font:inherit;color:inherit}
+nav{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,2vw,28px);background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--navy);text-decoration:none}
+.brand img{width:34px;height:34px}
+.brand small{display:block;font-family:var(--sans);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dk)}
+.mute{min-height:44px;padding:0 14px;border-radius:100px;border:2px solid var(--mint);background:#fff;font-weight:900;cursor:pointer}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100vh - 58px)}
+.panel{overflow-y:auto}
+@media(max-width:900px){.app{grid-template-columns:1fr;height:auto}.panel{overflow:visible}}
+.stage{position:relative;min-height:520px;overflow:hidden;background:#cfeaf0;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:900px){.stage{height:62vh;min-height:420px}}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-weight:900;border-radius:12px;padding:5px 11px;font-size:15px;box-shadow:0 6px 14px rgba(15,39,64,.15);transition:opacity .3s}
+.lab.goal{background:var(--gold);color:var(--navy-dk)}
+.lab.goal small{font-weight:800;opacity:.75}
+.lab.water{background:#fff;color:var(--teal-dk)}
+.lab.ghost{background:rgba(255,255,255,.75);color:var(--muted);font-size:13px;border:2px dashed rgba(26,58,92,.25);box-shadow:none}
+.lab.rain{background:rgba(255,255,255,.92);color:var(--navy);font-size:14px}
+.top{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.yr{background:rgba(255,255,255,.94);border-radius:18px;padding:8px 16px;box-shadow:0 6px 16px rgba(15,39,64,.12)}
+.yr .k{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dk)}
+.yr .v{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.05}
+.yr .s{font-size:13px;font-weight:800;color:var(--muted)}
+.hold{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:132px;height:132px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#3fb7a8,var(--teal-dk));color:#fff;font-weight:900;font-size:17px;line-height:1.15;cursor:pointer;box-shadow:0 14px 30px rgba(15,39,64,.32),inset 0 -6px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none}
+.hold b{font-size:34px;line-height:1}
+.hold.on{transform:translateX(-50%) scale(.94);background:radial-gradient(circle at 35% 30%,#e2c46e,var(--gold-dk));color:var(--navy-dk)}
+.hold:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+.ring{position:absolute;left:50%;bottom:12px;width:144px;height:144px;transform:translateX(-50%);pointer-events:none}
+.result{position:absolute;inset:auto 14px 14px 14px;background:#fff;border-radius:24px;padding:18px 20px;box-shadow:0 20px 44px rgba(15,39,64,.3);display:none;animation:up .5s cubic-bezier(.2,1.4,.4,1)}
+.result.show{display:block}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.result h2{font-family:var(--serif);margin:0 0 6px;font-size:26px}
+.result p{margin:0 0 12px;font-size:17px;line-height:1.45;color:#33536b}
+.result .btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:54px;padding:0 20px;border-radius:16px;border:0;background:var(--teal);color:#fff;font-weight:900;font-size:17px;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--navy-dk)}
+.btn.soft{background:var(--mint-lt);color:var(--navy)}
+.panel{background:#fff;border-left:1px solid var(--line);padding:18px 20px 30px}
+@media(max-width:900px){.panel{border-left:0;border-top:1px solid var(--line)}}
+.panel h1{font-family:var(--serif);font-size:26px;margin:0 0 4px;line-height:1.15}
+.panel h1 em{color:var(--teal);font-style:italic}
+.panel .lede{margin:0 0 14px;color:#33536b;font-size:16px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 14px 0 6px;border-radius:100px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:15px;cursor:pointer}
+.chip img{width:36px;height:36px}
+.chip[aria-pressed=true]{border-color:var(--teal);background:var(--mint-lt)}
+.grid3{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:10px}
+.f label{display:block;font-weight:900;font-size:14px;margin-bottom:5px}
+.in{display:flex;align-items:center;height:50px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--cream)}
+.in:focus-within{border-color:var(--teal);background:#fff}
+.in span{font-weight:900;color:var(--muted);font-size:15px}
+.in input{border:0;background:none;outline:0;width:100%;min-width:0;font-weight:800;font-size:18px;padding:0 6px}
+.in input::placeholder{color:#b9c9ce;font-style:italic;font-weight:600;font-size:15px}
+.hint{font-size:13px;color:var(--muted);font-weight:700;margin-top:5px;line-height:1.4}
+.box{margin-top:16px;border-radius:20px;background:var(--mint-lt);padding:14px 16px}
+.box .k{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dk)}
+.rainv{font-family:var(--serif);font-weight:700;font-size:34px;line-height:1.1}
+.rainv small{font-family:var(--sans);font-size:15px;color:var(--muted);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--teal);height:36px}
+.need{font-size:15px;font-weight:800;color:var(--muted)}
+.need b{color:var(--navy)}
+.need button{border:0;background:none;color:var(--teal-dk);font-weight:900;text-decoration:underline;cursor:pointer;padding:0}
+.tally{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;text-align:center;margin-top:16px}
+.tally div{border-radius:14px;padding:10px 4px;background:var(--cream);border:1px solid var(--line)}
+.tally b{display:block;font-family:var(--serif);font-size:19px}
+.tally small{font-size:12px;font-weight:800;color:var(--muted)}
+.tally .op{font-family:var(--serif);font-size:22px;color:var(--gold-dk);background:none;border:0;padding:0}
+.tally .g b{color:var(--gold-dk)}
+.foot{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.5}
+.foot b{color:var(--navy)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/" target="_top"><img src="IFM%20round%20logo%20for%20watermark.png" alt=""/><span>Money Garden<small>Investing for Mummies</small></span></a>
+  <button class="mute" id="mute" type="button" aria-pressed="false">🔊 Sound on</button>
+</nav>
+<div class="app">
+  <section class="stage" id="stage" aria-label="Your money garden">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="lab goal" id="l_goal"></div>
+    <div class="lab ghost" id="l_ghost"></div>
+    <div class="lab water" id="l_water"></div>
+    <div class="lab rain" id="l_rain"></div>
+    <div class="top"><div class="yr"><div class="k">Year</div><div class="v" id="yr"></div><div class="s" id="yrs"></div></div></div>
+    <svg class="ring" viewBox="0 0 144 144" aria-hidden="true"><circle cx="72" cy="72" r="68" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6"/><circle id="arc" cx="72" cy="72" r="68" fill="none" stroke="#c9a84c" stroke-width="6" stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="427" transform="rotate(-90 72 72)"/></svg>
+    <button class="hold" id="hold" type="button" aria-label="Hold to move time forward"><b>⏩</b><span id="holdt">Hold to<br/>live it</span></button>
+    <div class="result" id="result" role="status" aria-live="polite"></div>
+  </section>
+
+  <aside class="panel">
+    <h1>Fill your <em>goal pond</em></h1>
+    <p class="lede">Your monthly saving is the rain. The gold line is what your goal will cost, and it keeps rising with prices. Hold the button and live the years: can the water beat the line?</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid3">
+      <div class="f"><label for="cost">Costs today</label><div class="in"><span>₹</span><input id="cost" inputmode="numeric"/></div></div>
+      <div class="f"><label for="years">In</label><div class="in"><input id="years" inputmode="numeric"/><span>yrs</span></div></div>
+      <div class="f"><label for="saved">Saved so far</label><div class="in"><span>₹</span><input id="saved" inputmode="numeric"/></div></div>
+    </div>
+    <div class="hint">Prices rise <input id="infl" inputmode="decimal" value="6" aria-label="Inflation percent" style="width:44px;height:30px;border:2px solid var(--line);border-radius:8px;text-align:center;font-weight:900"/>% a year. 6% is a reasonable guess for India; change it if you like.</div>
+
+    <div class="box">
+      <div class="k">🌧 I can save every month</div>
+      <div class="rainv" id="rainv"></div>
+      <input type="range" id="rain" min="0" max="100" aria-label="Monthly saving"/>
+      <div class="need" id="need"></div>
+    </div>
+    <div class="box" style="background:#fdf6e3">
+      <div class="k" style="color:var(--gold-dk)">✨ My savings grow by</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div class="in" style="width:130px"><input id="ret" inputmode="decimal" placeholder="e.g. 10"/><span>%</span></div><div class="hint" style="margin:0">a year. 10 is just an example, not a suggestion. Leave it blank and the water just sits there.</div></div>
+    </div>
+
+    <div class="tally" aria-live="polite"><div><b id="t_in">₹0</b><small>rain you put in</small></div><span class="op">+</span><div class="g"><b id="t_gr">₹0</b><small>growth added</small></div><span class="op">=</span><div><b id="t_tot">₹0</b><small>in the pond</small></div></div>
+    <p class="foot"><b>For education only. This is not investment advice, and no returns are guaranteed.</b> We never name or recommend any fund, stock or product. Prototype: one goal. Splitting your saving between several ponds comes next.</p>
+  </aside>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+const $ = id => document.getElementById(id);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOW = new Date().getFullYear();
+
+/* ---------- numbers ---------- */
+const num = v => +String(v).replace(/[^\d.]/g, '') || 0;
+const trim = (x, d) => x.toFixed(d).replace(/\.?0+$/, '');
+const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const short = n => n >= 1e7 ? '₹' + trim(n / 1e7, 2) + ' crore' : n >= 1e5 ? '₹' + trim(n / 1e5, 2) + ' lakh' : rs(n);
+const tiny = n => n >= 1e7 ? '₹' + trim(n / 1e7, 2) + 'Cr' : n >= 1e5 ? '₹' + trim(n / 1e5, 1) + 'L' : n >= 1e3 ? '₹' + Math.round(n / 1e3) + 'k' : rs(n);
+
+/* ---------- goals ---------- */
+const GOALS = [
+  { k: 'home', s: 'Home', cost: 5000000, years: 10, saved: 500000, rain: 30000 },
+  { k: 'college', s: "Child's college", cost: 2000000, years: 12, saved: 200000, rain: 8000 },
+  { k: 'wedding', s: 'Wedding', cost: 1500000, years: 15, saved: 0, rain: 5000 },
+  { k: 'retire', s: 'Retirement', cost: 10000000, years: 25, saved: 500000, rain: 20000 },
+  { k: 'holiday', s: 'Holiday', cost: 300000, years: 3, saved: 0, rain: 7000 }
+];
+const icon = k => 'content/game-assets/mb-icon-' + k + '.webp';
+let goal = GOALS[0];
+$('chips').innerHTML = GOALS.map((g, i) => '<button type="button" class="chip" data-i="' + i + '" aria-pressed="' + (i === 0) + '"><img src="' + icon(g.k) + '" alt=""/>' + g.s + '</button>').join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; goal = GOALS[+b.dataset.i]; document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); loadGoal(); });
+function money(el) { el.addEventListener('input', () => { const v = num(el.value); el.value = v ? v.toLocaleString('en-IN') : ''; }); }
+money($('cost')); money($('saved'));
+
+/* rain slider steps */
+const STEPS = (() => { const a = []; let v = 0; while (v <= 300000) { a.push(v); v += v < 20000 ? 500 : v < 100000 ? 2500 : 10000; } return a; })();
+$('rain').max = STEPS.length - 1;
+const stepOf = v => { let b = 0; STEPS.forEach((s, i) => { if (Math.abs(s - v) < Math.abs(STEPS[b] - v)) b = i; }); return b; };
+
+/* ---------- the plan ---------- */
+let S;
+function settings() {
+  const cost = num($('cost').value), n = Math.max(1, Math.min(40, Math.round(num($('years').value) || 1))), saved = num($('saved').value);
+  const i = Math.min(20, num($('infl').value)) / 100, rv = $('ret').value.trim(), r = rv === '' ? 0 : Math.min(30, num(rv)) / 100;
+  const sip = STEPS[+$('rain').value], fut = cost * Math.pow(1 + i, n), N = n * 12, m = r / 12;
+  const end = sim(saved, sip, m, N).v;
+  const gap = Math.max(0, fut - saved * Math.pow(1 + r, n)), need = gap <= 0 ? 0 : m === 0 ? gap / N : gap * m / (Math.pow(1 + m, N) - 1);
+  return { cost, n, saved, i, r, rv, sip, fut, N, m, end, need, scale: Math.max(fut, end, cost, 1) * 1.12 };
+}
+function sim(v, sip, m, months) { for (let k = 0; k < months; k++) v = v * (1 + m) + sip; return { v }; }
+let G; // live game state
+function loadGoal() { $('cost').value = goal.cost.toLocaleString('en-IN'); $('years').value = goal.years; $('saved').value = goal.saved ? goal.saved.toLocaleString('en-IN') : ''; $('rain').value = stepOf(goal.rain); refresh(); }
+function refresh() {
+  S = settings();
+  $('rainv').innerHTML = rs(S.sip) + ' <small>a month</small>';
+  $('need').innerHTML = S.need <= 0 ? 'What you have saved already grows enough. ✓'
+    : 'To beat the line you need about <b>' + rs(Math.ceil(S.need / 100) * 100) + '</b> a month' + (S.rv === '' ? ' (with no growth)' : '') + '. <button type="button" id="useneed">Use that</button>';
+  const u = $('useneed'); if (u) u.onclick = () => { $('rain').value = stepOf(Math.ceil(S.need / 100) * 100 + 400); refresh(); };
+  reset();
+}
+['cost', 'years', 'saved', 'infl', 'ret'].forEach(id => $(id).addEventListener('change', refresh));
+$('rain').addEventListener('input', () => { refresh(); sound.init(); });
+function reset() {
+  G = { m: 0, v: S.saved, poured: S.saved, done: false, playing: false };
+  $('result').classList.remove('show'); tallies(); world.reset();
+}
+function tallies() {
+  $('t_in').textContent = tiny(G.poured); $('t_gr').textContent = tiny(Math.max(0, G.v - G.poured)); $('t_tot').textContent = tiny(G.v);
+  $('yr').textContent = NOW + Math.floor(G.m / 12);
+  $('yrs').textContent = G.m === 0 ? 'Goal in ' + (NOW + S.n) : Math.max(0, Math.ceil((S.N - G.m) / 12)) + ' yrs to go';
+  $('arc').style.strokeDashoffset = (427 * (1 - G.m / S.N)).toFixed(1);
+}
+
+/* ---------- hold to live ---------- */
+const hold = $('hold');
+function startHold(e) { if (e) e.preventDefault(); if (G.done) reset(); G.playing = true; hold.classList.add('on'); $('holdt').innerHTML = 'Living<br/>it…'; sound.init(); sound.rain(true); }
+function endHold() { if (!G.playing) return; G.playing = false; hold.classList.remove('on'); $('holdt').innerHTML = G.done ? 'Play<br/>again' : 'Hold to<br/>keep going'; sound.rain(false); }
+hold.addEventListener('pointerdown', e => { hold.setPointerCapture(e.pointerId); startHold(e); });
+hold.addEventListener('pointerup', endHold); hold.addEventListener('pointercancel', endHold); hold.addEventListener('lostpointercapture', endHold);
+hold.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) startHold(e); });
+hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') endHold(); });
+hold.addEventListener('contextmenu', e => e.preventDefault());
+const MONTHS_PER_SEC = 10;
+let acc = 0;
+function advance(dt) {
+  if (!G.playing || G.done) return;
+  acc += dt * MONTHS_PER_SEC * (REDUCE ? 2 : 1);
+  while (acc >= 1 && G.m < S.N) { acc -= 1; G.m++; G.v = G.v * (1 + S.m) + S.sip; G.poured += S.sip; }
+  tallies();
+  if (G.m >= S.N) finish();
+}
+function finish() {
+  G.done = true; endHold();
+  const ok = G.v >= S.fut - 1, el = $('result');
+  if (ok) {
+    el.innerHTML = '<h2>🎉 You made it!</h2><p>Your pond reached ' + short(G.v) + ' by ' + (NOW + S.n) + ', and the goal cost ' + short(S.fut) + ' by then. ' + (S.rv === '' ? '' : 'Growth added ' + short(G.v - G.poured) + ' that you never had to save.') + '</p><div class="btns"><button class="btn" type="button" id="again">↺ Live it again</button>' + (S.rv === '' ? '<button class="btn gold" type="button" id="addgrow">Try it with growth</button>' : '') + '</div>';
+    world.win(); sound.win();
+  } else {
+    const need = Math.ceil(S.need / 100) * 100;
+    el.innerHTML = '<h2>Short by ' + short(S.fut - G.v) + '</h2><p>By ' + (NOW + S.n) + ' the goal cost ' + short(S.fut) + ' and your pond had ' + short(G.v) + '. To make it you needed about <b>' + rs(need) + '</b> a month' + (S.rv === '' ? ', or let your savings grow.' : '.') + '</p><div class="btns"><button class="btn gold" type="button" id="useit">Save ' + tiny(need) + ' a month</button><button class="btn soft" type="button" id="again">↺ Try again</button></div>';
+    world.lose(); sound.lose();
+  }
+  el.classList.add('show');
+  $('again').onclick = () => reset();
+  const u = $('useit'); if (u) u.onclick = () => { $('rain').value = stepOf(need + 400); refresh(); };
+  const a = $('addgrow'); if (a) a.onclick = () => { $('ret').value = '10'; refresh(); $('ret').focus(); };
+}
+
+/* ---------- sound (loaded on first touch) ---------- */
+const sound = {
+  on: true, T: null, p: null,
+  init() { if (this.p || !this.on) return this.p || Promise.resolve(); this.p = import('tone').then(async T => { await T.start(); this.T = T;
+      this.noise = new T.Noise('pink'); this.filt = new T.Filter(1800, 'lowpass'); this.vol = new T.Volume(-60); this.noise.chain(this.filt, this.vol, T.getDestination()); this.noise.start();
+      this.syn = new T.PolySynth(T.Synth, { oscillator: { type: 'triangle' }, envelope: { attack: .01, decay: .25, sustain: .2, release: .8 }, volume: -10 }).toDestination();
+    }).catch(() => { this.on = false; }); return this.p; },
+  rain(on) { this.init().then(() => { if (!this.T) return; const lv = on && this.on ? -34 + Math.min(14, S.sip / 6000) : -60; this.vol.volume.rampTo(lv, .4); }); },
+  win() { this.init().then(() => { if (!this.T || !this.on) return; const t = this.T.now() + .05; ['C5', 'E5', 'G5', 'C6'].forEach((n, k) => this.syn.triggerAttackRelease(n, '8n', t + k * .12)); this.syn.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '2n', t + .5); }); },
+  lose() { this.init().then(() => { if (!this.T || !this.on) return; const t = this.T.now() + .05; ['E4', 'C4'].forEach((n, k) => this.syn.triggerAttackRelease(n, '4n', t + k * .3)); }); }
+};
+$('mute').addEventListener('click', e => { sound.on = !sound.on; if (!sound.on && sound.vol) sound.vol.volume.rampTo(-60, .2); e.currentTarget.textContent = sound.on ? '🔊 Sound on' : '🔇 Sound off'; e.currentTarget.setAttribute('aria-pressed', String(!sound.on)); });
+
+/* ---------- the garden (three.js) ---------- */
+const world = (() => {
+  const canvas = $('c');
+  let R;
+  try { R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' }); } catch (e) { return { reset() {}, win() {}, lose() {} }; }
+  R.setPixelRatio(Math.min(devicePixelRatio, 1.5)); R.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 120);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x9fd3b5, 1.5); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xfff1d6, 1.8); sun.position.set(-6, 10, 5); scene.add(sun);
+  const M = (c, o = {}) => new THREE.MeshLambertMaterial(Object.assign({ color: c, flatShading: true }, o));
+  const PR = 2.8, D = 3.2; // pond radius and depth
+
+  /* ground with a pond hole */
+  const grass = new THREE.Mesh(new THREE.RingGeometry(PR + .25, 60, 64, 1), M(0x9ed9a8)); grass.rotation.x = -Math.PI / 2; scene.add(grass);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(PR + .12, .2, 6, 40), M(0xd8cfb8)); lip.rotation.x = Math.PI / 2; lip.position.y = .02; scene.add(lip);
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(PR, PR * .9, D, 40, 1, true), M(0x8a6f55, { side: THREE.BackSide })); wall.position.y = -D / 2; scene.add(wall);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(PR * .9, 40), M(0x6d5844)); floor.rotation.x = -Math.PI / 2; floor.position.y = -D + .01; scene.add(floor);
+  /* depth marks on the wall, like a measuring scale */
+  for (let k = 1; k < 8; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(PR - .02 - k * .0125, .012, 3, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .18 })); t.rotation.x = Math.PI / 2; t.position.y = -D + k * D / 8; scene.add(t); }
+
+  /* water */
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 40), new THREE.MeshLambertMaterial({ color: 0x2a9d8f, transparent: true, opacity: .82 }));
+  water.geometry.translate(0, .5, 0); scene.add(water);
+  const surf = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshLambertMaterial({ color: 0x5fd0c1, transparent: true, opacity: .9 })); surf.rotation.x = -Math.PI / 2; scene.add(surf);
+
+  /* the goal line (gold) and the 'where you'll end up' line (dashed white) */
+  const goalRing = new THREE.Mesh(new THREE.TorusGeometry(PR, .07, 8, 48), new THREE.MeshBasicMaterial({ color: 0xe2b84a })); goalRing.rotation.x = Math.PI / 2; scene.add(goalRing);
+  const ghost = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 64 }, (_, k) => new THREE.Vector3(Math.cos(k / 64 * 6.283) * (PR - .03), 0, Math.sin(k / 64 * 6.283) * (PR - .03)))), new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: .25, gapSize: .18 }));
+  ghost.computeLineDistances(); scene.add(ghost);
+
+  /* cloud */
+  const cloud = new THREE.Group(); [[0, 0, 0, 1.1], [-1.1, -.2, .2, .8], [1.1, -.15, -.1, .85], [.4, .35, .3, .75], [-.5, .3, -.3, .7]].forEach(([x, y, z, r]) => { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), M(0xffffff)); p.position.set(x, y, z); cloud.add(p); });
+  cloud.position.set(0, 7.2, 0); scene.add(cloud);
+
+  /* rain drops */
+  const DROPS = 500, drop = new THREE.InstancedMesh(new THREE.BoxGeometry(.03, .32, .03), new THREE.MeshBasicMaterial({ color: 0x7cc6e0 }), DROPS);
+  const dp = Array.from({ length: DROPS }, () => ({ x: 0, y: -99, z: 0, v: 0 })); scene.add(drop);
+  const mtx = new THREE.Matrix4();
+  /* ripples */
+  const ripples = Array.from({ length: 14 }, () => { const r = new THREE.Mesh(new THREE.RingGeometry(.08, .12, 20), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide })); r.rotation.x = -Math.PI / 2; scene.add(r); return { m: r, t: 1 }; });
+  /* growth sparkles: rise through the water when money grows */
+  const SP = 80, spark = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.06, 0), new THREE.MeshBasicMaterial({ color: 0xf6d77a }), SP);
+  const sp = Array.from({ length: SP }, () => ({ x: 0, y: -99, z: 0, v: 0 })); scene.add(spark);
+
+  /* trees that grow with the years */
+  const trees = [];
+  [[-6, -3], [5.5, -4], [-7, 3], [7, 2.5], [2, -7.5], [-3, -7], [8.5, -1], [-9, -.5]].forEach(([x, z], k) => {
+    const t = new THREE.Group(), tr = new THREE.Mesh(new THREE.CylinderGeometry(.12, .18, .9, 6), M(0x8d5a3b)); tr.position.y = .45;
+    const top = new THREE.Mesh(new THREE.IcosahedronGeometry(.8, 0), M(k % 2 ? 0x4f9a6a : 0x63b07d)); top.position.y = 1.4; t.add(tr, top); t.position.set(x, 0, z); scene.add(t); trees.push(t);
+  });
+  const flowers = []; for (let k = 0; k < 36; k++) { const a = Math.random() * 6.28, d = PR + .8 + Math.random() * 5; const f = new THREE.Mesh(new THREE.IcosahedronGeometry(.11, 0), M([0xe07a3f, 0xd9708f, 0xf6d77a, 0xffffff][k % 4])); f.position.set(Math.cos(a) * d, .1, Math.sin(a) * d); f.scale.setScalar(.001); scene.add(f); flowers.push(f); }
+
+  /* the reward: the goal picture pops up when the pond beats the line */
+  const tex = {}; const loader = new THREE.TextureLoader();
+  const prize = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true })); prize.position.set(0, 1.4, -PR - 1.2); prize.scale.setScalar(.001); scene.add(prize);
+  /* confetti */
+  const CF = 220, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(.14, .09), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), CF);
+  const cf = Array.from({ length: CF }, () => ({ p: new THREE.Vector3(0, -99, 0), v: new THREE.Vector3(), r: 0, s: 0 })); const cols = [0x2a9d8f, 0xc9a84c, 0xe07a3f, 0xbde9e4, 0xf6e7bf, 0xd9708f];
+  cf.forEach((c, k) => conf.setColorAt(k, new THREE.Color(cols[k % cols.length]))); scene.add(conf);
+
+  const sky = [new THREE.Color(0xcdeef3), new THREE.Color(0xbfe3f5), new THREE.Color(0xb7cdd3), new THREE.Color(0xf3dccb)];
+  scene.background = new THREE.Color(); scene.fog = new THREE.Fog(0xcdeef3, 22, 50);
+
+  let winT = -1, overflow = 0, wl = -D, gl = -D;
+  const lev = v => -D + Math.min(1.08, v / S.scale) * D;
+
+  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(canvas); size();
+
+  const labs = { goal: $('l_goal'), ghost: $('l_ghost'), water: $('l_water'), rain: $('l_rain') }, v3 = new THREE.Vector3();
+  function place(el, x, y, z, dx = 0, dy = 0) { v3.set(x, y, z).project(cam); el.style.left = ((v3.x + 1) / 2 * canvas.clientWidth + dx) + 'px'; el.style.top = ((1 - v3.y) / 2 * canvas.clientHeight + dy) + 'px'; }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    advance(dt);
+    const yrs = G.m / 12, frac = (G.m % 12) / 12;
+    /* season colour through the year */
+    const si = Math.floor(frac * 4), sc = sky[si].clone().lerp(sky[(si + 1) % 4], frac * 4 - si); scene.background.copy(sc); scene.fog.color.copy(sc);
+    /* levels */
+    const goalNow = S.cost * Math.pow(1 + S.i, yrs);
+    wl += (lev(G.v) - wl) * Math.min(1, dt * 6); gl += (lev(goalNow) - gl) * Math.min(1, dt * 6);
+    const top = Math.min(.06, wl), rr = PR - (top + D) / D * 0 - (1 - (top + D) / D) * PR * .1;
+    water.position.y = -D; water.scale.set(rr, Math.max(.001, top + D), rr); surf.position.y = top + .005; surf.scale.setScalar(rr);
+    surf.position.y += Math.sin(now / 500) * .01;
+    const grr = PR - (1 - (gl + D) / D) * PR * .1; goalRing.position.y = Math.min(.05, gl); goalRing.scale.setScalar(grr / PR);
+    const endL = lev(S.end), err = PR - (1 - (endL + D) / D) * PR * .1; ghost.position.y = Math.min(.04, endL); ghost.scale.setScalar(err / PR); ghost.visible = !G.done && G.m === 0;
+    /* labels */
+    place(labs.goal, -grr * .72, goalRing.position.y, grr * .72, -10, -16); labs.goal.innerHTML = 'Goal line ' + tiny(goalNow) + ' <small>' + (G.m === 0 ? 'today' : NOW + Math.floor(yrs)) + '</small>';
+    place(labs.water, rr * .7, top, rr * .7, 10, 14); labs.water.textContent = '💧 ' + tiny(G.v);
+    place(labs.ghost, err * .85, ghost.position.y, -err * .2, 30, 0); labs.ghost.textContent = 'you\'ll reach ' + tiny(S.end) + ' by ' + (NOW + S.n); labs.ghost.style.opacity = ghost.visible ? 1 : 0;
+    place(labs.rain, 0, 8.6, 0); labs.rain.textContent = '🌧 ' + tiny(S.sip) + ' a month';
+    /* rain */
+    const want = Math.round((G.playing ? 1 : .12) * Math.min(DROPS, 20 + S.sip / 220)) * (S.sip > 0 ? 1 : 0);
+    for (let k = 0; k < DROPS; k++) {
+      const d = dp[k];
+      if (d.y < top) {
+        if (d.y > -90) { const rp = ripples.find(r => r.t >= 1); if (rp && Math.random() < .25) { rp.t = 0; rp.m.position.set(d.x, top + .02, d.z); } }
+        if (k < want) { const a = Math.random() * 6.28, rad = Math.sqrt(Math.random()) * (PR - .3); d.x = Math.cos(a) * rad; d.z = Math.sin(a) * rad; d.y = 6.6 + Math.random() * 3; d.v = 9 + Math.random() * 3; } else d.y = -99;
+      }
+      if (d.y > -90) d.y -= d.v * dt;
+      mtx.makeTranslation(d.x, d.y, d.z); drop.setMatrixAt(k, mtx);
+    }
+    drop.instanceMatrix.needsUpdate = true;
+    ripples.forEach(r => { if (r.t < 1) { r.t += dt * 1.6; r.m.scale.setScalar(1 + r.t * 5); r.m.material.opacity = .6 * (1 - r.t); } });
+    /* growth sparkles, more when growth is larger */
+    const gr = S.m > 0 && G.playing ? Math.min(SP, 6 + (G.v * S.m) / Math.max(1, S.sip) * 40) : (S.m > 0 && G.v > 0 ? 6 : 0);
+    for (let k = 0; k < SP; k++) { const s = sp[k];
+      if (s.y < -90 || s.y > top) { if (k < gr) { const a = Math.random() * 6.28, rad = Math.sqrt(Math.random()) * (PR - .5) * .85; s.x = Math.cos(a) * rad; s.z = Math.sin(a) * rad; s.y = -D + .1 + Math.random() * .3; s.v = .6 + Math.random() * .9; } else s.y = -99; }
+      if (s.y > -90) s.y += s.v * dt;
+      mtx.makeTranslation(s.x, s.y, s.z); spark.setMatrixAt(k, mtx); }
+    spark.instanceMatrix.needsUpdate = true;
+    /* the world grows with the years */
+    const life = Math.min(1, yrs / Math.max(1, S.n));
+    trees.forEach((t, k) => t.scale.setScalar(.55 + .55 * life + Math.sin(now / 900 + k) * .01));
+    flowers.forEach((f, k) => f.scale.setScalar(Math.max(.001, Math.min(1, life * 1.6 - k / 36))));
+    cloud.position.x = Math.sin(now / 3000) * .3;
+    /* win: prize pops, confetti, water overflows */
+    if (winT >= 0) { winT += dt; const k = Math.min(1, winT / .7), b = 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2); prize.scale.setScalar(Math.max(.001, b * 3.2)); prize.position.y = 1.9 + Math.sin(now / 600) * .12;
+      cf.forEach((c, i) => { if (c.p.y > -50) { c.v.y -= 6 * dt; c.p.addScaledVector(c.v, dt); c.r += dt * 6; } mtx.makeRotationFromEuler(new THREE.Euler(c.r, c.r * .7, 0)).setPosition(c.p); conf.setMatrixAt(i, mtx); }); conf.instanceMatrix.needsUpdate = true; }
+    /* camera: gentle drift, a little closer on phones */
+    const portrait = cam.aspect < 1, dist = portrait ? 21 : 18.5, a = .5 + Math.sin(now / 9000) * .12;
+    cam.fov = portrait ? 50 : 40; cam.updateProjectionMatrix();
+    cam.position.set(Math.sin(a) * dist, portrait ? 12 : 10, Math.cos(a) * dist); cam.lookAt(0, portrait ? 1.6 : 2, 0);
+    R.render(scene, cam);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return {
+    reset() { winT = -1; prize.scale.setScalar(.001); cf.forEach((c, i) => { c.p.set(0, -99, 0); mtx.makeTranslation(0, -99, 0); conf.setMatrixAt(i, mtx); }); conf.instanceMatrix.needsUpdate = true;
+      if (!tex[goal.k]) tex[goal.k] = loader.load(icon(goal.k), t => { t.colorSpace = THREE.SRGBColorSpace; });
+      prize.material.map = tex[goal.k]; prize.material.needsUpdate = true; },
+    win() { winT = 0; if (REDUCE) return; cf.forEach(c => { c.p.set((Math.random() - .5) * 2, 1, (Math.random() - .5) * 2); c.v.set((Math.random() - .5) * 7, 5 + Math.random() * 6, (Math.random() - .5) * 7); c.r = Math.random() * 6; }); },
+    lose() {}
+  };
+})();
+
+loadGoal();
+/* test hook: run months instantly (for automated checks) */
+document.addEventListener('mgrun', e => { G.playing = true; for (let k = 0; k < 2000 && !G.done; k++) advance(.1); document.body.dataset.mg = (G.done ? 'done ' : 'run ') + Math.round(G.v); });
+</script>
+</body>
+</html>
