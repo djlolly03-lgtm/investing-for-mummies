@@ -1,4 +1,4 @@
-"""Retime a Flow clip onto reel frames (30 fps), with frame blending where it is sped up (natural motion blur).
+"""Retime a Flow clip onto reel frames (30 fps). Default blends frames where it is sped up; BLEND=0 picks the nearest real frame instead.
 usage: python3 -I flowclip.py <clip.mp4> <outdir> <knots>   knots = "reelFrame:clipFrame,reelFrame:clipFrame,..."
 Writes outdir/0001.jpg ... one per reel frame from the first knot to the last, 1080x1920."""
 import sys, os
@@ -23,7 +23,7 @@ for old in os.listdir(out):
 r0, r1 = int(K[0][0]), int(K[-1][0])
 for i, r in enumerate(range(r0, r1 + 1)):
     a, b = cmap(r), cmap(r + 1)
-    if b - a <= 1.2:
+    if b - a <= 1.2 or os.environ.get('BLEND', '1') == '0':   # BLEND=0: always the nearest real frame (crisp, stop-motion feel; no double images)
         img = src[min(N - 1, int(round(a)))]
     else:  # box filter over the clip frames this reel frame spans
         acc = np.zeros(src[0].shape, np.float32); wsum = 0.0

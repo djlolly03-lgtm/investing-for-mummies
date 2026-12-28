@@ -1,118 +1,144 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- IFM January 2027 batch reel v3: "The January page" on a Flow flat-lay plate (a luxury desk calendar; the print is part of the photo).
+<!-- IFM January 2027 batch reel v5: "everything lives on the desk". Top-down Flow plate of a desk calendar (the print is part of the photo).
+     Hiral full-frame for each doubt; when her line has finished the camera whips DOWN to the desk for each answer (v5; v4 hard-cut, sometimes mid-word). Two fonts only: Nunito (facts, captions, CTA) + Permanent Marker (ink on the page).
      window.seek(t) draws the frame at t seconds (async: waits for every image to decode). Timeline in tl.js (from tl.py).
-     ?coded = no Flow clips (used for the start/end stills handed to Flow)   ?nofx = no flash/shake -->
+     ?coded = no Flow clips (used for the start/end stills handed to Flow)   ?nofx = no bounce -->
 <script src="tl.js"></script>
+<script src="gfx/shade.js"></script>
 <style>
-@font-face{font-family:Lora;src:url(fonts/Lora.ttf);font-weight:400 700}
 @font-face{font-family:Nunito;src:url(fonts/Nunito.ttf);font-weight:200 1000}
-@font-face{font-family:Caveat;src:url(fonts/caveat-latin.woff2);font-weight:400 700}
-@font-face{font-family:Anton;src:url(fonts/Anton.ttf)}
-:root{--navy:#1a3a5c;--teal:#2a9d8f;--gold:#c9a84c;--red:#e2412d;--paper:#fffdf7;--ink:#22364d}
+@font-face{font-family:PM;src:url(fonts/PermanentMarker-Regular.ttf)}
+:root{--navy:#1c3a63;--gold:#f6c63c;--red:#d2262c;--cream:#fdf8ea}
 html,body{margin:0;background:#000}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
-/* Flow plate (2K 1530x2720) -> world px = 0.96. Everything we add to the page (marker, photos, stamp) is drawn on white underneath and the
-   plate is multiplied over it, so it picks up the real paper, light and leaf shadows. The plate's own print (JANUARY 2027, grid, dates) stays on top. */
+#strip{position:absolute;left:0;top:0;width:1080px;height:1920px}
+/* Flow plate (4K) -> world px. Ink (marker, stamp) is drawn on white UNDER the plate and the plate is multiplied over it, so it soaks into the real paper,
+   grain and leaf shadows. Things that lie ON the page (prints, stickers, cards, dice) sit above the plate with the desk's own light multiplied back over them. */
 #base,.plate{position:absolute;left:-194.4px;top:-505.4px;width:1468.8px;height:2611.2px}
 #base{background:#fff}
 .plate{mix-blend-mode:multiply;pointer-events:none}
-#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;will-change:transform}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 #ink,#lift{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.cell{position:absolute;overflow:hidden;display:none}
-.cell img{position:absolute;left:3px;top:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;transform-origin:50% 50%}
-.cell .tab{position:absolute;left:3px;top:3px;height:52px;background:#fff;border-radius:0 0 13px 0}
 #plogo{position:absolute;left:852px;top:246px;width:124px}
-.hw{position:absolute;font-family:Caveat;font-weight:700;color:var(--navy);white-space:nowrap;line-height:1}
+.hw{position:absolute;left:0;width:1080px;text-align:center;font-family:PM;line-height:1;white-space:nowrap;color:var(--navy);filter:url(#inkf);display:none}
 .hw .r{color:var(--red)}
 #marks{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;pointer-events:none}
-#marks path{fill:none;stroke:var(--red);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.big{position:absolute;left:0;width:1080px;text-align:center;font-family:Caveat;font-weight:700;line-height:.92;white-space:nowrap}
-.hero{position:absolute;background:#fff;box-shadow:0 26px 60px rgba(8,18,30,.5),0 3px 8px rgba(0,0,0,.3);display:none;overflow:hidden;transform-origin:50% 50%}
-.hero img{position:absolute;left:14px;top:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:cover}
+#marks path{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+#dent{position:absolute;left:481px;top:689px;width:124px;height:60px;border-radius:12px;box-shadow:inset 1.5px 2px 3px rgba(70,50,30,.07);transform:rotate(-9deg);display:none}
 #stamp{position:absolute;left:489px;top:696px;width:108px;height:46px;box-sizing:border-box;border:4.5px solid var(--red);border-radius:8px;color:var(--red);
-  font:400 32px/36px Anton;letter-spacing:3.5px;text-align:center;transform-origin:50% 50%;display:none;filter:url(#ink);background:rgba(226,65,45,.06)}
-/* end: call to action on the notes paper, left of the phone */
-#cta1{position:absolute;left:284px;top:1252px;font:800 36px/70px Nunito;color:#fff;background:var(--teal);border-radius:36px;padding:0 30px;white-space:nowrap;transform-origin:20% 50%;display:none}
-/* the phone (lies on the page, above the plate) */
-#phone{position:absolute;left:604px;top:742px;width:376px;height:790px;border-radius:56px;background:linear-gradient(135deg,#4a4d53,#17181b 38%,#0c0d0f 70%,#2a2c30);
-  box-shadow:inset 0 0 0 1.5px #6a6e75,inset 0 0 0 4px #1b1c1f,18px 26px 36px rgba(4,9,16,.48),5px 7px 9px rgba(0,0,0,.5);transform-origin:50% 50%;transform:rotate(-2deg);display:none}
-#phone .scr{position:absolute;left:10px;top:10px;width:356px;height:770px;border-radius:46px;overflow:hidden;background:#000}
-#pg{position:absolute;left:0;top:46px;width:356px;height:660px;overflow:hidden;background:#f7faf9}
-#pgimg{position:absolute;left:0;top:0;width:356px;transform-origin:0 0}
-#phone .sb{position:absolute;left:0;top:0;width:356px;height:46px;background:#f7faf9;font:700 15px/50px -apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;color:#111}
-#phone .sb span{position:absolute;left:34px}
-#phone .sb i{position:absolute;right:30px;top:19px;width:25px;height:11.5px;border:1.4px solid #111;border-radius:3.5px;box-sizing:border-box;opacity:.85}
-#phone .sb i:after{content:"";position:absolute;left:1.4px;top:1.4px;width:16px;height:6px;background:#111;border-radius:1.5px}
-#phone .sb b{position:absolute;right:62px;top:19px;width:17px;height:11px;background:linear-gradient(90deg,#111 0 3px,transparent 3px 4.6px,#111 4.6px 7.6px,transparent 7.6px 9.2px,#111 9.2px 12.2px,transparent 12.2px 13.8px,#111 13.8px 17px);clip-path:polygon(0 70%,18% 70%,18% 48%,45% 48%,45% 24%,72% 24%,72% 0,100% 0,100% 100%,0 100%)}
-#phone .url{position:absolute;left:0;top:706px;width:356px;height:64px;background:#f2f3f5;border-top:1px solid #dcdfe3;box-sizing:border-box}
-#phone .url div{position:absolute;left:22px;top:8px;width:312px;height:34px;border-radius:11px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);font:600 12.5px/34px -apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;color:#222;text-align:center;letter-spacing:.1px}
-#phone .url u{position:absolute;left:118px;top:51px;width:120px;height:4.5px;border-radius:3px;background:#111}
-#press{position:absolute;left:65px;width:101px;height:34px;border-radius:8px;background:rgba(10,20,35,.28);opacity:0}
-#ripple{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(255,255,255,.8);opacity:0}
-#phone .off{position:absolute;inset:0;background:#050608}
-#phone .gl{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 24%,rgba(255,255,255,0) 72%,rgba(255,255,255,.06) 100%)}
-#phone .isl{position:absolute;left:138px;top:20px;width:100px;height:29px;border-radius:15px;background:#000}
-/* screen-space */
+  font:900 25px/37px Nunito;letter-spacing:2.6px;text-indent:2.6px;text-align:center;transform-origin:50% 50%;display:none;filter:url(#stampink)}
+/* ---- things lying on the page */
+.pol{position:absolute;width:680px;height:830px;margin:-415px 0 0 -340px;transform-origin:50% 50%;display:none}
+.pol .curl{position:absolute;right:-20px;bottom:-26px;width:210px;height:150px;background:radial-gradient(ellipse at 62% 62%,rgba(6,14,26,.5),rgba(6,14,26,0) 68%);filter:blur(7px);transform:rotate(-10deg)}
+.pol .body{position:absolute;inset:0;background:url(gfx/polaroid.png) 0 0/100% 100%;border-radius:6px;overflow:hidden;isolation:isolate}
+.pol .ph{position:absolute;left:30px;top:30px;width:620px;height:690px;object-fit:cover;filter:saturate(.93) contrast(.97)}
+.pol .in{position:absolute;left:30px;top:30px;width:620px;height:690px;box-shadow:inset 0 0 10px rgba(20,14,6,.42),inset 0 0 2px rgba(0,0,0,.5)}
+.grain{position:absolute;inset:0;background:url(gfx/grain.png);mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+.shade{position:absolute;inset:0;background-image:url(gfx/shade.jpg);background-size:1468.8px 2611.2px;mix-blend-mode:multiply;pointer-events:none}
+.pol .tape{position:absolute;left:225px;top:-27px;width:230px;height:60px;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.22))}
+.card{position:absolute;transform-origin:50% 50%;display:none;white-space:nowrap;text-align:center;border-radius:14px;color:var(--cream);font-family:Nunito;font-weight:900;
+  background:linear-gradient(160deg,#27507f,#1c3a63 55%,#183256);overflow:hidden;isolation:isolate}
+.card:before{content:"";position:absolute;inset:9px;border:1.5px solid rgba(253,248,234,.3);border-radius:8px}
+.card b{color:var(--gold);font-weight:900}
+.card .l2{font-weight:800}
+.stk{position:absolute;border-radius:17px;background:#fffdf8;overflow:hidden;display:none;transform-origin:50% 50%;box-shadow:1px 2px 2.5px rgba(8,16,28,.42),3px 6px 9px rgba(8,16,28,.2)}
+.stk img{position:absolute;left:5px;top:5px;width:calc(100% - 10px);height:calc(100% - 10px);border-radius:12px;object-fit:cover}
+.stk:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%)}
+.die{position:absolute;width:118px;height:118px;margin:-59px 0 0 -59px;display:none;transform-origin:50% 50%}
+/* ---- screen space */
 #hud{position:absolute;inset:0;pointer-events:none}
-.full{position:absolute;inset:0;width:1080px;height:1920px;display:none}
-#dim{position:absolute;inset:0;background:#0c1c2e;opacity:0}
-#print{position:absolute;left:235px;top:372px;width:610px;height:860px;background:#fffefb;box-shadow:0 30px 70px rgba(6,14,26,.55),0 3px 8px rgba(0,0,0,.3);transform-origin:50% 50%;display:none}
-#print img{position:absolute;left:25px;top:25px;width:560px;height:700px;object-fit:cover;background:#ccc}
-.tape{position:absolute;left:215px;top:-24px;width:180px;height:48px;background:rgba(201,168,76,.78);transform:rotate(-3deg);box-shadow:0 2px 4px rgba(0,0,0,.18)}
-#pcap{position:absolute;left:0;top:728px;width:610px;height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;font:700 60px/.98 Caveat;color:var(--navy)}
-#close{position:absolute;inset:0;display:none}
-#clcard{position:absolute;background:#fffefb;overflow:hidden;transform-origin:50% 50%}
-#clcard img{position:absolute;transform-origin:50% 42%}
-#cltape{position:absolute;width:180px;height:48px;background:rgba(201,168,76,.78);box-shadow:0 2px 4px rgba(0,0,0,.18)}
-#close .sh{position:absolute;left:0;right:0;top:1040px;height:880px;background:linear-gradient(180deg,rgba(8,16,28,0),rgba(8,16,28,.62) 45%,rgba(8,16,28,.78))}
-#cap{position:absolute;left:60px;width:960px;top:1196px;text-align:center;font:900 78px/1.05 Nunito;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.55);white-space:nowrap}
-#cap b{color:#ffd76a;font-weight:900}
-#side{position:absolute;left:60px;width:960px;top:1300px;text-align:center;font:700 80px/1 Caveat;color:#ffd76a;text-shadow:0 3px 12px rgba(0,0,0,.6);white-space:nowrap;transform:rotate(-2deg)}
-#flash{position:absolute;inset:0;background:#fffdf7;opacity:0}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+#hir{position:absolute;inset:0;overflow:hidden;display:none;background:#000}
+#hir img{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 0}
+#hir .sh{position:absolute;left:0;right:0;top:1060px;height:860px;background:linear-gradient(180deg,rgba(8,16,28,0),rgba(8,16,28,.42) 50%,rgba(8,16,28,.6))}
+#cap{position:absolute;left:520px;top:1196px;transform:translateX(-50%);background:rgba(12,24,40,.6);border-radius:30px;padding:20px 40px 24px;text-align:center;font:900 66px/1.16 Nunito;color:#fff;white-space:nowrap}
+#cap b{color:var(--gold);font-weight:900}
+#cap div{transform-origin:50% 60%}
+#endov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,28,48,.66),rgba(13,28,48,.5) 40%,rgba(13,28,48,.66));opacity:0}
+.eh{position:absolute;left:0;width:1080px;text-align:center;font:900 86px/1 Nunito;color:#fff;text-shadow:0 4px 22px rgba(4,10,20,.5);white-space:nowrap;opacity:0}
+.eh b{color:var(--gold);font-weight:900}
+#ecard{position:absolute;left:164px;top:532px;width:752px;height:506px;border-radius:44px;background:#fbf6ea;box-shadow:0 34px 80px rgba(3,8,16,.55),0 4px 10px rgba(0,0,0,.25);display:none;transform-origin:50% 60%}
+#ecard .logo{position:absolute;left:26px;top:17px;width:52px;height:52px}
+#ecard .url{position:absolute;left:92px;top:19px;right:26px;height:48px;border-radius:24px;background:#efe7d6;font:700 25px/48px Nunito;color:#55667a;text-align:center;letter-spacing:.2px}
+#pg{position:absolute;left:20px;top:86px;width:712px;height:400px;border-radius:30px;overflow:hidden;background:#f7faf9}
+#pgimg{position:absolute;left:0;top:0;width:712px;transform-origin:0 0}
+#pill{position:absolute;left:540px;top:1108px;height:112px;margin-left:-240px;width:480px;border-radius:56px;background:linear-gradient(180deg,#2bb86f,#1b9a57);box-shadow:0 16px 34px rgba(6,50,28,.5),inset 0 2px 0 rgba(255,255,255,.28);
+  font:900 56px/110px Nunito;color:#fff;text-align:center;display:none;transform-origin:50% 50%}
+/* the usual IFM end card (same layout as the New Year / Money Awards reels' end()) */
+#logoend{position:absolute;inset:0;display:none;background:radial-gradient(90% 60% at 50% 42%,#ffffff 0%,#eefaf7 55%,#d8f0eb 100%)}
+#logoend img{position:absolute;left:270px;top:560px;width:540px}
+#logoend .lp{position:absolute;left:0;width:1080px;text-align:center;font-family:Nunito;font-weight:800;white-space:nowrap}
+#logoend .lp span{display:inline-block;border-radius:40px}
+.el{position:absolute;left:0;width:1080px;text-align:center;font:800 52px/1 Nunito;color:#fff;text-shadow:0 3px 16px rgba(4,10,20,.5);white-space:nowrap;opacity:0}
 </style></head>
 <body>
 <div id="stage">
+  <svg width="0" height="0" style="position:absolute"><filter id="vb" filterUnits="userSpaceOnUse" x="-200" y="-2100" width="1480" height="4300"><feGaussianBlur id="vbb" stdDeviation="0 0"/></filter></svg>
+ <div id="strip">
   <div id="world">
     <div id="base"></div>
     <div id="ink">
-      <div id="cells"></div>
       <img id="plogo" src="gfx/logo-round-tm.png">
       <svg id="marks" viewBox="0 0 1080 1920">
         <defs>
-          <filter id="rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter>
-          <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="t"/><feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+          <!-- felt-tip: wobbly edge, streaky uneven density, dry specks, a soft bleed into the paper -->
+          <filter id="inkf" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".02 .16" numOctaves="2" seed="8" result="s"/>
+            <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .44" result="sm"/>
+            <feComposite in="d" in2="sm" operator="in" result="i1"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="14" result="g"/>
+            <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.74" result="gm"/>
+            <feComposite in="i1" in2="gm" operator="in" result="i2"/>
+            <feGaussianBlur in="d" stdDeviation="2.4" result="bl"/>
+            <feColorMatrix in="bl" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .34 0" result="bleed"/>
+            <feMerge><feMergeNode in="bleed"/><feMergeNode in="i2"/></feMerge>
+          </filter>
+          <!-- rubber stamp: broken edges, pin-holes, uneven pressure, a little bleed -->
+          <filter id="stampink" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="2" seed="5" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="2.1" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" seed="11" result="t"/>
+            <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.0 1.8" result="holes"/>
+            <feComposite in="d" in2="holes" operator="in" result="a"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="1" seed="21" result="p"/>
+            <feColorMatrix in="p" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 .12" result="press"/>
+            <feComposite in="a" in2="press" operator="in" result="b"/>
+            <feGaussianBlur in="d" stdDeviation=".8" result="bl"/>
+            <feColorMatrix in="bl" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .3 0" result="bleed"/>
+            <feMerge><feMergeNode in="bleed"/><feMergeNode in="b"/></feMerge>
+          </filter>
         </defs>
-        <g id="circles" filter="url(#rough)"></g>
-        <g filter="url(#rough)"><path id="deccirc" style="stroke-width:9" pathLength="1"/><path id="ctaline" style="stroke-width:6" pathLength="1"/></g>
+        <g id="circles" filter="url(#inkf)"></g>
+        <g filter="url(#inkf)"><path id="deccirc" style="stroke-width:10" pathLength="1"/></g>
       </svg>
+      <div id="dent"></div>
       <div id="stamp">START</div>
-      <div class="big" id="hook" style="top:640px;font-size:205px;color:var(--red);transform:rotate(-6deg)"><div class="l1">It's</div><div class="l2">next year.</div></div>
-      <div class="big" id="decnote" style="top:640px;font-size:156px;color:var(--navy);transform:rotate(-5deg)">learn investing<br><span style="font-size:190px;color:var(--red)">next year</span></div>
-      <div id="cta1">Register now</div>
+      <div class="hw" id="hook" style="top:650px;font-size:150px;color:var(--red);transform:rotate(-6deg);line-height:.98"><div class="l1">It's</div><div class="l2">next year.</div></div>
+      <div class="hw" id="decnote" style="top:650px;font-size:108px;transform:rotate(-5deg);line-height:1.12">learn investing<br><span class="r" style="font-size:146px">next year</span></div>
     </div>
     <img class="plate" id="plate" src="flow/plateB_4k.jpg">
     <img class="plate" id="plateD" src="flow/plateDec_4k.jpg">
-    <div id="lift">
-      <div class="hero" id="hero1"><img></div>
-      <div class="hero" id="hero2"><img></div>
-      <div class="hero" id="hero3"><img></div>
-      <div id="phone"><div class="scr">
-        <div id="pg"><img id="pgimg" src="gfx/reg_page.png"><div id="press"></div><div id="ripple"></div></div>
-        <div class="sb"><span>9:41</span><b></b><i></i></div>
-        <div class="url"><div>register.investingformummies.com</div><u></u></div>
-        <div class="off"></div><div class="gl"></div></div><div class="isl"></div></div>
-    </div>
+    <div id="lift"></div>
   </div>
   <div id="hud">
     <img id="tear" class="full">
-    <img id="phclip" class="full">
-    <div id="dim"></div>
-    <div id="print"><div class="tape"></div><img><div id="pcap"></div></div>
-    <div id="close"><div id="clcard"><img></div><div id="cltape"></div><div class="sh"></div><div id="cap"></div><div id="side"></div></div>
-    <img id="stampclip" class="full" style="transform-origin:50% 45%">
-    <div id="flash"></div>
+    <img id="mclip" class="full" style="transform-origin:50% 45%">
+    <div id="hir"><img><div class="sh"></div><div id="cap"></div></div>
+    <div id="endov"></div>
+    <div class="eh" id="eh1" style="top:286px">January batch</div>
+    <div class="eh" id="eh2" style="top:378px">is <b>now open</b></div>
+    <div id="ecard"><img class="logo" src="gfx/logo-round-tm.png"><div class="url">register.investingformummies.com</div><div id="pg"><img id="pgimg" src="gfx/reg_page.png"></div></div>
+    <div id="pill">Register now</div>
+    <div class="el" id="elink" style="top:1278px">Link in bio</div>
+    <div class="el" id="eseats" style="top:1362px;font-size:48px;color:var(--gold)">10&ndash;12 seats only</div>
+    <div id="logoend"><img id="lelogo" src="gfx/logo_end.png">
+      <div class="lp" id="lehandle" style="top:1150px"><span style="background:var(--navy);color:#fff;font-size:38px;padding:13px 32px">@investingformummies</span></div>
+      <div class="lp" id="leline" style="top:1252px"><span style="background:var(--gold);color:#16191f;font-size:34px;padding:12px 30px">January batch starts 7 Jan</span></div></div>
   </div>
+ </div>
 </div>
 <script>
 const TL=window.TL,T=TL.T,FPS=TL.fps;
@@ -121,29 +147,21 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,p)=>a+(b-a)*p,pr=(t,a,
 const eo=p=>1-Math.pow(1-p,3),ei=p=>p*p*p,eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 const eb=p=>{const c=1.70158,d=c+1;return 1+d*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
 const pad=n=>String(n).padStart(4,'0');
+const on2=t=>Math.floor(t*15+1e-6)/15;          // stop-motion: props move "on twos"
 let seedv=1;const rnd=()=>{seedv=(seedv*16807)%2147483647;return seedv/2147483647};
 // the printed grid, measured on the plate (world px)
 const GX=93.1,GY=470,CW=127.49,CH=144.77;
 const WIDE={cx:540,cy:718.6,s:.7353};        // whole plate on screen
-const FIN={cx:645,cy:1072.9,s:1.40},PHDY=(1112.9-1072.9)*1.40;   // the Flow phone clip was shot 40 world px higher; it is slid down to match (keeps the circled 7 under Instagram's top bar line)       // ending: stamped 7 top left, phone on the right
 const MAC={cx:539.3,cy:688,s:4.3};           // macro on the 7th
 const QS=location.search,CODED=/coded/.test(QS),FX=!/nofx|coded/.test(QS);
-const TEAR=CODED?null:TL.tear,STAMP=CODED?null:TL.stamp,PHC=CODED?null:TL.phone;   // Flow clips (hand tears the page, rubber stamp, hand puts the phone down)
-const SCROLL=436,BTN={x:115,y:959};          // registration page: scroll that centres the January batch card; Register button centre (page px)
+const TEAR=CODED?null:TL.tear,CIRCC=CODED?null:TL.circ,STAMP=CODED?null:TL.stamp;   // Flow clips (hand tears the page, hand circles the 7th, rubber stamp)
+const PGS=712/356,SCROLL=652;                // registration page: page px that brings the January batch card to the top of the window
 
 const rect=d=>{const k=d+3,r=Math.floor(k/7),c=k%7;return{x:GX+c*CW,y:GY+r*CH,w:CW,h:CH}};
-const CELLS={};for(let d=1;d<=31;d++){const r=rect(d),e=document.createElement('div');e.className='cell';e.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
-  e.innerHTML=`<img><div class="tab" style="width:${d>9?56:42}px"></div>`;$('#cells').appendChild(e);CELLS[d]=e}
-const cell=d=>CELLS[d];
-
-// handwritten notes (world space, in the calendar's NOTES area)
-const INK=$('#ink');
-function hw(id,html,x,y,size,rot){const e=document.createElement('div');e.className='hw';e.id=id;e.innerHTML=html;e.style.cssText=`left:${x}px;top:${y}px;font-size:${size}px;transform:rotate(${rot}deg);transform-origin:0 50%;display:none`;INK.appendChild(e);return e}
-const N1a=hw('n1a','<span class="r">8</span> mornings.',106,1212,132,-2),N1b=hw('n1b','11:30 to 1:30. That\'s it.',112,1352,82,-1.5);
-const N2a=hw('n2a','Starts from <span class="r">zero.</span>',106,1220,108,-2),N2b=hw('n2b','Taught through <span class="r">games.</span>',112,1340,90,-1.5);
-const N3a=hw('n3a','<span class="r" id="cnt">200+</span> women',106,1212,130,-2),N3b=hw('n3b','have already done it.',112,1352,84,-1.5);
-const N4a=hw('n4a','January batch',106,1214,124,-2),N4b=hw('n4b','<span class="r">is now open!</span>',150,1338,116,-2);
-const C2=hw('c2','<span class="r">link in bio</span>',292,1338,82,-3),C3=hw('c3','10 to 12 seats only.',288,1436,44,-1.5);
+const shadeAt=(x,y)=>{const S=window.SHADE,u=cl((x+194.4)/1468.8)*(S.w-1),v=cl((y+505.4)/2611.2)*(S.h-1),i=Math.min(S.w-2,Math.floor(u)),j=Math.min(S.h-2,Math.floor(v)),fu=u-i,fv=v-j,g=(a,b)=>S.v[b*S.w+a];
+  return lerp(lerp(g(i,j),g(i+1,j),fu),lerp(g(i,j+1),g(i+1,j+1),fu),fv)};
+const LIFT=$('#lift');
+const mk=(cls,html,css)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html||'';if(css)e.style.cssText=css;LIFT.appendChild(e);return e};
 
 // marker circles round the 8 class dates
 function ringPath(cx,cy,rx,ry,s){seedv=s*7919+13;const a0=-110+rnd()*30,sw=392+rnd()*26;let d='';const n=46;
@@ -151,141 +169,161 @@ function ringPath(cx,cy,rx,ry,s){seedv=s*7919+13;const a0=-110+rnd()*30,sw=392+r
     const x=cx+Math.cos(a)*rx*k,y=cy+Math.sin(a)*ry*k;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d}
 const CIRC=TL.DATES.map((d,i)=>{const r=rect(d),p=document.createElementNS('http://www.w3.org/2000/svg','path');
   p.setAttribute('d',ringPath(r.x+(d>9?28:24),r.y+33,d>9?41:36,33,i+2));p.setAttribute('pathLength','1');$('#circles').appendChild(p);return p});
-$('#deccirc').setAttribute('d',ringPath(548,886,362,104,31));
-$('#ctaline').setAttribute('d','M298 1420 C360 1428 470 1410 590 1416');
+$('#deccirc').setAttribute('d',ringPath(546,836,400,104,31));
 
-// faces for the "200+ women" beat: 3 per date cell, hand-skipped the bad crops
+// ---- face stickers: three layers over all 35 boxes
 const SKIP=new Set([0,4,20,23,24,40,41,60,80,100,101,120,121,122,123,124,125,126,127,128,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159]);
 const FACES=[];for(let i=0;i<160;i++)if(!SKIP.has(i))FACES.push(i);
 seedv=4242;const FORDER=FACES.map(v=>[rnd(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const STK=[];seedv=991;
+for(let L=0;L<3;L++){const ord=[...Array(35).keys()].map(k=>[Math.floor(k/7)*.9+(k%7)*.5+rnd()*3.2,k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  ord.forEach((k,o)=>{const r=Math.floor(k/7),c=k%7,sz=102+rnd()*12,x=GX+c*CW+CW/2+(rnd()-.5)*20+(L?0:6),y=GY+r*CH+CH/2+(rnd()-.5)*20+(L?0:10),rot=(rnd()-.5)*18;
+    const e=mk('stk','<img>',`left:${x-sz/2}px;top:${y-sz/2}px;width:${sz}px;height:${sz}px;filter:brightness(${(.985*shadeAt(x,y)).toFixed(3)})`);
+    STK.push({e,im:e.firstChild,a:T.a3+TL.W/2+.03+o*.021+L*.6,rot,face:FORDER[(L*35+o)%FORDER.length]})})}
+
+// ---- class Polaroids
+const POL=TL.pols.map((p,i)=>{const e=mk('pol',`<div class="curl"></div><div class="body"><img class="ph"><i class="in"></i><i class="grain"></i><i class="shade"></i></div><img class="tape" src="gfx/tape_${p.tape}.png">`,`left:${p.x}px;top:${p.y}px`);
+  e.querySelector('.shade').style.backgroundPosition=`${-194.4-(p.x-340)}px ${-505.4-(p.y-415)}px`;
+  e.querySelector('.tape').style.transform=`rotate(${[-4,3,-2][i]}deg)`;return{e,p,body:e.querySelector('.body'),ph:e.querySelector('.ph'),tape:e.querySelector('.tape'),curl:e.querySelector('.curl')}});
+// ---- fact cards (navy card stock, Nunito)
+const card=(html,x,y,rot,css)=>{const e=mk('card',html+'<i class="grain" style="opacity:.35"></i>',`left:${x}px;top:${y}px;${css}`);e.dataset.rot=rot;e.style.filter=`brightness(${(.3+.7*shadeAt(x+300,y+80)).toFixed(3)})`;return e};
+const C1=card('<div style="font-size:98px;line-height:1.02"><b>8</b> mornings</div><div class="l2" style="font-size:58px;line-height:1.25">11:30 &ndash; 1:30</div>',176,1262,-2,'padding:24px 58px 22px'),
+      C2a=card('<div style="font-size:70px;line-height:1.1">Starts from <b>zero</b></div>',112,1250,-2.5,'padding:20px 44px 22px'),
+      C2b=card('<div style="font-size:66px;line-height:1.1">Taught through <b>games</b></div>',118,1362,1.6,'padding:20px 40px 22px'),
+      C3=card('<div style="font-size:104px;line-height:1.02"><b>200+</b> women</div><div class="l2" style="font-size:50px;line-height:1.3">have already done it</div>',170,1262,1.8,'padding:22px 52px 22px');
+// ---- dice (real dice shot in Flow): a tumble is a run of different dice photos, one per pose
+const DIE=[0,1].map(()=>{const e=document.createElement('img');e.className='die';LIFT.appendChild(e);return e});
+const DPATH=[[[1180,1040,2,200],[1010,1130,5,120],[900,1210,8,40],[846,1190,4,-30],[818,1226,2,-80],[800,1236,3,-33]],
+             [[1220,1130,8,90],[1060,1220,4,10],[950,1300,5,-60],[894,1286,2,-140],[860,1328,8,-200],[838,1340,7,18]]];   // both dice come to rest left of x 950 (Instagram's button strip) and clear of the word "zero"
 
 const pending=[];
 function setSrc(img,src){if(img.dataset.s!==src){img.dataset.s=src;img.src=src;pending.push(img.decode().catch(()=>{}))}}
-function cam(cx,cy,s){$('#world').style.transform=`translate(${540-cx*s}px,${900-cy*s}px) scale(${s})`}
+function cam(cx,cy,s,dx=0,dy=0){$('#world').style.transform=`translate(${540-cx*s+dx}px,${900-cy*s+dy}px) scale(${s})`}
 const show=(e,on)=>{e.style.display=on?'block':'none'};
+// something dropped onto the page from above the lens: starts big, soft and offset, accelerates, lands with a tiny squash; the shadow closes in under it
+function drop(e,t,land,rot,o={}){const d=o.d||.2,a=land-d;if(t<a-1e-6){e.style.display='none';return 0}
+  const p=ei(pr(t,a,land)),k=t-land,sq=k>=0&&k<.12?1-.014*Math.sin(Math.PI*k/.12):1,sc=lerp(o.s0||1.32,1,p)*sq*(o.k||1);
+  e.style.display='block';e.style.opacity=cl(pr(t,a,a+.05)*1.2);
+  e.style.transform=`translate(${(1-p)*(o.dx||-46)}px,${(1-p)*(o.dy||-78)}px) rotate(${rot+(1-p)*(o.dr||7)}deg) scale(${sc})`;
+  return p}
+const shadow=(p,k=1)=>`${lerp(64,11,p)*k}px ${lerp(86,15,p)*k}px ${lerp(70,20,p)*k}px rgba(6,14,26,${lerp(.22,.46,p)}),${lerp(8,2,p)}px ${lerp(10,3,p)}px ${lerp(14,4,p)}px rgba(0,0,0,${lerp(.1,.36,p)})`;
 
 window.seek=async function(t){
   pending.length=0;
-  // ---------- camera
-  let cx=540,cy=900,s=1;
+  // ---------- hand-overs. Hiral -> desk is a whip DOWN, 6 frames centred on the cut point (a1, a2, a3, st): she slides out through the top with the desk
+  // coming up under her, both streaked by a vertical blur. tR is the real time (Hiral runs on it); until the cut point the desk waits on its first frame.
+  const tR=t,WH=TL.W/2,wd=[T.a1,T.a2,T.a3,T.st].find(a=>tR>=a-WH-1e-6&&tR<a+WH-1e-6);
+  if(wd!==undefined&&t<wd)t=wd;
+  const inQ=TL.Q.findIndex((q,i)=>tR>=T['q'+(i+1)]-1e-6&&tR<T['a'+(i+1)]+WH-1e-6),inCL=tR>=T.cl-1e-6&&tR<T.st+WH-1e-6,hiral=inQ>=0||inCL;
+  // ---------- camera (locked top-down; each return to the desk lands and settles)
+  let cx=540,cy=900,s=1,dx=0,dy=0;
+  const settle=(a,amt=.045)=>1+amt*(1-eo(pr(t,a,a+.22)));
+  const thud=(a,amp)=>{const k=t-a;if(FX&&k>=0&&k<.3){const e=Math.exp(-k/.06);dy+=amp*e*Math.cos(k*52);s*=1+amp*.0011*e*Math.cos(k*52)}};
   if(t<T.q1){const p=eio(pr(t,T.hook-.05,T.hook+1.25));s=lerp(WIDE.s,1,p);cx=lerp(WIDE.cx,540,p);cy=lerp(WIDE.cy,900,p)}
-  if(t>=T.q1&&t<T.a2)s=lerp(1,1.03,pr(t,T.q1,T.a2));
-  if(t>=T.a2&&t<T.q3+.4){const back=1-eio(pr(t,T.q3-.1,T.q3+.4)),p=eio(pr(t,T.a2,T.a2+.7))*back;s=1+.03*back+.05*p;cy=lerp(900,905,p)}
-  if(t>=T.a3&&t<T.st)s=lerp(1,1.05,pr(t,T.a3,T.cl));
-  if(t>=T.st){const p=eio(pr(t,T.pull,T.pull+.75));s=lerp(MAC.s,1,p);cx=lerp(MAC.cx,540,p);cy=lerp(MAC.cy,900,p);
-    const q=eio(pr(t,T.push,T.push+.55));s=lerp(s,FIN.s,q);cx=lerp(cx,FIN.cx,q);cy=lerp(cy,FIN.cy,q);
-    s*=1+.01*pr(t,T.wake,T.total);
-    const k=t-(T.st+.1);if(FX&&!STAMP&&k>=0&&k<.2){const a=(1-k/.2)*9;cx+=Math.sin(k*90)*a/s;cy+=Math.cos(k*70)*a/s}}
-  cam(cx,cy,s);
+  else if(t<T.c7){s=MAC.s*lerp(1,1.03,pr(t,T.a1,T.c7));cx=MAC.cx;cy=MAC.cy}
+  else if(t<T.q2){s=settle(T.c7)*lerp(1,1.02,pr(t,T.c7,T.q2));thud(T.card1,7)}
+  else if(t<T.q3){s=settle(T.a2+WH,.03)*lerp(1,1.02,pr(t,T.a2,T.q3));T.pol.forEach(a=>thud(a,8));thud(T.card2a,5);thud(T.card2b,5)}
+  else if(t<T.cl){s=settle(T.a3+WH)*lerp(1,1.025,pr(t,T.a3,T.cl));thud(T.card3,7)}
+  else{const p=eio(pr(t,T.pull,T.pull+.6));s=lerp(MAC.s,1,p);cx=lerp(MAC.cx,540,p);cy=lerp(MAC.cy,900,p);s*=1+.02*pr(t,T.open,T.total);
+    if(!STAMP)thud(TL.stamp.hit,16)}
+  // desk -> Hiral stays a cut on the beat, but the desk pushes in over its last 5 frames so the cut lands inside a move (she settles back out of it)
+  let push=0;if(FX)[T.q1,T.q2,T.q3,T.cl].forEach(q=>{if(tR<q-1e-6&&tR>=q-.1667-1e-6)push=Math.pow(pr(tR,q-.1667,q),2)});
+  s*=1+.09*push;
+  cam(cx,cy,s,dx,dy);
 
   // ---------- December page. The tear itself is a Flow clip (start frame = this page, end frame = January)
   const swap=TEAR?T.hook-.2:T.rip+.25,isDec=t<swap;
   $('#plateD').style.visibility=isDec?'visible':'hidden';$('#plate').style.visibility=isDec?'hidden':'visible';
   show($('#decnote'),isDec);$('#deccirc').style.strokeDashoffset=isDec?0:1;
-  $('#circles').style.visibility=isDec?'hidden':'visible';
   const TR=$('#tear');
   if(TEAR&&t<TEAR.t1+TEAR.fade){TR.style.display='block';TR.style.opacity=1-pr(t,TEAR.t1,TEAR.t1+TEAR.fade);
     TR.style.transformOrigin='540px 900px';TR.style.transform=`translate(${(WIDE.cx-cx)*s}px,${(WIDE.cy-cy)*s}px) scale(${s/WIDE.s})`;
     setSrc(TR,`fr/tear/${pad(cl(Math.floor((t-TEAR.t0)*FPS+1e-6)+1,1,TEAR.n))}.jpg`)}else TR.style.display='none';
 
-  // ---------- hook: "It's next year."
+  // ---------- hook: "It's next year." scrawled across January
   const hk=$('#hook');
-  if(t>=T.hook&&t<T.q1+.15){const o=1-pr(t,T.q1-.1,T.q1+.12);hk.style.display='block';hk.style.opacity=o;
-    const w1=eo(pr(t,T.hook,T.hook+.2)),w2=eo(pr(t,T.hook+.17,T.hook+.55));
-    hk.querySelector('.l1').style.clipPath=`inset(-25% ${(1-w1)*72+(w1<1?-2:-30)}% -25% -30%)`;
-    hk.querySelector('.l2').style.clipPath=`inset(-25% ${(1-w2)*104+(w2<1?-2:-30)}% -25% -30%)`;
-    const b=eb(pr(t,T.hook,T.hook+.35));hk.style.transform=`rotate(-6deg) scale(${lerp(.94,1,b)})`}
+  if(t>=T.hook&&t<T.q1){hk.style.display='block';
+    const w1=eo(pr(on2(t),T.hook,T.hook+.2)),w2=eo(pr(on2(t),T.hook+.17,T.hook+.6));
+    hk.querySelector('.l1').style.clipPath=`inset(-25% ${(1-w1)*74+(w1<1?-2:-30)}% -25% -30%)`;
+    hk.querySelector('.l2').style.clipPath=`inset(-25% ${(1-w2)*104+(w2<1?-2:-30)}% -25% -30%)`}
   else hk.style.display='none';
 
-  // ---------- question prints (Hiral, screen space)
-  const P=$('#print');let dimv=0,on=false;
-  TL.Q.forEach((q,i)=>{const t0=T['q'+(i+1)],t1=t0+q.n/FPS;if(t>=t0-.001&&t<t1+.2){on=true;
-    const pin=eb(pr(t,t0,t0+.22)),pout=ei(pr(t,t1-.02,t1+.2));
-    P.style.display='block';P.style.opacity=cl(pr(t,t0,t0+.08));
-    P.style.transform=`translate(${pout*1300}px,${-pout*260}px) rotate(${lerp(q.rot+9,q.rot,pin)+pout*26}deg) scale(${lerp(1.3,1,pin)})`;
-    setSrc(P.querySelector('img'),`fr/${q.id}/${pad(cl(Math.floor((t-t0)*FPS+1e-6)+1,1,q.n))}.jpg`);
-    const pc=$('#pcap'),key=q.id;if(pc.dataset.k!==key){pc.dataset.k=key;pc.innerHTML=q.cap.map(l=>`<div>${l}</div>`).join('')}
-    dimv=Math.min(pr(t,t0,t0+.15),1-pout)*.42}});
-  if(!on)P.style.display='none';
+  // ---------- Hiral, full frame: the three doubts and the close
+  const H=$('#hir'),CAP=$('#cap');
+  if(hiral){H.style.display='block';const im=H.firstChild;let t0,n,dir,lines,v,key;
+    if(inQ>=0){const q=TL.Q[inQ];t0=T['q'+(inQ+1)];n=q.n;dir='h'+q.id;v=tR-t0-q.lead;lines=q.cap;key=q.id}
+    else{t0=T.cl;n=TL.CL.n;dir='cl';v=tR-t0-TL.CL.lead;const b=TL.CL.blocks.find(b=>v<b.end)||TL.CL.blocks[2];lines=b.lines;key='cl'+TL.CL.blocks.indexOf(b)}
+    setSrc(im,`fr/${dir}/${pad(cl(Math.floor((tR-t0)*FPS+1e-6)+1,1,n))}.jpg`);
+    const z=inQ>=0?lerp(1.1,1.14,pr(tR,t0,t0+n/FPS)):lerp(1.06,1.13,pr(tR,T.cl,T.st));
+    im.style.transform=`scale(${z*(1+.05*(1-eo(pr(tR,t0,t0+.2))))})`;
+    if(CAP.dataset.k!==key){CAP.dataset.k=key;CAP.innerHTML=lines.map(l=>`<div>${l[0]}</div>`).join('')}
+    const first=lines[0][1];CAP.style.opacity=v>=first-.06?1:0;
+    lines.forEach((l,i)=>{const e=CAP.children[i],p=pr(v,l[1]-.06,l[1]+.1);e.style.opacity=cl(p*2);e.style.transform=`translateY(${(1-eo(p))*16}px) scale(${lerp(.9,1,eb(p))})`})}
+  else H.style.display='none';
 
-  // ---------- answer 1: eight circles + note
-  TL.DATES.forEach((d,i)=>{const c=T.circ[i];CIRC[i].style.strokeDashoffset=1-eo(pr(t,c,c+.17))});
-  const wipe=(e,a,b,off)=>{if(t>=a&&t<off+.14){e.style.display='block';e.style.clipPath=`inset(-25% ${(1-pr(t,a,b))*103-2}% -25% -3%)`;e.style.opacity=1-pr(t,off-.04,off+.12)}else e.style.display='none'};
-  wipe(N1a,T.note1,T.note1+.3,T.q2);wipe(N1b,T.note1+.3,T.note1+.75,T.q2);
+  // ---------- answer 1: a hand circles the 7th (macro, Flow clip), then the other seven land in a run
+  const desk1=t>=T.a1&&t<T.q2,inMac=t>=T.a1&&t<T.c7,MC=$('#mclip');
+  TL.DATES.forEach((d,i)=>{const c=T.circ[i];let p;if(t<T.q1)p=0;else if(i===0)p=CIRCC?(t>=T.c7?1:0):eio(pr(t,T.a1+.2,T.circ[0]+.1));else p=eo(pr(on2(t),c,c+.1));CIRC[i].style.strokeDashoffset=1-p});
+  let mcOn=false;
+  if(CIRCC&&inMac){mcOn=true;MC.style.transform=`scale(${1+.035*(1-eo(pr(t,T.a1+WH,T.a1+WH+.22)))})`;MC.style.filter='';MC.style.opacity=1;setSrc(MC,`fr/circ/${pad(cl(Math.floor((t-CIRCC.t0)*FPS+1e-6)+1,1,CIRCC.n))}.jpg`)}
+  {const p=desk1?drop(C1,t,T.card1,+C1.dataset.rot,{s0:1.22}):(show(C1,false),0);if(desk1)C1.style.boxShadow=shadow(p,.8)}
 
-  // ---------- answer 2: the circled dates play class footage, three prints pop out
-  const vOn=T.a2,vOff=T.q3-.3;
-  Object.entries(TL.cells).forEach(([k,dir],i)=>{const d=+k.slice(1),c=cell(d),im=c.firstChild;
-    const a=vOn+.05+i*.05,p=eo(pr(t,a,a+.22))*(1-ei(pr(t,vOff+i*.03,vOff+i*.03+.2)));
-    if(p>0&&t<T.a3){c.style.display='block';c.dataset.m='vid';im.style.transform=`scaleX(${p})`;c.lastChild.style.opacity=p;
-      setSrc(im,`fr/${dir}/${pad(cl(Math.floor((t-vOn)*FPS)+1,1,105))}.jpg`)}
-    else if(c.dataset.m==='vid'){c.style.display='none';c.dataset.m=''}});
-  const hero=(el,dir,d,t0,t1,rot)=>{const p=eb(pr(t,t0,t0+.3))*(1-ei(pr(t,t1-.2,t1)));if(t>=t0&&t<t1&&p>0.001){const r=rect(d),B={x:100,y:236,w:880,h:850};
-      el.style.display='block';el.style.left=lerp(r.x,B.x,p)+'px';el.style.top=lerp(r.y,B.y,p)+'px';el.style.width=lerp(r.w,B.w,p)+'px';el.style.height=lerp(r.h,B.h,p)+'px';
-      el.style.transform=`rotate(${rot*p}deg)`;setSrc(el.querySelector('img'),`fr/${dir}/${pad(cl(Math.floor((t-vOn)*FPS)+1,1,105))}.jpg`)}else el.style.display='none'};   /* same frame as the date cell it pops out of */
-  TL.heroes.forEach((h,i)=>hero($('#hero'+(i+1)),h.dir,h.d,h.t[0],h.t[1],h.rot));
-  wipe(N2a,T.a2+.25,T.a2+.6,T.q3);wipe(N2b,T.a2+.6,T.a2+1.0,T.q3);
+  // ---------- answer 2: class Polaroids drop onto the month, taped down; two fact cards; dice
+  const desk2=t>=T.a2&&t<T.q3;
+  POL.forEach((P,i)=>{if(!desk2){show(P.e,false);return}const land=T.pol[i],p=drop(P.e,t,land,P.p.rot,{d:.2,k:.94});if(!p&&t<land-.2)return;
+    P.body.style.boxShadow=shadow(p);P.curl.style.opacity=p;P.e.style.filter=p<1?`blur(${(1-p)*5}px)`:'';
+    const tp=on2(t)>=land+.1;P.tape.style.visibility=tp?'visible':'hidden';
+    setSrc(P.ph,`fr/${P.p.dir}/${pad(cl(Math.floor((t-(land-.2))*FPS)+1,1,105))}.jpg`)});
+  [[C2a,T.card2a],[C2b,T.card2b]].forEach(([e,a])=>{if(!desk2){show(e,false);return}const p=drop(e,t,a,+e.dataset.rot,{s0:1.22});e.style.boxShadow=shadow(p,.8)});
+  DIE.forEach((e,i)=>{if(!desk2||t<T.dice+i*.066){e.style.display='none';return}const path=DPATH[i],st=cl(Math.floor((on2(t)-(T.dice+i*.066))*15+1e-6),0,path.length-1),q=path[st],rest=st===path.length-1;
+    e.style.display='block';e.style.left=q[0]+'px';e.style.top=q[1]+'px';setSrc(e,`gfx/dice_${q[2]}.png`);
+    const h=rest?1:[5.5,3,4.2,2.2,1.6][st]||1,a=-q[3]*Math.PI/180,ox=9*h,oy=12*h,rx=ox*Math.cos(a)-oy*Math.sin(a),ry=ox*Math.sin(a)+oy*Math.cos(a);
+    e.style.transform=`rotate(${q[3]}deg) scale(${rest?1:1+.05*h})`;
+    e.style.filter=`drop-shadow(${rx.toFixed(1)}px ${ry.toFixed(1)}px ${3+h*2.2}px rgba(6,14,26,${rest?.5:.34})) drop-shadow(${(rx*.2).toFixed(1)}px ${(ry*.2).toFixed(1)}px 1.5px rgba(0,0,0,.4)) brightness(${(.97*shadeAt(q[0],q[1])).toFixed(3)})`});
 
-  // ---------- answer 3: every date fills with a woman who has done it
-  for(let d=1;d<=31;d++){const c=cell(d),im=c.firstChild,k=d+3;
-    const a=T.a3+.05+(Math.floor(k/7)*.07+(k%7)*.05),p=eb(pr(t,a,a+.26));
-    if(t>=a&&t<T.cl+.2){c.style.display='block';c.dataset.m='face';im.style.transform=`scale(${p})`;c.lastChild.style.opacity=cl(p);
-      const step=Math.floor((t-a)/.62+(d%3)*.33);setSrc(im,`faces/${String(FORDER[(d-1+step*31)%FORDER.length]).padStart(3,'0')}.jpg`)}
-    else if(c.dataset.m==='face'){c.style.display='none';c.dataset.m=''}}
-  wipe(N3a,T.a3+.15,T.a3+.5,T.cl+.3);wipe(N3b,T.a3+.75,T.a3+1.15,T.cl+.3);
-  {const v=Math.round(lerp(0,200,eo(pr(t,T.a3+.15,T.a3+1.2))));$('#cnt').textContent=v>=200?'200+':String(v)}
+  // ---------- answer 3: a face sticker pops onto every box of the month, three deep
+  const desk3=t>=T.a3&&t<T.cl,tq=on2(t);
+  STK.forEach(S=>{if(!desk3||tq<S.a){S.e.style.display='none';return}const k=Math.round((tq-S.a)*15);
+    S.e.style.display='block';S.e.style.transform=`rotate(${S.rot+(k===0?6:0)}deg) scale(${k===0?1.22:k===1?.96:1})`;setSrc(S.im,`faces/${String(S.face).padStart(3,'0')}.jpg`)});
+  {const p=desk3?drop(C3,t,T.card3,+C3.dataset.rot,{s0:1.26}):(show(C3,false),0);if(desk3)C3.style.boxShadow=shadow(p,.8)}
 
-  // ---------- close: a fourth print of Hiral lands on the page and opens up to fill the screen (no cut), then she speaks
-  const C=$('#close'),t0=T.cl-.34;
-  if(t>=t0&&t<T.st){C.style.display='block';const k=Math.max(0,t-T.cl),pin=eb(pr(t,t0,t0+.2)),p=eio(pr(t,T.cl-.1,T.cl+.16));
-    const b=lerp(25,0,p),w=lerp(610,1080,p),h=lerp(860,1920,p),x=lerp(235,0,p),y=lerp(372,0,p);
-    const CC=$('#clcard'),im=CC.firstChild,out=ei(pr(t,T.st-.1,T.st));
-    CC.style.left=x+'px';CC.style.top=y+'px';CC.style.width=w+'px';CC.style.height=h+'px';CC.style.opacity=cl(pr(t,t0,t0+.07));
-    CC.style.boxShadow=`0 30px 70px rgba(6,14,26,${.55*(1-p)}),0 3px 8px rgba(0,0,0,${.3*(1-p)})`;
-    CC.style.transform=`rotate(${lerp(-2.5+9,-2.5,pin)*(1-p)}deg) scale(${lerp(1.3,1,pin)*(1+.2*out)})`;CC.style.filter=out>0?`blur(${out*12}px)`:'';
-    const iw=w-2*b,ih=h-2*b,sc=Math.max(iw/1080,ih/1920);
-    im.style.width=1080*sc+'px';im.style.height=1920*sc+'px';im.style.left=b+(iw-1080*sc)/2+'px';im.style.top=b+(ih-1920*sc)*.3+'px';
-    im.style.clipPath=`inset(${Math.max(0,-(ih-1920*sc)*.3)}px ${Math.max(0,(1080*sc-iw)/2)}px ${Math.max(0,-(ih-1920*sc)*.7)}px ${Math.max(0,(1080*sc-iw)/2)}px)`;
-    im.style.transform=`scale(${lerp(1.02,1.09,k/(T.st-T.cl))})`;
-    setSrc(im,`fr/cl/${pad(cl(Math.floor(k*FPS+1e-6)+1,1,TL.CL.n))}.jpg`);
-    const tp=$('#cltape');tp.style.left=x+w/2-90+'px';tp.style.top=y-24+'px';tp.style.opacity=cl(pr(t,t0,t0+.07))*(1-pr(t,T.cl-.1,T.cl));tp.style.transform=`rotate(${-3+lerp(9,0,pin)}deg)`;
-    C.querySelector('.sh').style.opacity=p*(1-out);dimv=Math.max(dimv,pr(t,t0,t0+.15)*.42);
-    const v=k-TL.CL.lead;let txt='',sd='';TL.CL.caps.forEach(c=>{if(t>=T.cl&&v>=c[1]-.04&&v<c[2]){txt=c[0];sd=c[3];
-      const pp=eb(pr(v,c[1]-.04,c[1]+.14));$('#cap').style.transform=`scale(${lerp(.86,1,pp)})`;$('#side').style.opacity=pr(v,c[1]+.18,c[1]+.34);
-      $('#side').style.clipPath=`inset(-25% ${(1-pr(v,c[1]+.18,c[1]+.55))*103-2}% -25% -3%)`}});
-    $('#cap').innerHTML=txt.replace(/(commit for life\.|good at it\.)/,'<b>$1</b>');$('#cap').style.fontSize=txt.length>18?'70px':'78px';   /* the long line stays clear of Instagram's button strip (x>950) */
-    $('#cap').style.opacity=1-out;$('#side').textContent=sd?'('+sd+')':''}
-  else C.style.display='none';
-  $('#dim').style.opacity=dimv;
-  $('#flash').style.opacity=!FX?0:(STAMP?(t>=STAMP.hit?(1-pr(t,STAMP.hit,STAMP.hit+.1))*.3:0):(t>=T.st?(1-pr(t,T.st,T.st+.12))*.9:0));
+  // ---------- START stamp (Flow clip of a real rubber stamp over the macro; the ink mark itself is under the plate, so it is in the paper)
+  const S=$('#stamp'),D=$('#dent'),hit=TL.stamp.hit;
+  if(STAMP&&t>=STAMP.t0&&t<STAMP.t1+STAMP.fade){mcOn=true;MC.style.opacity=1-pr(t,STAMP.t1,STAMP.t1+STAMP.fade);
+    const k=t-STAMP.hit,e=(FX&&k>=0&&k<.3)?Math.exp(-k/.06)*Math.cos(k*52):0,zin=1-eo(pr(t,STAMP.t0+WH,STAMP.hit-.02));   // the camera lands and settles, then the hit presses the page down and it springs back
+    MC.style.transform=`translate(0px,${e*16}px) scale(${1+e*.02+zin*.035})`;MC.style.filter='';
+    setSrc(MC,`fr/stamp/${pad(cl(Math.floor((t-STAMP.t0)*FPS+1e-6)+1,1,STAMP.n))}.jpg`)}
+  show(MC,mcOn);
+  if(t>=(STAMP?STAMP.t0:hit)){const p=STAMP?1:ei(pr(t,hit,hit+.07));S.style.display='block';D.style.display='block';S.style.opacity=cl(p*3);D.style.opacity=p;S.style.transform=`rotate(-9deg) scale(${lerp(1.5,1,p)})`}
+  else{S.style.display='none';D.style.display='none'}
 
-  // ---------- START stamp (Flow clip of a real rubber stamp over the macro; the coded ink mark sits underneath for the pull-back)
-  const S=$('#stamp'),SC=$('#stampclip');
-  if(STAMP){S.style.display=t>=STAMP.t0?'block':'none';S.style.opacity=1;S.style.transform='rotate(-9deg)';
-    if(t>=STAMP.t0&&t<STAMP.t1+STAMP.fade){SC.style.display='block';SC.style.opacity=1-pr(t,STAMP.t1,STAMP.t1+STAMP.fade);
-      const k=t-STAMP.hit,a=(FX&&k>=0&&k<.22)?(1-k/.22):0,zin=1-eo(pr(t,STAMP.t0,STAMP.hit-.02));   // arrives through a quick push from the close-up, then the hit rattles
-      SC.style.transform=`translate(${Math.sin(k*95)*a*10}px,${Math.cos(k*75)*a*12}px) scale(${1.012+a*.035+zin*.22})`;SC.style.filter=zin>0.02?`blur(${zin*9}px)`:'';
-      setSrc(SC,`fr/stamp/${pad(cl(Math.floor((t-STAMP.t0)*FPS+1e-6)+1,1,STAMP.n))}.jpg`)}else SC.style.display='none'}
-  else{SC.style.display='none';if(t>=T.st+.06){const p=ei(pr(t,T.st+.06,T.st+.13));S.style.display='block';S.style.opacity=cl(p*3);S.style.transform=`rotate(-9deg) scale(${lerp(2.6,1,p)})`}else S.style.display='none'}
-
-  // ---------- ending: "January batch is now open!", then the phone with the real registration page
-  wipe(N4a,T.open,T.open+.3,T.push);wipe(N4b,T.open+.25,T.open+.6,T.push);
-  const PH=$('#phone'),PC=$('#phclip');
-  if(PHC&&t>=PHC.t0&&t<PHC.t1+PHC.fade){PC.style.display='block';PC.style.opacity=1-pr(t,PHC.t1,PHC.t1+PHC.fade);PC.style.transform=`translateY(${PHDY}px)`;PC.style.webkitMaskImage='linear-gradient(to bottom,transparent 0px,#000 40px)';
-    setSrc(PC,`fr/phone/${pad(cl(Math.floor((t-PHC.t0)*FPS+1e-6)+1,1,PHC.n))}.jpg`)}else PC.style.display='none';
-  const pin=PHC?(t>=PHC.t1?1:0):eo(pr(t,T.ph,T.land));
-  if(pin>0){PH.style.display='block';PH.style.transform=`translate(${(1-pin)*520}px,${(1-pin)*760}px) rotate(${lerp(14,-2,pin)}deg)`;
-    PH.querySelector('.off').style.opacity=1-eo(pr(t,T.wake,T.wake+.22));
-    $('#pgimg').style.transform=`translateY(${-SCROLL*eio(pr(t,T.scroll[0],T.scroll[1]))}px)`;
-    const k=t-T.tap,R=$('#ripple'),PR=$('#press');R.style.left=BTN.x+'px';R.style.top=BTN.y-SCROLL+'px';PR.style.top=BTN.y-17-SCROLL+'px';
-    if(k>=0&&k<.5){const e=eo(k/.5);R.style.opacity=(1-e)*.9;R.style.transform=`scale(${.6+e*4.2})`;PR.style.opacity=k<.16?1:1-pr(k,.16,.3)}else{R.style.opacity=0;PR.style.opacity=0}}
-  else PH.style.display='none';
-  const c1=$('#cta1');if(t>=T.cta){c1.style.display='block';c1.style.transform=`rotate(-2deg) scale(${eb(pr(t,T.cta,T.cta+.3))})`}else c1.style.display='none';
-  wipe(C2,T.cta+.2,T.cta+.5,T.total+1);$('#ctaline').style.strokeDashoffset=1-eo(pr(t,T.cta+.45,T.cta+.7));
-  wipe(C3,T.seats,T.seats+.4,T.total+1);
+  // ---------- ending: the desk drops out of focus; headline, the real registration page on a warm card, Register now, Link in bio, seats
+  const f=eio(pr(t,T.open,T.open+.55));
+  $('#world').style.filter=f>0?`blur(${(f*17).toFixed(2)}px) saturate(${1-f*.15})`:push>.05?`blur(${(push*3.5).toFixed(2)}px)`:'';$('#endov').style.opacity=f;
+  [['#eh1',T.open+.08],['#eh2',T.open+.24]].forEach(([id,a])=>{const e=$(id),p=pr(t,a,a+.3);e.style.opacity=cl(p*2.2);e.style.transform=`translateY(${(1-eo(p))*34}px) scale(${lerp(.94,1,eb(p))})`});
+  const EC=$('#ecard');
+  if(t>=T.card-.02){const p=eo(pr(t,T.card,T.card+.5));EC.style.display='block';EC.style.opacity=cl(pr(t,T.card,T.card+.1)*1.5);EC.style.transform=`translateY(${(1-p)*520}px) rotate(${(1-p)*-3}deg) scale(${lerp(.92,1,p)*1.09})`;
+    $('#pgimg').style.transform=`translateY(${-SCROLL*PGS*eio(pr(t,T.scroll[0],T.scroll[1]))}px)`}else EC.style.display='none';
+  const PL=$('#pill');if(t>=T.pill){PL.style.display='block';const k=t-T.pill,beat=T.seats+.5,pulse=t>beat?1+.022*Math.pow(Math.max(0,Math.cos(((t-beat)%2)/2*Math.PI*2)),6):1;PL.style.transform=`scale(${eb(pr(t,T.pill,T.pill+.32))*pulse})`}else PL.style.display='none';
+  [['#elink',T.link],['#eseats',T.seats]].forEach(([id,a])=>{const e=$(id),p=pr(t,a,a+.28);e.style.opacity=cl(p*2.2);e.style.transform=`translateY(${(1-eo(p))*26}px)`});
+  // ---------- the usual IFM end card: lands on the bar, logo pops with a little overshoot, then the handle and one gold line
+  const LE=$('#logoend'),L=T.logo;
+  if(t>=L-.1-1e-6){LE.style.display='block';LE.style.opacity=pr(t,L-.1,L);
+    $('#lelogo').style.transform=`scale(${Math.max(.001,eb(pr(t,L+2/FPS,L+14/FPS)))})`;
+    [['#lehandle',10],['#leline',16]].forEach(([id,f0])=>{const e=$(id),p=eo(pr(t,L+f0/FPS,L+(f0+9)/FPS));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*24}px)`})}
+  else LE.style.display='none';
+  // ---------- the whip down: Hiral is parked one screen above the desk and the whole strip slides up through the frame
+  const STRIP=$('#strip');
+  if(wd!==undefined){const p=(tR-(wd-WH))/TL.W,e=eio(p),v=1920*12*Math.pow(p<.5?p:1-p,2)/(TL.W*FPS),sd=FX?v*.3:0;   // v = px moved per frame
+    H.style.transform='translateY(-1920px)';STRIP.style.transform=`translateY(${(1920*(1-e)).toFixed(1)}px)`;
+    if(sd>1){$('#vbb').setAttribute('stdDeviation','0 '+sd.toFixed(1));STRIP.style.filter='url(#vb)'}else STRIP.style.filter=''}
+  else{H.style.transform='';STRIP.style.filter='';
+    const la=[T.a1,T.a2,T.a3,T.st].find(a=>tR>=a+WH-1e-6&&tR<a+WH+.2),k=la===undefined?-1:tR-(la+WH);       // lands a few pixels long and eases back
+    STRIP.style.transform=FX&&k>=0?`translateY(${(-16*Math.exp(-k/.04)).toFixed(1)}px)`:''}
   await Promise.all(pending);
 };
-document.fonts.ready.then(async()=>{await Promise.all(['Lora','Nunito','Caveat','Anton'].map(f=>document.fonts.load(`700 40px ${f}`)));
-  await Promise.all([...document.querySelectorAll('.plate,#pgimg,#plogo')].map(i=>i.decode().catch(()=>{})));await seek(0);window.READY=true});
+document.fonts.ready.then(async()=>{await Promise.all(['900 40px Nunito','700 40px Nunito','40px PM'].map(f=>document.fonts.load(f)));
+  const pre=['gfx/polaroid.png','gfx/grain.png','gfx/shade.jpg',...[1,2,3,4,5,6,7,8].map(i=>`gfx/dice_${i}.png`)].map(s=>{const i=new Image();i.src=s;return i.decode().catch(()=>{})});
+  await Promise.all([...pre,...[...document.querySelectorAll('.plate,#pgimg,#plogo,.tape,.logo,#lelogo')].map(i=>i.decode().catch(()=>{}))]);await seek(0);window.READY=true});
 </script>
 </body></html>

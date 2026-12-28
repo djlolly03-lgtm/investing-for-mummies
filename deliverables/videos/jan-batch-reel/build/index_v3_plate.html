@@ -1,0 +1,291 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- IFM January 2027 batch reel v3: "The January page" on a Flow flat-lay plate (a luxury desk calendar; the print is part of the photo).
+     window.seek(t) draws the frame at t seconds (async: waits for every image to decode). Timeline in tl.js (from tl.py).
+     ?coded = no Flow clips (used for the start/end stills handed to Flow)   ?nofx = no flash/shake -->
+<script src="tl.js"></script>
+<style>
+@font-face{font-family:Lora;src:url(fonts/Lora.ttf);font-weight:400 700}
+@font-face{font-family:Nunito;src:url(fonts/Nunito.ttf);font-weight:200 1000}
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin.woff2);font-weight:400 700}
+@font-face{font-family:Anton;src:url(fonts/Anton.ttf)}
+:root{--navy:#1a3a5c;--teal:#2a9d8f;--gold:#c9a84c;--red:#e2412d;--paper:#fffdf7;--ink:#22364d}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+/* Flow plate (2K 1530x2720) -> world px = 0.96. Everything we add to the page (marker, photos, stamp) is drawn on white underneath and the
+   plate is multiplied over it, so it picks up the real paper, light and leaf shadows. The plate's own print (JANUARY 2027, grid, dates) stays on top. */
+#base,.plate{position:absolute;left:-194.4px;top:-505.4px;width:1468.8px;height:2611.2px}
+#base{background:#fff}
+.plate{mix-blend-mode:multiply;pointer-events:none}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;will-change:transform}
+#ink,#lift{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cell{position:absolute;overflow:hidden;display:none}
+.cell img{position:absolute;left:3px;top:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;transform-origin:50% 50%}
+.cell .tab{position:absolute;left:3px;top:3px;height:52px;background:#fff;border-radius:0 0 13px 0}
+#plogo{position:absolute;left:852px;top:246px;width:124px}
+.hw{position:absolute;font-family:Caveat;font-weight:700;color:var(--navy);white-space:nowrap;line-height:1}
+.hw .r{color:var(--red)}
+#marks{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;pointer-events:none}
+#marks path{fill:none;stroke:var(--red);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.big{position:absolute;left:0;width:1080px;text-align:center;font-family:Caveat;font-weight:700;line-height:.92;white-space:nowrap}
+.hero{position:absolute;background:#fff;box-shadow:0 26px 60px rgba(8,18,30,.5),0 3px 8px rgba(0,0,0,.3);display:none;overflow:hidden;transform-origin:50% 50%}
+.hero img{position:absolute;left:14px;top:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:cover}
+#stamp{position:absolute;left:489px;top:696px;width:108px;height:46px;box-sizing:border-box;border:4.5px solid var(--red);border-radius:8px;color:var(--red);
+  font:400 32px/36px Anton;letter-spacing:3.5px;text-align:center;transform-origin:50% 50%;display:none;filter:url(#ink);background:rgba(226,65,45,.06)}
+/* end: call to action on the notes paper, left of the phone */
+#cta1{position:absolute;left:284px;top:1252px;font:800 36px/70px Nunito;color:#fff;background:var(--teal);border-radius:36px;padding:0 30px;white-space:nowrap;transform-origin:20% 50%;display:none}
+/* the phone (lies on the page, above the plate) */
+#phone{position:absolute;left:604px;top:742px;width:376px;height:790px;border-radius:56px;background:linear-gradient(135deg,#4a4d53,#17181b 38%,#0c0d0f 70%,#2a2c30);
+  box-shadow:inset 0 0 0 1.5px #6a6e75,inset 0 0 0 4px #1b1c1f,18px 26px 36px rgba(4,9,16,.48),5px 7px 9px rgba(0,0,0,.5);transform-origin:50% 50%;transform:rotate(-2deg);display:none}
+#phone .scr{position:absolute;left:10px;top:10px;width:356px;height:770px;border-radius:46px;overflow:hidden;background:#000}
+#pg{position:absolute;left:0;top:46px;width:356px;height:660px;overflow:hidden;background:#f7faf9}
+#pgimg{position:absolute;left:0;top:0;width:356px;transform-origin:0 0}
+#phone .sb{position:absolute;left:0;top:0;width:356px;height:46px;background:#f7faf9;font:700 15px/50px -apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;color:#111}
+#phone .sb span{position:absolute;left:34px}
+#phone .sb i{position:absolute;right:30px;top:19px;width:25px;height:11.5px;border:1.4px solid #111;border-radius:3.5px;box-sizing:border-box;opacity:.85}
+#phone .sb i:after{content:"";position:absolute;left:1.4px;top:1.4px;width:16px;height:6px;background:#111;border-radius:1.5px}
+#phone .sb b{position:absolute;right:62px;top:19px;width:17px;height:11px;background:linear-gradient(90deg,#111 0 3px,transparent 3px 4.6px,#111 4.6px 7.6px,transparent 7.6px 9.2px,#111 9.2px 12.2px,transparent 12.2px 13.8px,#111 13.8px 17px);clip-path:polygon(0 70%,18% 70%,18% 48%,45% 48%,45% 24%,72% 24%,72% 0,100% 0,100% 100%,0 100%)}
+#phone .url{position:absolute;left:0;top:706px;width:356px;height:64px;background:#f2f3f5;border-top:1px solid #dcdfe3;box-sizing:border-box}
+#phone .url div{position:absolute;left:22px;top:8px;width:312px;height:34px;border-radius:11px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);font:600 12.5px/34px -apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;color:#222;text-align:center;letter-spacing:.1px}
+#phone .url u{position:absolute;left:118px;top:51px;width:120px;height:4.5px;border-radius:3px;background:#111}
+#press{position:absolute;left:65px;width:101px;height:34px;border-radius:8px;background:rgba(10,20,35,.28);opacity:0}
+#ripple{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(255,255,255,.8);opacity:0}
+#phone .off{position:absolute;inset:0;background:#050608}
+#phone .gl{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 24%,rgba(255,255,255,0) 72%,rgba(255,255,255,.06) 100%)}
+#phone .isl{position:absolute;left:138px;top:20px;width:100px;height:29px;border-radius:15px;background:#000}
+/* screen-space */
+#hud{position:absolute;inset:0;pointer-events:none}
+.full{position:absolute;inset:0;width:1080px;height:1920px;display:none}
+#dim{position:absolute;inset:0;background:#0c1c2e;opacity:0}
+#print{position:absolute;left:235px;top:372px;width:610px;height:860px;background:#fffefb;box-shadow:0 30px 70px rgba(6,14,26,.55),0 3px 8px rgba(0,0,0,.3);transform-origin:50% 50%;display:none}
+#print img{position:absolute;left:25px;top:25px;width:560px;height:700px;object-fit:cover;background:#ccc}
+.tape{position:absolute;left:215px;top:-24px;width:180px;height:48px;background:rgba(201,168,76,.78);transform:rotate(-3deg);box-shadow:0 2px 4px rgba(0,0,0,.18)}
+#pcap{position:absolute;left:0;top:728px;width:610px;height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;font:700 60px/.98 Caveat;color:var(--navy)}
+#close{position:absolute;inset:0;display:none}
+#clcard{position:absolute;background:#fffefb;overflow:hidden;transform-origin:50% 50%}
+#clcard img{position:absolute;transform-origin:50% 42%}
+#cltape{position:absolute;width:180px;height:48px;background:rgba(201,168,76,.78);box-shadow:0 2px 4px rgba(0,0,0,.18)}
+#close .sh{position:absolute;left:0;right:0;top:1040px;height:880px;background:linear-gradient(180deg,rgba(8,16,28,0),rgba(8,16,28,.62) 45%,rgba(8,16,28,.78))}
+#cap{position:absolute;left:60px;width:960px;top:1196px;text-align:center;font:900 78px/1.05 Nunito;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.55);white-space:nowrap}
+#cap b{color:#ffd76a;font-weight:900}
+#side{position:absolute;left:60px;width:960px;top:1300px;text-align:center;font:700 80px/1 Caveat;color:#ffd76a;text-shadow:0 3px 12px rgba(0,0,0,.6);white-space:nowrap;transform:rotate(-2deg)}
+#flash{position:absolute;inset:0;background:#fffdf7;opacity:0}
+</style></head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="base"></div>
+    <div id="ink">
+      <div id="cells"></div>
+      <img id="plogo" src="gfx/logo-round-tm.png">
+      <svg id="marks" viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter>
+          <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="t"/><feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+        </defs>
+        <g id="circles" filter="url(#rough)"></g>
+        <g filter="url(#rough)"><path id="deccirc" style="stroke-width:9" pathLength="1"/><path id="ctaline" style="stroke-width:6" pathLength="1"/></g>
+      </svg>
+      <div id="stamp">START</div>
+      <div class="big" id="hook" style="top:640px;font-size:205px;color:var(--red);transform:rotate(-6deg)"><div class="l1">It's</div><div class="l2">next year.</div></div>
+      <div class="big" id="decnote" style="top:640px;font-size:156px;color:var(--navy);transform:rotate(-5deg)">learn investing<br><span style="font-size:190px;color:var(--red)">next year</span></div>
+      <div id="cta1">Register now</div>
+    </div>
+    <img class="plate" id="plate" src="flow/plateB_4k.jpg">
+    <img class="plate" id="plateD" src="flow/plateDec_4k.jpg">
+    <div id="lift">
+      <div class="hero" id="hero1"><img></div>
+      <div class="hero" id="hero2"><img></div>
+      <div class="hero" id="hero3"><img></div>
+      <div id="phone"><div class="scr">
+        <div id="pg"><img id="pgimg" src="gfx/reg_page.png"><div id="press"></div><div id="ripple"></div></div>
+        <div class="sb"><span>9:41</span><b></b><i></i></div>
+        <div class="url"><div>register.investingformummies.com</div><u></u></div>
+        <div class="off"></div><div class="gl"></div></div><div class="isl"></div></div>
+    </div>
+  </div>
+  <div id="hud">
+    <img id="tear" class="full">
+    <img id="phclip" class="full">
+    <div id="dim"></div>
+    <div id="print"><div class="tape"></div><img><div id="pcap"></div></div>
+    <div id="close"><div id="clcard"><img></div><div id="cltape"></div><div class="sh"></div><div id="cap"></div><div id="side"></div></div>
+    <img id="stampclip" class="full" style="transform-origin:50% 45%">
+    <div id="flash"></div>
+  </div>
+</div>
+<script>
+const TL=window.TL,T=TL.T,FPS=TL.fps;
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,p)=>a+(b-a)*p,pr=(t,a,b)=>cl((t-a)/(b-a));
+const eo=p=>1-Math.pow(1-p,3),ei=p=>p*p*p,eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eb=p=>{const c=1.70158,d=c+1;return 1+d*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const pad=n=>String(n).padStart(4,'0');
+let seedv=1;const rnd=()=>{seedv=(seedv*16807)%2147483647;return seedv/2147483647};
+// the printed grid, measured on the plate (world px)
+const GX=93.1,GY=470,CW=127.49,CH=144.77;
+const WIDE={cx:540,cy:718.6,s:.7353};        // whole plate on screen
+const FIN={cx:645,cy:1072.9,s:1.40},PHDY=(1112.9-1072.9)*1.40;   // the Flow phone clip was shot 40 world px higher; it is slid down to match (keeps the circled 7 under Instagram's top bar line)       // ending: stamped 7 top left, phone on the right
+const MAC={cx:539.3,cy:688,s:4.3};           // macro on the 7th
+const QS=location.search,CODED=/coded/.test(QS),FX=!/nofx|coded/.test(QS);
+const TEAR=CODED?null:TL.tear,STAMP=CODED?null:TL.stamp,PHC=CODED?null:TL.phone;   // Flow clips (hand tears the page, rubber stamp, hand puts the phone down)
+const SCROLL=436,BTN={x:115,y:959};          // registration page: scroll that centres the January batch card; Register button centre (page px)
+
+const rect=d=>{const k=d+3,r=Math.floor(k/7),c=k%7;return{x:GX+c*CW,y:GY+r*CH,w:CW,h:CH}};
+const CELLS={};for(let d=1;d<=31;d++){const r=rect(d),e=document.createElement('div');e.className='cell';e.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
+  e.innerHTML=`<img><div class="tab" style="width:${d>9?56:42}px"></div>`;$('#cells').appendChild(e);CELLS[d]=e}
+const cell=d=>CELLS[d];
+
+// handwritten notes (world space, in the calendar's NOTES area)
+const INK=$('#ink');
+function hw(id,html,x,y,size,rot){const e=document.createElement('div');e.className='hw';e.id=id;e.innerHTML=html;e.style.cssText=`left:${x}px;top:${y}px;font-size:${size}px;transform:rotate(${rot}deg);transform-origin:0 50%;display:none`;INK.appendChild(e);return e}
+const N1a=hw('n1a','<span class="r">8</span> mornings.',106,1212,132,-2),N1b=hw('n1b','11:30 to 1:30. That\'s it.',112,1352,82,-1.5);
+const N2a=hw('n2a','Starts from <span class="r">zero.</span>',106,1220,108,-2),N2b=hw('n2b','Taught through <span class="r">games.</span>',112,1340,90,-1.5);
+const N3a=hw('n3a','<span class="r" id="cnt">200+</span> women',106,1212,130,-2),N3b=hw('n3b','have already done it.',112,1352,84,-1.5);
+const N4a=hw('n4a','January batch',106,1214,124,-2),N4b=hw('n4b','<span class="r">is now open!</span>',150,1338,116,-2);
+const C2=hw('c2','<span class="r">link in bio</span>',292,1338,82,-3),C3=hw('c3','10 to 12 seats only.',288,1436,44,-1.5);
+
+// marker circles round the 8 class dates
+function ringPath(cx,cy,rx,ry,s){seedv=s*7919+13;const a0=-110+rnd()*30,sw=392+rnd()*26;let d='';const n=46;
+  for(let i=0;i<=n;i++){const p=i/n,a=(a0+sw*p)*Math.PI/180,k=1+.05*Math.sin(p*7+s)+(p-.5)*.07;
+    const x=cx+Math.cos(a)*rx*k,y=cy+Math.sin(a)*ry*k;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d}
+const CIRC=TL.DATES.map((d,i)=>{const r=rect(d),p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',ringPath(r.x+(d>9?28:24),r.y+33,d>9?41:36,33,i+2));p.setAttribute('pathLength','1');$('#circles').appendChild(p);return p});
+$('#deccirc').setAttribute('d',ringPath(548,886,362,104,31));
+$('#ctaline').setAttribute('d','M298 1420 C360 1428 470 1410 590 1416');
+
+// faces for the "200+ women" beat: 3 per date cell, hand-skipped the bad crops
+const SKIP=new Set([0,4,20,23,24,40,41,60,80,100,101,120,121,122,123,124,125,126,127,128,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159]);
+const FACES=[];for(let i=0;i<160;i++)if(!SKIP.has(i))FACES.push(i);
+seedv=4242;const FORDER=FACES.map(v=>[rnd(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+const pending=[];
+function setSrc(img,src){if(img.dataset.s!==src){img.dataset.s=src;img.src=src;pending.push(img.decode().catch(()=>{}))}}
+function cam(cx,cy,s){$('#world').style.transform=`translate(${540-cx*s}px,${900-cy*s}px) scale(${s})`}
+const show=(e,on)=>{e.style.display=on?'block':'none'};
+
+window.seek=async function(t){
+  pending.length=0;
+  // ---------- camera
+  let cx=540,cy=900,s=1;
+  if(t<T.q1){const p=eio(pr(t,T.hook-.05,T.hook+1.25));s=lerp(WIDE.s,1,p);cx=lerp(WIDE.cx,540,p);cy=lerp(WIDE.cy,900,p)}
+  if(t>=T.q1&&t<T.a2)s=lerp(1,1.03,pr(t,T.q1,T.a2));
+  if(t>=T.a2&&t<T.q3+.4){const back=1-eio(pr(t,T.q3-.1,T.q3+.4)),p=eio(pr(t,T.a2,T.a2+.7))*back;s=1+.03*back+.05*p;cy=lerp(900,905,p)}
+  if(t>=T.a3&&t<T.st)s=lerp(1,1.05,pr(t,T.a3,T.cl));
+  if(t>=T.st){const p=eio(pr(t,T.pull,T.pull+.75));s=lerp(MAC.s,1,p);cx=lerp(MAC.cx,540,p);cy=lerp(MAC.cy,900,p);
+    const q=eio(pr(t,T.push,T.push+.55));s=lerp(s,FIN.s,q);cx=lerp(cx,FIN.cx,q);cy=lerp(cy,FIN.cy,q);
+    s*=1+.01*pr(t,T.wake,T.total);
+    const k=t-(T.st+.1);if(FX&&!STAMP&&k>=0&&k<.2){const a=(1-k/.2)*9;cx+=Math.sin(k*90)*a/s;cy+=Math.cos(k*70)*a/s}}
+  cam(cx,cy,s);
+
+  // ---------- December page. The tear itself is a Flow clip (start frame = this page, end frame = January)
+  const swap=TEAR?T.hook-.2:T.rip+.25,isDec=t<swap;
+  $('#plateD').style.visibility=isDec?'visible':'hidden';$('#plate').style.visibility=isDec?'hidden':'visible';
+  show($('#decnote'),isDec);$('#deccirc').style.strokeDashoffset=isDec?0:1;
+  $('#circles').style.visibility=isDec?'hidden':'visible';
+  const TR=$('#tear');
+  if(TEAR&&t<TEAR.t1+TEAR.fade){TR.style.display='block';TR.style.opacity=1-pr(t,TEAR.t1,TEAR.t1+TEAR.fade);
+    TR.style.transformOrigin='540px 900px';TR.style.transform=`translate(${(WIDE.cx-cx)*s}px,${(WIDE.cy-cy)*s}px) scale(${s/WIDE.s})`;
+    setSrc(TR,`fr/tear/${pad(cl(Math.floor((t-TEAR.t0)*FPS+1e-6)+1,1,TEAR.n))}.jpg`)}else TR.style.display='none';
+
+  // ---------- hook: "It's next year."
+  const hk=$('#hook');
+  if(t>=T.hook&&t<T.q1+.15){const o=1-pr(t,T.q1-.1,T.q1+.12);hk.style.display='block';hk.style.opacity=o;
+    const w1=eo(pr(t,T.hook,T.hook+.2)),w2=eo(pr(t,T.hook+.17,T.hook+.55));
+    hk.querySelector('.l1').style.clipPath=`inset(-25% ${(1-w1)*72+(w1<1?-2:-30)}% -25% -30%)`;
+    hk.querySelector('.l2').style.clipPath=`inset(-25% ${(1-w2)*104+(w2<1?-2:-30)}% -25% -30%)`;
+    const b=eb(pr(t,T.hook,T.hook+.35));hk.style.transform=`rotate(-6deg) scale(${lerp(.94,1,b)})`}
+  else hk.style.display='none';
+
+  // ---------- question prints (Hiral, screen space)
+  const P=$('#print');let dimv=0,on=false;
+  TL.Q.forEach((q,i)=>{const t0=T['q'+(i+1)],t1=t0+q.n/FPS;if(t>=t0-.001&&t<t1+.2){on=true;
+    const pin=eb(pr(t,t0,t0+.22)),pout=ei(pr(t,t1-.02,t1+.2));
+    P.style.display='block';P.style.opacity=cl(pr(t,t0,t0+.08));
+    P.style.transform=`translate(${pout*1300}px,${-pout*260}px) rotate(${lerp(q.rot+9,q.rot,pin)+pout*26}deg) scale(${lerp(1.3,1,pin)})`;
+    setSrc(P.querySelector('img'),`fr/${q.id}/${pad(cl(Math.floor((t-t0)*FPS+1e-6)+1,1,q.n))}.jpg`);
+    const pc=$('#pcap'),key=q.id;if(pc.dataset.k!==key){pc.dataset.k=key;pc.innerHTML=q.cap.map(l=>`<div>${l}</div>`).join('')}
+    dimv=Math.min(pr(t,t0,t0+.15),1-pout)*.42}});
+  if(!on)P.style.display='none';
+
+  // ---------- answer 1: eight circles + note
+  TL.DATES.forEach((d,i)=>{const c=T.circ[i];CIRC[i].style.strokeDashoffset=1-eo(pr(t,c,c+.17))});
+  const wipe=(e,a,b,off)=>{if(t>=a&&t<off+.14){e.style.display='block';e.style.clipPath=`inset(-25% ${(1-pr(t,a,b))*103-2}% -25% -3%)`;e.style.opacity=1-pr(t,off-.04,off+.12)}else e.style.display='none'};
+  wipe(N1a,T.note1,T.note1+.3,T.q2);wipe(N1b,T.note1+.3,T.note1+.75,T.q2);
+
+  // ---------- answer 2: the circled dates play class footage, three prints pop out
+  const vOn=T.a2,vOff=T.q3-.3;
+  Object.entries(TL.cells).forEach(([k,dir],i)=>{const d=+k.slice(1),c=cell(d),im=c.firstChild;
+    const a=vOn+.05+i*.05,p=eo(pr(t,a,a+.22))*(1-ei(pr(t,vOff+i*.03,vOff+i*.03+.2)));
+    if(p>0&&t<T.a3){c.style.display='block';c.dataset.m='vid';im.style.transform=`scaleX(${p})`;c.lastChild.style.opacity=p;
+      setSrc(im,`fr/${dir}/${pad(cl(Math.floor((t-vOn)*FPS)+1,1,105))}.jpg`)}
+    else if(c.dataset.m==='vid'){c.style.display='none';c.dataset.m=''}});
+  const hero=(el,dir,d,t0,t1,rot)=>{const p=eb(pr(t,t0,t0+.3))*(1-ei(pr(t,t1-.2,t1)));if(t>=t0&&t<t1&&p>0.001){const r=rect(d),B={x:100,y:236,w:880,h:850};
+      el.style.display='block';el.style.left=lerp(r.x,B.x,p)+'px';el.style.top=lerp(r.y,B.y,p)+'px';el.style.width=lerp(r.w,B.w,p)+'px';el.style.height=lerp(r.h,B.h,p)+'px';
+      el.style.transform=`rotate(${rot*p}deg)`;setSrc(el.querySelector('img'),`fr/${dir}/${pad(cl(Math.floor((t-vOn)*FPS)+1,1,105))}.jpg`)}else el.style.display='none'};   /* same frame as the date cell it pops out of */
+  TL.heroes.forEach((h,i)=>hero($('#hero'+(i+1)),h.dir,h.d,h.t[0],h.t[1],h.rot));
+  wipe(N2a,T.a2+.25,T.a2+.6,T.q3);wipe(N2b,T.a2+.6,T.a2+1.0,T.q3);
+
+  // ---------- answer 3: every date fills with a woman who has done it
+  for(let d=1;d<=31;d++){const c=cell(d),im=c.firstChild,k=d+3;
+    const a=T.a3+.05+(Math.floor(k/7)*.07+(k%7)*.05),p=eb(pr(t,a,a+.26));
+    if(t>=a&&t<T.cl+.2){c.style.display='block';c.dataset.m='face';im.style.transform=`scale(${p})`;c.lastChild.style.opacity=cl(p);
+      const step=Math.floor((t-a)/.62+(d%3)*.33);setSrc(im,`faces/${String(FORDER[(d-1+step*31)%FORDER.length]).padStart(3,'0')}.jpg`)}
+    else if(c.dataset.m==='face'){c.style.display='none';c.dataset.m=''}}
+  wipe(N3a,T.a3+.15,T.a3+.5,T.cl+.3);wipe(N3b,T.a3+.75,T.a3+1.15,T.cl+.3);
+  {const v=Math.round(lerp(0,200,eo(pr(t,T.a3+.15,T.a3+1.2))));$('#cnt').textContent=v>=200?'200+':String(v)}
+
+  // ---------- close: a fourth print of Hiral lands on the page and opens up to fill the screen (no cut), then she speaks
+  const C=$('#close'),t0=T.cl-.34;
+  if(t>=t0&&t<T.st){C.style.display='block';const k=Math.max(0,t-T.cl),pin=eb(pr(t,t0,t0+.2)),p=eio(pr(t,T.cl-.1,T.cl+.16));
+    const b=lerp(25,0,p),w=lerp(610,1080,p),h=lerp(860,1920,p),x=lerp(235,0,p),y=lerp(372,0,p);
+    const CC=$('#clcard'),im=CC.firstChild,out=ei(pr(t,T.st-.1,T.st));
+    CC.style.left=x+'px';CC.style.top=y+'px';CC.style.width=w+'px';CC.style.height=h+'px';CC.style.opacity=cl(pr(t,t0,t0+.07));
+    CC.style.boxShadow=`0 30px 70px rgba(6,14,26,${.55*(1-p)}),0 3px 8px rgba(0,0,0,${.3*(1-p)})`;
+    CC.style.transform=`rotate(${lerp(-2.5+9,-2.5,pin)*(1-p)}deg) scale(${lerp(1.3,1,pin)*(1+.2*out)})`;CC.style.filter=out>0?`blur(${out*12}px)`:'';
+    const iw=w-2*b,ih=h-2*b,sc=Math.max(iw/1080,ih/1920);
+    im.style.width=1080*sc+'px';im.style.height=1920*sc+'px';im.style.left=b+(iw-1080*sc)/2+'px';im.style.top=b+(ih-1920*sc)*.3+'px';
+    im.style.clipPath=`inset(${Math.max(0,-(ih-1920*sc)*.3)}px ${Math.max(0,(1080*sc-iw)/2)}px ${Math.max(0,-(ih-1920*sc)*.7)}px ${Math.max(0,(1080*sc-iw)/2)}px)`;
+    im.style.transform=`scale(${lerp(1.02,1.09,k/(T.st-T.cl))})`;
+    setSrc(im,`fr/cl/${pad(cl(Math.floor(k*FPS+1e-6)+1,1,TL.CL.n))}.jpg`);
+    const tp=$('#cltape');tp.style.left=x+w/2-90+'px';tp.style.top=y-24+'px';tp.style.opacity=cl(pr(t,t0,t0+.07))*(1-pr(t,T.cl-.1,T.cl));tp.style.transform=`rotate(${-3+lerp(9,0,pin)}deg)`;
+    C.querySelector('.sh').style.opacity=p*(1-out);dimv=Math.max(dimv,pr(t,t0,t0+.15)*.42);
+    const v=k-TL.CL.lead;let txt='',sd='';TL.CL.caps.forEach(c=>{if(t>=T.cl&&v>=c[1]-.04&&v<c[2]){txt=c[0];sd=c[3];
+      const pp=eb(pr(v,c[1]-.04,c[1]+.14));$('#cap').style.transform=`scale(${lerp(.86,1,pp)})`;$('#side').style.opacity=pr(v,c[1]+.18,c[1]+.34);
+      $('#side').style.clipPath=`inset(-25% ${(1-pr(v,c[1]+.18,c[1]+.55))*103-2}% -25% -3%)`}});
+    $('#cap').innerHTML=txt.replace(/(commit for life\.|good at it\.)/,'<b>$1</b>');$('#cap').style.fontSize=txt.length>18?'70px':'78px';   /* the long line stays clear of Instagram's button strip (x>950) */
+    $('#cap').style.opacity=1-out;$('#side').textContent=sd?'('+sd+')':''}
+  else C.style.display='none';
+  $('#dim').style.opacity=dimv;
+  $('#flash').style.opacity=!FX?0:(STAMP?(t>=STAMP.hit?(1-pr(t,STAMP.hit,STAMP.hit+.1))*.3:0):(t>=T.st?(1-pr(t,T.st,T.st+.12))*.9:0));
+
+  // ---------- START stamp (Flow clip of a real rubber stamp over the macro; the coded ink mark sits underneath for the pull-back)
+  const S=$('#stamp'),SC=$('#stampclip');
+  if(STAMP){S.style.display=t>=STAMP.t0?'block':'none';S.style.opacity=1;S.style.transform='rotate(-9deg)';
+    if(t>=STAMP.t0&&t<STAMP.t1+STAMP.fade){SC.style.display='block';SC.style.opacity=1-pr(t,STAMP.t1,STAMP.t1+STAMP.fade);
+      const k=t-STAMP.hit,a=(FX&&k>=0&&k<.22)?(1-k/.22):0,zin=1-eo(pr(t,STAMP.t0,STAMP.hit-.02));   // arrives through a quick push from the close-up, then the hit rattles
+      SC.style.transform=`translate(${Math.sin(k*95)*a*10}px,${Math.cos(k*75)*a*12}px) scale(${1.012+a*.035+zin*.22})`;SC.style.filter=zin>0.02?`blur(${zin*9}px)`:'';
+      setSrc(SC,`fr/stamp/${pad(cl(Math.floor((t-STAMP.t0)*FPS+1e-6)+1,1,STAMP.n))}.jpg`)}else SC.style.display='none'}
+  else{SC.style.display='none';if(t>=T.st+.06){const p=ei(pr(t,T.st+.06,T.st+.13));S.style.display='block';S.style.opacity=cl(p*3);S.style.transform=`rotate(-9deg) scale(${lerp(2.6,1,p)})`}else S.style.display='none'}
+
+  // ---------- ending: "January batch is now open!", then the phone with the real registration page
+  wipe(N4a,T.open,T.open+.3,T.push);wipe(N4b,T.open+.25,T.open+.6,T.push);
+  const PH=$('#phone'),PC=$('#phclip');
+  if(PHC&&t>=PHC.t0&&t<PHC.t1+PHC.fade){PC.style.display='block';PC.style.opacity=1-pr(t,PHC.t1,PHC.t1+PHC.fade);PC.style.transform=`translateY(${PHDY}px)`;PC.style.webkitMaskImage='linear-gradient(to bottom,transparent 0px,#000 40px)';
+    setSrc(PC,`fr/phone/${pad(cl(Math.floor((t-PHC.t0)*FPS+1e-6)+1,1,PHC.n))}.jpg`)}else PC.style.display='none';
+  const pin=PHC?(t>=PHC.t1?1:0):eo(pr(t,T.ph,T.land));
+  if(pin>0){PH.style.display='block';PH.style.transform=`translate(${(1-pin)*520}px,${(1-pin)*760}px) rotate(${lerp(14,-2,pin)}deg)`;
+    PH.querySelector('.off').style.opacity=1-eo(pr(t,T.wake,T.wake+.22));
+    $('#pgimg').style.transform=`translateY(${-SCROLL*eio(pr(t,T.scroll[0],T.scroll[1]))}px)`;
+    const k=t-T.tap,R=$('#ripple'),PR=$('#press');R.style.left=BTN.x+'px';R.style.top=BTN.y-SCROLL+'px';PR.style.top=BTN.y-17-SCROLL+'px';
+    if(k>=0&&k<.5){const e=eo(k/.5);R.style.opacity=(1-e)*.9;R.style.transform=`scale(${.6+e*4.2})`;PR.style.opacity=k<.16?1:1-pr(k,.16,.3)}else{R.style.opacity=0;PR.style.opacity=0}}
+  else PH.style.display='none';
+  const c1=$('#cta1');if(t>=T.cta){c1.style.display='block';c1.style.transform=`rotate(-2deg) scale(${eb(pr(t,T.cta,T.cta+.3))})`}else c1.style.display='none';
+  wipe(C2,T.cta+.2,T.cta+.5,T.total+1);$('#ctaline').style.strokeDashoffset=1-eo(pr(t,T.cta+.45,T.cta+.7));
+  wipe(C3,T.seats,T.seats+.4,T.total+1);
+  await Promise.all(pending);
+};
+document.fonts.ready.then(async()=>{await Promise.all(['Lora','Nunito','Caveat','Anton'].map(f=>document.fonts.load(`700 40px ${f}`)));
+  await Promise.all([...document.querySelectorAll('.plate,#pgimg,#plogo')].map(i=>i.decode().catch(()=>{})));await seek(0);window.READY=true});
+</script>
+</body></html>

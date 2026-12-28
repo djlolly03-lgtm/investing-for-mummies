@@ -65,6 +65,15 @@
       "port": 8796
     },
     {
+      "name": "number-kit",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/lollyg/Developer/fx-build/number-motion && exec /usr/bin/python3 -m http.server 8797 --bind 127.0.0.1"
+      ],
+      "port": 8797
+    },
+    {
       "name": "infinity-website",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
