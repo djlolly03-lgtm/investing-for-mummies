@@ -1,8 +1,44 @@
 {
- "generated_by": "daily-content-processor 2026-12-25",
- "note": "25 Dec run: 15 roots, 260 folders, 3,394 media files, 0 listing errors (single pass) — identical to the 24 Dec scan: 0 new files, 0 gone, 0 changed, no new folders. Nothing staged, no deploy. Items below are carried from earlier runs.",
- "count": 62,
+ "generated_by": "daily-content-processor 2026-12-29",
+ "note": "29 Dec run: 15 roots, 263 folders, 3,495 media files, 0 listing errors (single pass). 101 new files in 3 new folders and 2 existing ones, 0 gone, 0 changed, no duplicates by size. 25 rows staged (IFM-1348..1372); every new file is a row, a backup on a row, or covered by its folder row. Items after the first six are carried from earlier runs.",
+ "count": 68,
  "items": [
+  {
+   "source": "⚠️ New Year reshoot has no sound on the front camera (IFM-1352)",
+   "title": "All six front-camera clips (IMG_0059–0064) are practically silent in the parts checked. The voice is on the side camera (IMG_5389–5393), so an edit must take its audio from there. Same 'one new skill a year' script as the finished reel IFM-1349. Is a second reel wanted?",
+   "folder_url": "https://drive.google.com/drive/folders/1xz5Odt2PAxhTXEulzfDMaDQSx3zicp14",
+   "status": "needs_review"
+  },
+  {
+   "source": "'Mistakes I've made' has raw takes and no finished reel yet (IFM-1351)",
+   "title": "Nine takes shot 24 Dec. Script is complete: emergency fund, auto-renewed insurance, questions for the financial planner. IMG_0126 and IMG_0130 are the full run-throughs.",
+   "folder_url": "https://drive.google.com/drive/folders/14CQZhBlOE2khu89dbBUr-31tHUuo9AyM",
+   "status": "needs_review"
+  },
+  {
+   "source": "Preview clips owed — 25 new Video rows from 29 Dec (IFM-1348..1372) are invisible in the Library, on top of the earlier December backlog",
+   "title": "They show in the hub only. Worth doing first: the two finished reels, IFM-1348 Money Awards (76 MB) and IFM-1349 New Year (104 MB). Then the smaller class clips: IFM-1365 taking notes on NCDs (44 MB), IFM-1359 raising a hand (85 MB). Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "Money Awards reel (IFM-1348) shows figures this run did not verify",
+   "title": "Her Nifty 50 figure (₹98,700) was noted when the reel was made as higher than the index's year-to-date (about ₹96,700 on 24 Dec). The reel was approved 28 Dec.",
+   "folder_url": "https://drive.google.com/drive/folders/1bG32zUqbHN2NaUHhMJNm2qrY4UCdhKOA",
+   "status": "needs_review"
+  },
+  {
+   "source": "Hiral Media Kit — eight new rank-3 entries to glance at (29 Dec)",
+   "title": "IFM-1350, 1351, 1352 (portrait), IFM-1353, 1354, 1361, 1363 (teaching), IFM-1372 (candid). All hidden by default; nothing new at rank 1 or 2.",
+   "folder_url": "https://drive.google.com/drive/folders/1OPOAbJ_MsKxrz7Ijq6tLaxdA6eMr6Vw4",
+   "status": "needs_review"
+  },
+  {
+   "source": "Three game prototypes sit in the deploy folder but are not live",
+   "title": "money-map.html, money-garden.html and money-life-home-3d.html (27 Dec). The 29 Dec deploy left them out on purpose, because this job only ships data. An ordinary deploy from CLAUDE/ will publish them.",
+   "folder_url": "https://ifm-deploy.vercel.app/content/",
+   "status": "needs_review"
+  },
   {
    "source": "Three more effects plates, 22 Dec (IFM-1345..1347) — preview clips owed, and no consent on record",
    "title": "Same young man in a maroon shirt as IFM-1319: scrolling his phone, air-drag gestures, walking past a mosaic. They show in the hub only until previews are built. Who he is and whether he agreed to be published are not recorded.",
