@@ -1,8 +1,44 @@
 {
- "generated_by": "daily-content-processor 2026-12-29",
- "note": "29 Dec run: 15 roots, 263 folders, 3,495 media files, 0 listing errors (single pass). 101 new files in 3 new folders and 2 existing ones, 0 gone, 0 changed, no duplicates by size. 25 rows staged (IFM-1348..1372); every new file is a row, a backup on a row, or covered by its folder row. Items after the first six are carried from earlier runs.",
- "count": 68,
+ "generated_by": "daily-content-processor 2027-01-01",
+ "note": "1 Jan run: 15 roots, 267 folders, 3,513 media files, 0 listing errors (single pass). 17 new files plus 1 Drive shortcut (Money Awards, already IFM-1348), 0 gone. 7 rows staged (IFM-1373..1379); every new file is a row, a backup on a row, or covered by its folder row. Items after the first six are carried from earlier runs.",
+ "count": 73,
  "items": [
+  {
+   "source": "'I make money, you get paid' (NSE) has raw takes and no finished reel yet (IFM-1375)",
+   "title": "Six clips from two cameras, shot 24 Dec: front IMG_0065–0067, side IMG_5394–5396. Front-camera audio is good; side-camera audio was not checked.",
+   "folder_url": "https://drive.google.com/drive/folders/1dEmDrKCPb76_4ejVyAS7S8do270Tt16U",
+   "status": "needs_review"
+  },
+  {
+   "source": "January batch reel (IFM-1376) is time-sensitive",
+   "title": "It shows class dates from 7 to 28 January 2027, so it goes stale this month. Retire it once the batch starts.",
+   "folder_url": "https://drive.google.com/file/d/1SYDpjoo2lQNw1ASaAcSZ4phYhJdmandR/view",
+   "status": "needs_review"
+  },
+  {
+   "source": "Cupid reel (IFM-1373) is marked Published without an Instagram link",
+   "title": "Marked from the project notes (posted 31 Dec). Its figures, including the 40% fall, were not verified by this run.",
+   "folder_url": "https://drive.google.com/file/d/1Va9qehKXEvZmcMI9CT-TAejEA1DdsLnm/view",
+   "status": "needs_review"
+  },
+  {
+   "source": "Preview clips owed — 7 new Video rows from 1 Jan (IFM-1373..1379) are invisible in the Library, on top of the December backlog",
+   "title": "They show in the hub only. Worth doing first: the finished reels IFM-1376 January batch (46 MB), IFM-1373 Cupid (78 MB) and IFM-1377 The Year That Was (155 MB). The two One Minute Investing School overlays (IFM-1378, 1379) have tiny ready-made previews, 0.3 and 0.5 MB. Route: scripts/ifm-make-previews.sh, deploy, media-audit.py, deploy again.",
+   "folder_url": "https://drive.google.com/drive/folders/1gUtxbd4kLKWDAnkhGbijhsl_31fiOMrY",
+   "status": "needs_review"
+  },
+  {
+   "source": "Hiral Media Kit — two new rank-3 entries to glance at (1 Jan)",
+   "title": "IFM-1374 (navy striped dress, desk) and IFM-1375 (red top, cream chair), both portrait. Hidden by default.",
+   "folder_url": "https://drive.google.com/drive/folders/1OPOAbJ_MsKxrz7Ijq6tLaxdA6eMr6Vw4",
+   "status": "needs_review"
+  },
+  {
+   "source": "Monthly (1 Jan): two Reject rows are older than 30 days — ready to move to _Trash",
+   "title": "IFM-459 (IMG_2847.MOV) and IFM-748 (IMG_8610.MOV), both byte-identical duplicates. Nothing was moved or deleted.",
+   "folder_url": "https://drive.google.com/drive/folders/1tYW_y3F5Sl6AQJbKXD6JWTJn_023Ud7-",
+   "status": "needs_review"
+  },
   {
    "source": "⚠️ New Year reshoot has no sound on the front camera (IFM-1352)",
    "title": "All six front-camera clips (IMG_0059–0064) are practically silent in the parts checked. The voice is on the side camera (IMG_5389–5393), so an edit must take its audio from there. Same 'one new skill a year' script as the finished reel IFM-1349. Is a second reel wanted?",
@@ -211,12 +247,6 @@
    "source": "'Nov feedback 2026' is Hiral reading feedback aloud, not participant testimonials (IFM-1221..1223)",
    "title": "Same pattern as IFM-739/740 in October: three clips (45 MB, 93 MB, 4.1 GB) of Hiral in the red striped dress reading from a sheet at the head of the table on 27 Nov. Catalogued one row per file under the testimonial rule, shot 'Testimonial — video', but not transcribed — nobody knows whose feedback is being read. Listen once; if they are written participant feedback read out, retitle in enrichment.json. Also: an empty sibling folder 'IFM Nov feedback' (17TmNTCU2B2sgWsjkinl6wNBWEiO0pKsi) appeared at the same time with 0 files — probably a mis-click, safe to ignore or delete by hand.",
    "folder_url": "https://drive.google.com/drive/folders/1TLwgynnGbYMXuG4-NfANVUNrmTFAyxYj",
-   "status": "needs_review"
-  },
-  {
-   "source": "Monthly (1 Dec): two Reject rows are older than 30 days — ready to move to _Trash",
-   "title": "IFM-459 (IMG_2847.MOV, byte-identical duplicate upload, rejected 18 Sep) and IFM-748 (IMG_8610.MOV, byte-identical duplicate in IFM Oct 2026, rejected 28 Oct). Nothing was moved or deleted — that is a human decision. No row is marked 'Do not use' in this set.",
-   "folder_url": "https://drive.google.com/drive/folders/1tYW_y3F5Sl6AQJbKXD6JWTJn_023Ud7-",
    "status": "needs_review"
   },
   {

@@ -51909,5 +51909,212 @@ window.IFM_V1 =
 "phash": "8c9d84c73537871c",
 "kit": "candid",
 "kit_rank": 3
+},
+{
+"id": "IFM-1373",
+"title": "Why did Cupid's stock crash 40% in two days? (finished reel, 59s)",
+"date": "2026-12-31",
+"thumb": "../thumbs/IFM-1373.jpg",
+"video": "",
+"drive": "https://drive.google.com/file/d/1Va9qehKXEvZmcMI9CT-TAejEA1DdsLnm/view",
+"description": "59-second One Minute Investing School reel. Hiral, in a navy striped dress at her desk, explains why Cupid's share price crashed after a huge run, with a card announcing futures and options in the stock and a cartoon auction where condom mascots find no takers at ₹100.",
+"session": "",
+"audience": "Mummies",
+"batch": "",
+"captured_at": "",
+"slide_text": "",
+"silent": false,
+"sensitive": [],
+"type": "Video",
+"status": "Published",
+"format": "Portrait",
+"topic": [
+"Family & Money",
+"Stocks / Equity"
+],
+"person": [
+"Hiral"
+],
+"hiral_named": true,
+"source": "Sakshi",
+"search_terms": "why did cupid stock crash two days finished reel 59s second one minute investing school hiral navy striped dress her desk explains share price crashed after huge run card announcing futures options cartoon auction where condom mascots find takers ₹100",
+"phash": "ff71dc1f1f4fb6a7"
+},
+{
+"id": "IFM-1374",
+"title": "Cupid stock reel — raw takes (Hiral at her desk, navy striped dress)",
+"date": "2026-12-31",
+"thumb": "../thumbs/IFM-1374.jpg",
+"video": "",
+"drive": "https://drive.google.com/file/d/13sA9xRnsuES9UHZtjMyaIROljlmd1Fi3/view",
+"description": "Raw takes for the Cupid stock reel. Hiral sits at a wooden desk with a laptop in a sleeveless navy and white striped dress, mic clipped on, in front of a board of photos, explaining why a stock suddenly crashes and how an auction with no takers pushes the price down.",
+"session": "",
+"audience": "Mummies",
+"batch": "",
+"captured_at": "",
+"slide_text": "",
+"silent": false,
+"sensitive": [],
+"type": "Video",
+"status": "Raw",
+"format": "Portrait",
+"topic": [
+"Stocks / Equity"
+],
+"person": [
+"Hiral"
+],
+"hiral_named": true,
+"source": "Sakshi",
+"search_terms": "cupid stock reel raw takes hiral her desk navy striped dress sits wooden laptop sleeveless white mic clipped front board photos explaining why suddenly crashes how auction takers pushes price down crash office seated talking head camera short selling december",
+"phash": "238b932f6b6b31cb",
+"kit": "portrait",
+"kit_rank": 3
+},
+{
+"id": "IFM-1375",
+"title": "'I make money, you get paid' reel on the NSE — raw takes (Hiral, red top, two cameras)",
+"date": "2026-12-24",
+"thumb": "../thumbs/IFM-1375.jpg",
+"video": "",
+"drive": "https://drive.google.com/drive/folders/1dEmDrKCPb76_4ejVyAS7S8do270Tt16U",
+"description": "Raw takes for a One Minute Investing School riddle: 'I make money, you get paid. I lose money, you still get paid.' The answer is the National Stock Exchange, which works like a toll booth and earns a fee on each trade. Hiral sits in a cream leather chair in a red top, mic in hand; a second camera films her from the side across the laptop.",
+"session": "",
+"audience": "Mummies",
+"batch": "",
+"captured_at": "",
+"slide_text": "",
+"silent": false,
+"sensitive": [],
+"type": "Video",
+"status": "Raw",
+"format": "Portrait",
+"topic": [
+"Family & Money",
+"Stocks / Equity"
+],
+"person": [
+"Hiral"
+],
+"hiral_named": true,
+"source": "Sakshi",
+"search_terms": "make money you get paid reel nse raw takes hiral red top two cameras one minute investing school riddle lose still answer national stock exchange which works like toll booth earns fee each trade sits cream leather chair mic hand",
+"phash": "00083169b1d3860d",
+"kit": "portrait",
+"kit_rank": 3
+},
+{
+"id": "IFM-1376",
+"title": "January 2027 batch is now open (finished promo reel, 33s)",
+"date": "2026-12-27",
+"thumb": "../thumbs/IFM-1376.jpg",
+"video": "",
+"drive": "https://drive.google.com/file/d/1SYDpjoo2lQNw1ASaAcSZ4phYhJdmandR/view",
+"description": "33-second promo for the January 2027 flagship batch. A desk calendar is stamped 'It's next year', class photos are taped over the dates with 'Starts from zero', Hiral talks to camera in a pale-blue striped shirt, and it closes on 'January batch is now open' with the class dates and a Register now button.",
+"session": "",
+"audience": "Mummies",
+"batch": "",
+"captured_at": "",
+"slide_text": "",
+"silent": false,
+"sensitive": [],
+"type": "Video",
+"status": "Ready",
+"format": "Portrait",
+"topic": [],
+"person": [
+"Hiral",
+"Student"
+],
+"hiral_named": true,
+"source": "Sakshi",
+"search_terms": "january 2027 batch now open finished promo reel 33s second flagship desk calendar stamped next year class photos taped over dates starts from zero hiral talks camera pale blue striped shirt closes register button course new captions logo vertical",
+"phash": "0f1745554d0f1181"
+},
+{
+"id": "IFM-1377",
+"title": "The Year That Was: IFM's 2026 in class (finished year-end reel, 73s)",
+"date": "2026-12-31",
+"thumb": "../thumbs/IFM-1377.jpg",
+"video": "",
+"drive": "https://drive.google.com/file/d/1sIT5oVxiN0ojpLG8uMj0khrrT6_mfu_1/view",
+"description": "73-second look back at IFM's 2026. Class footage month by month, including three women laughing at a table under 'August: Boardrooms' and students writing in workbooks over 'No pretending to understand', with Hiral in a sleeveless red top telling the story to camera.",
+"session": "",
+"audience": "Mummies",
+"batch": "",
+"captured_at": "",
+"slide_text": "s 2026. Class footage month by month, including three women laughing at a table under and students writing in workbooks over",
+"silent": false,
+"sensitive": [],
+"type": "Video",
+"status": "Ready",
+"format": "Portrait",
+"topic": [],
+"person": [
+"Hiral",
+"Student"
+],
+"hiral_named": true,
+"source": "Sakshi",
+"search_terms": "funny fun laughing humour lively year was ifm 2026 class finished end reel 73s second look back footage month including three women laughing table under august boardrooms students writing workbooks over pretending understand hiral sleeveless red top telling story camera recap workshop workbook captions december",
+"phash": "3737939ab3539717"
+},
+{
+"id": "IFM-1378",
+"title": "'1 Minute Investing School' animated title (transparent overlay, 2.6s)",
+"date": "2026-12-16",
+"thumb": "../thumbs/IFM-1378.jpg",
+"video": "",
+"drive": "https://drive.google.com/file/d/1F_RtsVrm0kldDFPe7YPOWLMN9VLzUYZN/view",
+"description": "Animated series title: a gold rupee coin spins in, becomes a stopwatch and opens a navy banner reading '1 Minute Investing School'. Made to lay over the start of a reel.",
+"session": "",
+"audience": "Mummies",
+"batch": "",
+"captured_at": "",
+"slide_text": "",
+"silent": false,
+"sensitive": [],
+"type": "Video",
+"status": "Ready",
+"format": "",
+"topic": [
+"Family & Money",
+"Investing"
+],
+"person": [
+"No Person"
+],
+"source": "Unknown",
+"search_terms": "minute investing school animated title transparent overlay series gold rupee coin spins becomes stopwatch opens navy banner reading made lay over start reel one intro logo lower third sound graphic",
+"phash": "8198e6e6ceeae601"
+},
+{
+"id": "IFM-1379",
+"title": "'Class dismissed' ringing school bell (transparent overlay, 2s)",
+"date": "2026-12-16",
+"thumb": "../thumbs/IFM-1379.jpg",
+"video": "",
+"drive": "https://drive.google.com/file/d/1qBY607_IzYtqXyBHjYthFMnDgD6FywHo/view",
+"description": "Animated red and gold school bell that rings with sound lines and sparkles, then shrinks away. Made as the closing overlay for One Minute Investing School reels.",
+"session": "",
+"audience": "Mummies",
+"batch": "",
+"captured_at": "",
+"slide_text": "",
+"silent": false,
+"sensitive": [],
+"type": "Video",
+"status": "Ready",
+"format": "",
+"topic": [
+"Family & Money",
+"Investing"
+],
+"person": [
+"Student"
+],
+"source": "Unknown",
+"search_terms": "class dismissed ringing school bell transparent overlay animated red gold rings sound lines sparkles then shrinks away made closing one minute investing reels outro animation graphic",
+"phash": "ac50b2bae9f9324c"
 }
 ];

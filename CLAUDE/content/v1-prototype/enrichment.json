@@ -1757,5 +1757,23 @@
   "kit": "candid",
   "kit_rank": 3,
   "_kit_why": "Hiral is the subject, face visible, no copy baked in. Rank 3 (not shown by default): video frame, not a still; identity by eye. Added by daily-content-processor 29 Dec 2026."
+ },
+ "IFM-1374": {
+  "kit": "portrait",
+  "kit_rank": 3,
+  "_kit_why": "Hiral is the subject, face visible, no copy baked in. Rank 3 (not shown by default): video frame, not a still; identity by eye. Added by daily-content-processor 1 Jan 2027."
+ },
+ "IFM-1375": {
+  "kit": "portrait",
+  "kit_rank": 3,
+  "_kit_why": "Hiral is the subject, face visible, no copy baked in. Rank 3 (not shown by default): video frame, not a still; identity by eye. Added by daily-content-processor 1 Jan 2027."
+ },
+ "IFM-1378": {
+  "type": "Video",
+  "_why": "Brand Asset defaults to Image, but the Drive file is an animated .mov overlay with sound. 1 Jan 2027, daily-content-processor."
+ },
+ "IFM-1379": {
+  "type": "Video",
+  "_why": "Brand Asset defaults to Image, but the Drive file is an animated .mov overlay with sound. 1 Jan 2027, daily-content-processor."
  }
 }
